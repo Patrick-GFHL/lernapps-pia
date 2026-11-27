@@ -56,6 +56,22 @@ a.app:hover{transform:translateY(-3px)}
 .ach .an{font-weight:700;font-size:17px}.ach .ad{font-size:14px;color:var(--muted);line-height:1.3}
 .ach .from{font-size:12px;color:var(--gold)}
 .ach.got{background:#e4f3d6}.ach.locked .an{color:var(--muted)}
+.reels{display:flex;gap:12px;justify-content:center;margin:6px 0 14px}
+.reel{width:96px;height:96px;font-size:58px;display:flex;align-items:center;justify-content:center;background:#fffdf6;border:4px solid var(--line);border-radius:18px;box-shadow:inset 0 6px 0 rgba(122,82,48,.12)}
+.reel.stop{animation:pop .25s}
+@keyframes pop{0%{transform:scale(1.15)}100%{transform:scale(1)}}
+.slotbar{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
+.spin{font-family:'Fredoka',system-ui,sans-serif;font-size:20px;color:#fff;background:var(--red);border:3px solid var(--line);border-radius:14px;padding:10px 22px;cursor:pointer;box-shadow:0 4px 0 rgba(122,82,48,.35)}
+.spin:disabled{background:#c9b49a;cursor:default}
+.wincard{margin:14px auto 0;max-width:420px;text-align:center;background:var(--panel2);border:3px solid var(--line);border-radius:16px;padding:12px}
+.wincard .big{font-size:64px;line-height:1.1}
+.rar{display:inline-block;color:#fff;border-radius:10px;padding:1px 10px;font-size:14px;font-weight:700}
+.farm{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.tier{text-align:center;background:var(--panel2);border:3px solid var(--line);border-radius:14px;padding:8px 4px}
+.tier .e{font-size:42px;line-height:1.15}.tier .n{font-size:14px;font-weight:700}.tier .c{font-size:12px;color:var(--muted)}
+.tier.no .e{filter:brightness(0) opacity(.18)}.tier.no .n{color:var(--muted)}
+.tier.gold .e{filter:drop-shadow(0 0 6px #f2c94c) sepia(1) saturate(4) hue-rotate(-10deg)}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;font-size:14px}
 </style>
 </head>
 <body>
@@ -64,7 +80,14 @@ a.app:hover{transform:translateY(-3px)}
   <div class="panel" id="prof"></div>
   <h2 style="margin-top:22px">🏡 Deine Lern-Ställe</h2>
   <div class="apps" id="apps"></div>
-  <div class="panel" style="margin-top:22px"><h2 id="trtitle">🏆 Pokal-Regal</h2><div class="achs" id="trophies"></div></div>
+  <div class="panel slot" style="margin-top:22px">
+    <h2>🎰 Tier-Automat</h2>
+    <div class="reels"><div class="reel" id="r0">🐴</div><div class="reel" id="r1">🐔</div><div class="reel" id="r2">🐇</div></div>
+    <div class="slotbar"><button class="spin" id="spin"></button><span class="muted" id="coinsInfo"></span></div>
+    <div id="win"></div>
+    <p class="muted" style="font-size:14px;margin:10px 0 0">Jeder Dreh bringt ein Tier. Neue Tiere kommen öfter, doppelte geben Coins zurück. Spätestens nach 25 Drehs kommt ein episches oder legendäres Tier.</p>
+  </div>
+  <div class="panel"><h2 id="hoftitle">🏡 Mein Hof</h2><div id="legend" class="legend"></div><div class="farm" id="farm"></div></div>
   <p style="margin-top:24px"><a class="mini" href="eltern.html" style="text-decoration:none;display:inline-block">📊 Lernprotokoll</a></p>
   <p class="muted" style="font-size:15px;margin-top:24px">Tipp: Über „Teilen → Zum Home-Bildschirm“ (iPhone) oder „⋮ → App installieren“ (Android) wird dein Tierhof zur App mit eigenem Icon und funktioniert auch offline.</p>
 </div>
@@ -75,16 +98,15 @@ const APPS=[
   /* Technik Klasse 6 folgt, sobald die Unterlagen da sind */
 ];
 const SOON=[{icon:'🔧',name:'Technik',sub:'Technik Klasse 6 · kommt bald'}];
-const H=window.LernHub,G=H.get();H.checkGlobal();
+const H=window.LernHub,G=H.get();
 function read(k){try{const r=localStorage.getItem(k);return r?JSON.parse(r):null;}catch(e){return null;}}
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function renderProfile(){
   const nApps=Object.keys(G.xpByApp).filter(k=>G.xpByApp[k]>0).length;
-  const meta=Object.keys(G.ach).filter(k=>k.indexOf('hub:')===0).length,metaAll=H.globalList().length;
   document.getElementById('prof').innerHTML=`
    <div class="prow"><span class="pname">${G.name?esc(G.name):'<span class="muted">Noch kein Name</span>'}</span><button class="mini" id="edit">✎</button></div>
-   <div class="total"><span>🔥 Serie: <b>${G.streak.days||0}</b> ${G.streak.days===1?'Tag':'Tage'}</span><span>✨ XP gesamt: <b>${G.xp}</b></span><span>🏆 Pokale: <b>${Object.keys(G.ach).length}</b></span><span>🌍 Hof-Erfolge: <b>${meta} / ${metaAll}</b></span><span>🏡 Ställe: <b>${nApps}</b></span></div>
-   <p class="muted" style="font-size:15px;margin:10px 0 0">Jeder Lern-Stall hat seine eigenen Tiere, Sterne und Erfolge. Die Hof-Erfolge hier sammelst du über alle Ställe hinweg.</p>
+   <div class="total"><span>🔥 Serie: <b>${G.streak.days||0}</b> ${G.streak.days===1?'Tag':'Tage'}</span><span>✨ XP gesamt: <b>${G.xp}</b></span><span>🪙 Coins: <b>${H.coins()}</b></span><span>🐾 Tiere: <b>${Object.keys(G.tiere||{}).length} / ${H.TIERE.length}</b></span><span>🏡 Ställe: <b>${nApps}</b></span></div>
+   <p class="muted" style="font-size:15px;margin:10px 0 0">In den Lern-Ställen verdienst du Coins: für richtige Antworten, Sterne und jeden Lerntag. Mit den Coins drehst du am Tier-Automaten und füllst deinen Hof.</p>
    <div id="editbox"></div>`;
   document.getElementById('edit').onclick=()=>{document.getElementById('editbox').innerHTML=`<div class="row" style="margin-top:10px"><input id="nm" maxlength="16" value="${esc(G.name||'')}" placeholder="Name"><button class="mini green" id="ok">Speichern</button></div>`;
     const ok=()=>{H.setName(document.getElementById('nm').value.trim());renderProfile();};document.getElementById('ok').onclick=ok;document.getElementById('nm').onkeydown=e=>{if(e.key==='Enter')ok();};document.getElementById('nm').focus();};
@@ -92,20 +114,32 @@ function renderProfile(){
 function renderApps(){
   document.getElementById('apps').innerHTML=APPS.map(a=>{
     const s=read(a.key);const st=s?Object.values(s.stars||{}).reduce((x,y)=>x+y,0):0;const info=G.apps[a.id];
-    const p=info?`★ ${st}${a.maxStars?' / '+a.maxStars:''} · 🏆 ${H.countApp(a.id)} / ${info.achTotal}`:'Noch nicht gespielt';
+    const p=info?`★ ${st}${a.maxStars?' / '+a.maxStars:''} · 🪙 ${(G.coinsByApp||{})[a.id]||0} verdient`:'Noch nicht gespielt';
     return `<a class="app" href="${a.dir}"><div class="ic">${a.icon}</div><div><div class="nm">${a.name}</div><div class="sub">${a.sub}</div><div class="prog">${p}</div>${a.isNew?'<span class="badge">NEU</span>':''}</div></a>`;
   }).join('')+SOON.map(a=>`<div class="app soon"><div class="ic">${a.icon}</div><div><div class="nm">${a.name}</div><div class="sub">${a.sub}</div><div class="prog">🚧 Stall wird gerade gebaut</div></div></div>`).join('');
 }
-function renderTrophies(){
-  const appName=id=>id==='hub'?'Hub':((APPS.find(a=>a.id===id)||{}).name||id);
-  const got=Object.values(G.ach).sort((a,b)=>b.t-a.t);
-  const lockedGlobal=H.globalList().filter(g=>!G.ach['hub:'+g[0]]);
-  document.getElementById('trtitle').textContent=`🏆 Pokal-Regal (${got.length})`;
-  document.getElementById('trophies').innerHTML=got.map(a=>`<div class="ach got"><div class="ai">${a.icon}</div><div><div class="an">${esc(a.name)}</div><div class="ad">${esc(a.desc||'')}</div><div class="from">${esc(appName(a.app))}</div></div></div>`).join('')+
-    lockedGlobal.map(g=>g[5]?`<div class="ach locked"><div class="ai">❓</div><div><div class="an">???</div><div class="ad">Versteckter Erfolg. Wird später enthüllt …</div><div class="from">Hub</div></div></div>`:`<div class="ach locked"><div class="ai">🔒</div><div><div class="an">${g[2]}</div><div class="ad">${g[3]}</div><div class="from">Hub</div></div></div>`).join('')+
-    (got.length?'':'<p class="muted">Noch keine Pokale. Öffne einen Lern-Stall!</p>');
+function renderFarm(){
+  const T=H.TIERE,R=H.RAR,own=G.tiere||{};
+  document.getElementById('hoftitle').textContent=`🏡 Mein Hof (${Object.keys(own).length} / ${T.length})`;
+  document.getElementById('legend').innerHTML=Object.keys(R).map(k=>`<span class="rar" style="background:${R[k].col}">${R[k].n}</span>`).join('');
+  document.getElementById('farm').innerHTML=T.map(t=>{const n=own[t[0]]||0;return `<div class="tier ${n?'':'no'} ${t[0]==='goldpferd'&&n?'gold':''}" style="border-color:${n?R[t[3]].col:'var(--line)'}"><div class="e">${t[1]}</div><div class="n">${n?esc(t[2]):'???'}</div><div class="c">${n?(n>1?'×'+n+' · ':'')+R[t[3]].n:R[t[3]].n}</div></div>`;}).join('');
 }
-renderProfile();renderApps();renderTrophies();
+function renderSlot(){
+  const c=H.coins(),b=document.getElementById('spin');
+  b.textContent=`Drehen · ${H.SPIN_COST} 🪙`;b.disabled=busy||c<H.SPIN_COST;
+  document.getElementById('coinsInfo').textContent=c<H.SPIN_COST?`Du hast ${c} 🪙. Noch ${H.SPIN_COST-c} bis zum nächsten Dreh.`:`Du hast ${c} 🪙.`;
+}
+let busy=false;
+document.getElementById('spin').onclick=()=>{
+  if(busy)return;const res=H.spin();if(!res)return;busy=true;renderSlot();document.getElementById('win').innerHTML='';
+  const em=H.TIERE.map(t=>t[1]),reels=[0,1,2].map(i=>document.getElementById('r'+i));
+  const stops=[900,1400,1900],t0=Date.now();
+  const iv=setInterval(()=>{const dt=Date.now()-t0;reels.forEach((r,i)=>{if(dt<stops[i])r.textContent=em[Math.floor(Math.random()*em.length)];else if(!r.dataset.done){r.dataset.done=1;r.textContent=res.icon;r.classList.add('stop');r.style.borderColor=res.col;}});
+    if(dt>=stops[2]){clearInterval(iv);reels.forEach(r=>{delete r.dataset.done;setTimeout(()=>r.classList.remove('stop'),300);});
+      document.getElementById('win').innerHTML=`<div class="wincard"><div class="big">${res.icon}</div><div style="font-size:20px;font-weight:700">${res.isNew?'Neu auf deinem Hof: ':'Schon wieder: '}${esc(res.name)}</div><span class="rar" style="background:${res.col}">${res.rarName}</span>${res.back?`<div class="muted" style="margin-top:6px">Doppelt, du bekommst ${res.back} 🪙 zurück.</div>`:''}</div>`;
+      busy=false;renderProfile();renderSlot();renderFarm();}},80);
+};
+renderProfile();renderApps();renderSlot();renderFarm();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
 </script>
 </body>

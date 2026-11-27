@@ -1,7 +1,6 @@
 /* Gemeinsames Profil für Pias Tierhof (eigener Speicher, getrennt vom Lern-Hub des Bruders).
-   Jede App hat ihren EIGENEN Rang, eigene Sterne und eigene Erfolge (Neustart-Gefühl in jeder App).
-   Hier liegen nur: Name, Lern-Serie, Gesamt-XP, die Trophäen-Vitrine (alle Erfolge aller Apps)
-   und die Meta-Erfolge, die sich automatisch aus Fach und Klassenstufe der Apps ergeben.
+   Jede App hat eigene Sterne; belohnt wird mit Coins statt Erfolgen.
+   Hier liegen: Name, Lern-Serie, XP, Coins und die Tier-Sammlung vom Tier-Automaten.
    Einbinden mit <script src="../shared/profil.js"></script>, dann window.LernHub nutzen. */
 (function(){
   'use strict';
@@ -26,46 +25,46 @@
   function starsAll(){ return appIds().reduce(function(s,id){ return s + (P.apps[id].stars||0); }, 0); }
   function uniq(arr){ return arr.filter(function(v,i){ return arr.indexOf(v) === i; }); }
 
-  /* Meta-Erfolge: feste + automatisch aus den registrierten Apps (je Klassenstufe und je Fach) */
-  function globalList(){
-    var L = [
-      ['apps2','🧭','Hof-Entdeckerin','In 2 verschiedenen Lern-Apps gelernt.',function(){ return played().length >= 2; }],
-      ['apps3','🎓','Superschlau','In 3 verschiedenen Lern-Apps gelernt.',function(){ return played().length >= 3; }],
-      ['subj2','🔀','Fächer-Mix','In 2 verschiedenen Fächern gelernt.',function(){ return uniq(played().map(function(id){ return P.apps[id].fach; })).length >= 2; }],
-      ['comp1','💯','Alles gesammelt','Alle Erfolge einer App gesammelt.',function(){ return appIds().filter(complete).length >= 1; }],
-      ['comp3','🏛️','Sammel-Legende','In 3 Apps alle Erfolge gesammelt.',function(){ return appIds().filter(complete).length >= 3; }],
-      ['str3','📅','Dranbleiberin','3 Tage hintereinander gelernt.',function(){ return P.streak.days >= 3; }],
-      ['str7','🗓️','Wochen-Heldin','7 Tage hintereinander gelernt.',function(){ return P.streak.days >= 7; }],
-      ['str14','🏅','Starker Wille','14 Tage hintereinander gelernt.',function(){ return P.streak.days >= 14; }],
-      ['ach25','🏆','Pokal-Jägerin','25 Erfolge in allen Apps zusammen.',function(){ return appAchCount() >= 25; }],
-      ['ach100','👑','Pokal-Königin','100 Erfolge in allen Apps zusammen.',function(){ return appAchCount() >= 100; }],
-      ['st50','🌌','Sternenhimmel','50 Sterne in allen Apps zusammen.',function(){ return starsAll() >= 50; }]
-    ];
-    /* Stufen statt „alles komplett“: so bleibt ein Ziel bestehen, auch wenn später neue Apps dazukommen */
-    var KL = [[1,'🐣','Küken'],[2,'🐇','Hase'],[3,'🐐','Ziege'],[4,'🐑','Schaf'],[6,'🐄','Kuh'],[8,'🐴','Pony'],[10,'🦄','Einhorn']];
-    uniq(appIds().map(function(id){ return P.apps[id].klasse; }).filter(Boolean)).sort().forEach(function(k){
-      var ids = appIds().filter(function(id){ return P.apps[id].klasse === k; });
-      KL.forEach(function(t){
-        L.push(['kl'+k+'-'+t[2].toLowerCase(),t[1],'Klasse '+k+': '+t[2],t[0]+(t[0]===1?' Lern-App':' Lern-Apps')+' der Klasse '+k+' komplett (alle Erfolge).',function(){ return ids.filter(complete).length >= t[0]; }]);
-      });
-    });
-    /* Versteckter Erfolg zum Schuljahresende: alle Apps der Klassenstufe komplett */
-    Object.keys(SCHULJAHRESENDE).forEach(function(k){
-      var end = SCHULJAHRESENDE[k];
-      var ids = appIds().filter(function(id){ return String(P.apps[id].klasse) === String(k); });
-      if(!ids.length) return;
-      L.push(['kl'+k+'-abschluss','🎓','Klasse '+k+' abgeschlossen','Zum Schuljahresende alle Lern-Apps der Klasse '+k+' komplett gesammelt.',
-        function(){ return day() >= end && ids.every(complete); }, true]);
-    });
-    var FA = [[2,'Profi'],[3,'Meister']];
-    uniq(appIds().map(function(id){ return P.apps[id].fach; }).filter(Boolean)).sort().forEach(function(f){
-      var ids = appIds().filter(function(id){ return P.apps[id].fach === f; });
-      FA.forEach(function(t){
-        L.push(['fach-'+f.toLowerCase()+'-'+t[0],t[0]===2?'🥕':'🍎',f+'-'+t[1],t[0]+' '+f+'-Apps komplett (alle Erfolge).',function(){ return ids.filter(complete).length >= t[0]; }]);
-      });
-    });
-    return L;
+  /* ---------- Coins & Tier-Sammlung (statt Erfolgen) ----------
+     Coins gibt es in den Lern-Apps (H.addCoins). Im Hub kann Pia damit am Tier-Automaten drehen.
+     Fair gebaut: jeder Dreh bringt ein Tier, neue Tiere werden bevorzugt, doppelte geben Coins zurück,
+     spätestens nach 25 Drehs ohne Episch/Legendär kommt garantiert eins. Kein echtes Geld, keine Tricks. */
+  var SPIN_COST = 50;
+  var RAR = { c:{n:'Häufig',p:60,col:'#8a7258',back:15}, r:{n:'Selten',p:28,col:'#3d8ccf',back:20}, e:{n:'Episch',p:10,col:'#9b4fcf',back:30}, l:{n:'Legendär',p:2,col:'#d4911c',back:50} };
+  var TIERE = [
+    ['huhn','🐔','Huhn','c'],['kueken','🐤','Küken','c'],['hase','🐇','Hase','c'],['hamster','🐹','Hamster','c'],['katze','🐈','Katze','c'],['hund','🐕','Hund','c'],
+    ['ente','🦆','Ente','c'],['schaf','🐑','Schaf','c'],['ziege','🐐','Ziege','c'],['schwein','🐖','Schwein','c'],['maus','🐁','Maus','c'],['frosch','🐸','Frosch','c'],
+    ['kuh','🐄','Kuh','r'],['pony','🐴','Pony','r'],['esel','🫏','Esel','r'],['lama','🦙','Lama','r'],['pfau','🦚','Pfau','r'],['igel','🦔','Igel','r'],['fuchs','🦊','Fuchs','r'],['eule','🦉','Eule','r'],['schildkroete','🐢','Schildkröte','r'],
+    ['pferd','🐎','Pferd','e'],['hirsch','🦌','Hirsch','e'],['waschbaer','🦝','Waschbär','e'],['otter','🦦','Otter','e'],['flamingo','🦩','Flamingo','e'],['papagei','🦜','Papagei','e'],['schwan','🦢','Schwan','e'],
+    ['einhorn','🦄','Einhorn','l'],['goldpferd','🐎','Goldenes Pferd','l'],['panda','🐼','Panda','l']
+  ];
+  function ensureFarm(){ if(typeof P.coins !== 'number') P.coins = 0; if(!P.tiere) P.tiere = {}; if(typeof P.pity !== 'number') P.pity = 0; if(!P.spins) P.spins = 0; }
+  ensureFarm();
+  function rollRarity(){
+    if(P.pity >= 24) return Math.random() < 0.8 ? 'e' : 'l';
+    var x = Math.random()*100, s = 0;
+    for(var k in RAR){ s += RAR[k].p; if(x < s) return k; }
+    return 'c';
   }
+  function spin(){
+    ensureFarm();
+    if(P.coins < SPIN_COST) return null;
+    P.coins -= SPIN_COST; P.spins++;
+    var r = rollRarity();
+    P.pity = (r === 'e' || r === 'l') ? 0 : P.pity + 1;
+    var pool = TIERE.filter(function(t){ return t[3] === r; });
+    var fresh = pool.filter(function(t){ return !P.tiere[t[0]]; });
+    var src = (fresh.length && Math.random() < 0.75) ? fresh : pool;
+    var t = src[Math.floor(Math.random()*src.length)];
+    var isNew = !P.tiere[t[0]];
+    P.tiere[t[0]] = (P.tiere[t[0]]||0) + 1;
+    var back = isNew ? 0 : RAR[r].back; P.coins += back;
+    save();
+    return {id:t[0], icon:t[1], name:t[2], rar:r, rarName:RAR[r].n, col:RAR[r].col, isNew:isNew, back:back};
+  }
+  /* Tages-Bonus beim ersten Lernen des Tages, wächst mit der Serie (max. 40) */
+  function dailyBonus(){ return Math.min(10 + 5*Math.max(0,P.streak.days-1), 40); }
+  function globalList(){ return []; }
 
   var listeners = [];
   function emit(ev){ listeners.forEach(function(f){ try{ f(ev); }catch(e){} }); }
@@ -90,7 +89,8 @@
     touchStreak: function(){
       var t = day(); if(P.streak.last === t) return;
       var y = new Date(); y.setDate(y.getDate()-1);
-      P.streak.days = (P.streak.last === day(y)) ? P.streak.days + 1 : 1; P.streak.last = t; save(); checkGlobal();
+      P.streak.days = (P.streak.last === day(y)) ? P.streak.days + 1 : 1; P.streak.last = t;
+      var bonus = dailyBonus(); ensureFarm(); P.coins += bonus; save(); emit({type:'coins', n:bonus, why:'Tages-Bonus (Serie '+P.streak.days+')'});
     },
     has: function(app, id){ return !!P.ach[app+':'+id]; },
     unlock: function(app, id, icon, name, desc){
@@ -100,10 +100,14 @@
     /* Lernprotokoll: eine Zeile pro Runde (auch abgebrochene). Wird nur auf diesem Gerät gespeichert. */
     logRound: function(e){ e.t = Date.now(); P.log.push(e); if(P.log.length > 1500) P.log = P.log.slice(-1500); save(); },
     getLog: function(){ return P.log.slice(); },
+    /* Coins: Apps rufen addCoins(app, n, grund) auf, z. B. pro richtiger Antwort, pro Stern, für App-Ziele */
+    addCoins: function(app, n, why){ ensureFarm(); P.coins += n; P.coinsByApp = P.coinsByApp || {}; P.coinsByApp[app] = (P.coinsByApp[app]||0) + n; save(); emit({type:'coins', n:n, why:why||''}); },
+    coins: function(){ ensureFarm(); return P.coins; },
+    spin: spin, SPIN_COST: SPIN_COST, TIERE: TIERE, RAR: RAR,
     countApp: achOf,
     checkGlobal: checkGlobal,
     exportData: function(){ return JSON.parse(JSON.stringify(P)); },
-    importData: function(o){ var d = def(); for(var k in o) d[k] = o[k]; if(!d.apps) d.apps = {}; P = d; save(); },
-    reset: function(){ P = def(); save(); }
+    importData: function(o){ var d = def(); for(var k in o) d[k] = o[k]; if(!d.apps) d.apps = {}; P = d; ensureFarm(); save(); },
+    reset: function(){ P = def(); ensureFarm(); save(); }
   };
 })();
