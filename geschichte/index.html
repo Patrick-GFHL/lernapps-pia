@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steinzeit-Dorf – Geschichte Klasse 6</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pias Tierhof">
+<meta name="theme-color" content="#f6efd9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6efd9;--panel:#fffaf0;--panel2:#fff3dc;--line:#7a5230;--text:#3b2a1a;--muted:#8a7258;--green:#5da544;--green-d:#3f7d2c;--gold:#d4911c;--red:#c8463d;--blue:#3d8ccf;--dia:#3d8ccf;--stone:#b9a58a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text)}
+body{font-family:'Atkinson Hyperlegible',ui-monospace,Menlo,Consolas,monospace;font-size:19px;line-height:1.45;
+  background-image:linear-gradient(rgba(255,255,255,.025) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.025) 2px,transparent 2px);
+  background-size:32px 32px;min-height:100vh}
+h1,h2,h3,.pix{font-family:'Fredoka',system-ui,sans-serif;font-weight:400;letter-spacing:.5px}
+h1{font-size:18px;margin:0;line-height:1.5}
+h2{font-size:15px;margin:0 0 14px;line-height:1.6}
+h3{font-size:12px;margin:0 0 8px;line-height:1.6}
+sub,sup{font-size:.7em;line-height:0}
+button{font-family:inherit;font-size:18px;color:var(--text);cursor:pointer}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px 60px}
+
+/* ore strip */
+.ores{display:flex;overflow:hidden;height:44px;border-bottom:4px solid var(--line)}
+.ore{flex:0 0 44px;height:44px;position:relative;background:#6f6f6f;
+  box-shadow:inset -4px -4px 0 rgba(0,0,0,.28),inset 4px 4px 0 rgba(255,255,255,.12);
+  display:flex;align-items:center;justify-content:center;font-family:'Fredoka',system-ui,sans-serif;font-size:10px;color:rgba(0,0,0,.55)}
+.ore i{position:absolute;width:8px;height:8px}
+/* header */
+header.top{background:#fff3dc;border-bottom:4px solid var(--line)}
+.hrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:12px 14px;max-width:980px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;background:var(--green);box-shadow:inset -4px -4px 0 var(--green-d),inset 4px 4px 0 rgba(255,255,255,.3);border:3px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:18px}
+.player{display:flex;align-items:center;gap:12px;flex:1;min-width:260px}
+.rank{display:flex;align-items:center;gap:8px;font-weight:700}
+.rankblock{width:22px;height:22px;border:3px solid var(--line);box-shadow:inset -3px -3px 0 rgba(0,0,0,.3),inset 3px 3px 0 rgba(255,255,255,.35)}
+.xpbar{flex:1;min-width:120px;height:18px;background:#fffdf6;border:3px solid var(--line);position:relative}
+.xpbar>div{height:100%;background:linear-gradient(#8ff05a,#5fbf3a);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25);transition:width .5s}
+.xptxt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;}
+.streak{font-weight:700;white-space:nowrap}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 12px;max-width:980px;margin:0 auto}
+
+/* buttons */
+.btn{background:#c99d6c;border:3px solid var(--line);padding:9px 16px;
+  box-shadow:inset -4px -4px 0 rgba(0,0,0,.35),inset 4px 4px 0 rgba(255,255,255,.22);}
+.btn:hover{filter:brightness(1.12)}
+.btn:active{box-shadow:inset 4px 4px 0 rgba(0,0,0,.35)}
+.btn:disabled{filter:grayscale(1) brightness(.7);cursor:default}
+.btn.green{background:var(--green)}
+.btn.gold{background:#e2a83a}
+.btn.red{background:#c8463d}
+.btn.blue{background:#3d8ccf}
+.btn.small{font-size:16px;padding:6px 12px}
+.btn.on{background:var(--green)}
+
+/* panels */
+.panel{background:var(--panel);border:4px solid var(--line);box-shadow:inset -4px -4px 0 rgba(0,0,0,.3),inset 4px 4px 0 rgba(255,255,255,.07);padding:18px;margin:16px 0}
+.muted{color:var(--muted)}
+.intro p{margin:6px 0}
+
+/* world map */
+.worlds{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.world{background:var(--panel2);border:4px solid var(--line);padding:14px;text-align:left;display:flex;gap:12px;align-items:flex-start;
+  box-shadow:inset -4px -4px 0 rgba(0,0,0,.35),inset 4px 4px 0 rgba(255,255,255,.08);transition:transform .1s}
+.world:hover{transform:translateY(-3px)}
+.world .ic{font-size:36px;line-height:1;width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:#fff6e3;border:3px solid var(--line);flex:0 0 52px}
+.world .nm{font-family:'Fredoka',system-ui,sans-serif;font-size:11px;line-height:1.6;margin-bottom:4px}
+.world .tp{font-size:15px;color:var(--muted);line-height:1.3}
+.stars{color:var(--gold);font-size:20px;letter-spacing:2px;margin-top:6px}
+.stars .off{color:#dccbad}
+.world.boss{grid-column:1/-1;background:#fde3d6}
+.world.locked{filter:grayscale(.8);opacity:.75}
+.num-badge{font-family:'Fredoka',system-ui,sans-serif;font-size:9px;color:var(--muted)}
+.tag{display:inline-block;font-size:13px;background:#f3d9a8;border:2px solid var(--line);padding:0 6px;margin-top:4px}
+
+/* play */
+.playtop{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.prog{flex:1;display:flex;gap:4px;min-width:180px}
+.prog span{flex:1;height:16px;background:#fffdf6;border:3px solid var(--line)}
+.prog span.ok{background:var(--green)}
+.prog span.bad{background:var(--red)}
+.prog span.cur{background:#e0c9a6}
+.hearts{font-size:22px;letter-spacing:2px}
+.combo{font-family:'Fredoka',system-ui,sans-serif;font-size:10px;color:var(--gold)}
+.q{font-size:21px;margin:6px 0 16px}
+.q .eq{display:inline-block;background:#fff6e3;border:3px solid var(--line);padding:6px 12px;margin:8px 0;font-size:22px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input.in{font-family:inherit;font-size:22px;width:170px;padding:8px 10px;background:#fffdf6;color:var(--text);border:3px solid var(--line);box-shadow:inset 3px 3px 0 rgba(0,0,0,.6)}
+input.in.exp{width:80px}
+input.in:focus{outline:3px solid var(--blue)}
+.unit{font-size:21px}
+.choices{display:grid;gap:10px}
+.choices .btn{text-align:left;font-size:18px;padding:12px 14px;background:#f3e1c0}
+.choices .btn.right{background:var(--green)}
+.choices .btn.wrong{background:var(--red)}
+.fb{margin-top:16px}
+.fb .ok,.fb .bad{font-family:'Fredoka',system-ui,sans-serif;font-size:12px;padding:10px 12px;border:3px solid var(--line);margin-bottom:10px;line-height:1.6}
+.fb .ok{background:#d8efc9}
+.fb .bad{background:#f7d2cc}
+.sol{background:#fff6e3;border:3px solid var(--line);padding:12px 14px;font-size:18px}
+.sol ol{margin:4px 0;padding-left:22px}
+.hintbox{margin-top:12px;background:#fff1c4;border:3px solid var(--line);padding:10px 12px;font-size:17px}
+.taskhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.taskhead .pix{font-size:10px;color:var(--muted)}
+
+/* element grid */
+.elgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-bottom:14px}
+.el{height:64px;font-family:'Fredoka',system-ui,sans-serif;font-size:15px;background:#ead2aa;border:3px solid var(--line);
+  box-shadow:inset -4px -4px 0 rgba(0,0,0,.35),inset 4px 4px 0 rgba(255,255,255,.2)}
+.el.sel{background:var(--blue)}
+.el.right{background:var(--green)}
+.el.wrong{background:var(--red)}
+.el.miss{outline:4px dashed var(--gold);outline-offset:-8px}
+
+/* balance */
+.bal{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:24px;margin:6px 0 14px}
+.sp{display:flex;align-items:center;gap:6px;background:#fff6e3;border:3px solid var(--line);padding:6px 8px}
+.sp .co{font-family:'Fredoka',system-ui,sans-serif;font-size:16px;min-width:26px;text-align:center;color:var(--gold)}
+.sp .st{display:flex;flex-direction:column;gap:3px}
+.sp .st button{width:34px;height:26px;padding:0;font-size:16px;line-height:1;background:#ead2aa;border:2px solid var(--line)}
+.op{font-size:26px;color:var(--muted)}
+table.atoms{border-collapse:collapse;width:100%;font-size:17px;margin-bottom:12px}
+table.atoms td,table.atoms th{border:3px solid var(--line);padding:5px 8px;text-align:left;vertical-align:middle}
+table.atoms th{background:#fff6e3;font-weight:600}
+.blk{display:inline-block;width:13px;height:13px;margin:1px;border:2px solid rgba(0,0,0,.6)}
+.cnt{font-weight:700;margin-right:6px}
+td.okc{background:rgba(95,191,58,.25)} td.badc{background:rgba(224,90,71,.25)}
+
+/* order */
+.orderpool,.orderlist{display:grid;gap:8px;margin-bottom:12px}
+.orderlist .item{background:#fff6e3;border:3px solid var(--line);padding:8px 10px}
+.orderlist .item b{color:var(--gold);margin-right:8px}
+
+/* result */
+.result{text-align:center}
+.bigstars{font-size:58px;color:var(--gold);letter-spacing:6px;margin:10px 0}
+.bigstars .off{color:#dccbad}
+.bigstars span{display:inline-block;animation:pop .45s both}
+.bigstars span:nth-child(2){animation-delay:.25s}.bigstars span:nth-child(3){animation-delay:.5s}
+@keyframes pop{0%{transform:scale(0) rotate(-30deg)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
+.boss-art{display:flex;justify-content:center;margin:6px 0 4px}
+
+/* achievements */
+.achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ach{display:flex;gap:12px;align-items:center;background:var(--panel2);border:4px solid var(--line);padding:10px 12px}
+.ach .ai{font-size:30px;width:50px;height:50px;flex:0 0 50px;display:flex;align-items:center;justify-content:center;background:#fff6e3;border:3px solid var(--line)}
+.ach .an{font-weight:700;font-size:18px}
+.ach .ad{font-size:15px;color:var(--muted);line-height:1.3}
+.ach.locked .ai{filter:grayscale(1) brightness(.5)}
+.ach.locked .an{color:var(--muted)}
+.ach.got{background:#e4f3d6}
+
+/* cheat sheet */
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{background:#f3ead2;color:#2a2418;border:4px solid var(--line);padding:14px;box-shadow:inset -4px -4px 0 rgba(0,0,0,.12)}
+.card h3{color:#5a3d12}
+.card .f{font-size:21px;margin:4px 0}
+.card table{border-collapse:collapse;width:100%;font-size:16px}
+.card td{border:2px solid #b9a77a;padding:2px 6px}
+
+/* toast */
+#toasts{position:fixed;top:12px;right:12px;display:flex;flex-direction:column;gap:10px;z-index:50;pointer-events:none}
+.toast{background:#fffaf0;border:4px solid var(--line);box-shadow:0 0 0 3px #c99d6c;padding:10px 14px;display:flex;gap:12px;align-items:center;min-width:260px;max-width:340px;animation:tin .4s both}
+.toast .ti{font-size:30px}
+.toast .tt{font-family:'Fredoka',system-ui,sans-serif;font-size:9px;color:var(--gold);line-height:1.6}
+.toast .tn{font-weight:700}
+.toast.out{animation:tout .4s both}
+@keyframes tin{from{transform:translateX(120%)}to{transform:none}}
+@keyframes tout{to{transform:translateX(130%)}}
+.confetti{position:fixed;top:-20px;width:12px;height:12px;z-index:40;pointer-events:none;border:2px solid rgba(0,0,0,.5);animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+
+.calc{max-width:420px}
+.cdisp{background:#a9b89c;color:#14180f;border:6px solid #1c1c1f;border-radius:6px;box-shadow:inset 3px 3px 0 rgba(0,0,0,.22);padding:8px 12px;min-height:76px;font-size:30px;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;margin-bottom:12px;word-break:break-all;display:flex;flex-direction:column;justify-content:space-between}
+.cdisp .cline{text-align:left;min-height:1.2em;letter-spacing:.5px}
+.cdisp .ce{font-size:.78em;margin:0 1px}
+.cdisp .cneg{font-size:.8em;position:relative;top:-.12em;margin-right:1px}
+.cdisp .cunit{text-align:right;font-size:.55em;color:#3b4630}
+.cdisp .cur{display:inline-block;width:.5em;height:.95em;margin-left:2px;background:#2a3320;vertical-align:-.1em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.calc .ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;background:#141416;border:4px solid var(--line);border-radius:10px;padding:12px}
+.ck{font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-size:24px;font-weight:600;height:54px;color:#fff;background:#2a2a2e;border:none;border-radius:9px;box-shadow:0 4px 0 #000,inset 0 1px 0 rgba(255,255,255,.12);cursor:pointer;touch-action:manipulation}
+.ck:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
+.ck.dg{background:#e9e9ec;color:#fffdf6}
+.ck.fn{background:#1f1f22;font-size:19px}
+.ck.w2{grid-column:span 2}
+.ck.op{background:#6f8796;font-size:24px}
+.cdisp .cres{text-align:right;font-size:.95em;min-height:1.1em}
+.cdisp .cop{margin:0 3px}
+.ck.ok{background:#6f8796;font-size:19px}
+.ck.op{background:#3a3d44;font-size:24px}
+.ck.go{background:var(--green);font-size:19px}
+.ck.wide{grid-column:span 2}
+.cdisp .cres{text-align:right;font-size:1em;min-height:1.15em;font-weight:700}
+.cdisp .cline{font-size:.8em;word-break:break-all}
+.ck:disabled{filter:grayscale(1) brightness(.7)}
+
+.curvebox{background:#fff6e3;border:3px solid var(--line);padding:6px;margin:8px 0;max-width:520px}
+.curvebox svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.mrows{display:grid;gap:10px;margin-bottom:12px}
+.mrow{background:#fff6e3;border:3px solid var(--line);padding:8px 10px}
+.mrow.right{border-color:var(--green)}.mrow.wrong{border-color:var(--red)}
+.ml{font-size:18px;margin-bottom:6px}
+.mopts{display:flex;flex-wrap:wrap;gap:6px}
+.mo,.cw,.chip{font-family:inherit;font-size:16px;color:var(--text);background:#f3e1c0;border:3px solid var(--line);padding:6px 10px;cursor:pointer;box-shadow:inset -3px -3px 0 rgba(0,0,0,.3),inset 3px 3px 0 rgba(255,255,255,.12);text-align:left}
+.mo.sel,.chip.sel{background:var(--blue)}
+.mo.corr{outline:3px solid var(--green);outline-offset:-3px}
+.mo:disabled,.cw:disabled{cursor:default}
+.cw:disabled{opacity:.35}
+.ctext{font-size:20px;line-height:2.1;background:#fff6e3;border:3px solid var(--line);padding:10px 12px;margin-bottom:12px}
+.slot{font-family:inherit;font-size:17px;min-width:110px;color:var(--text);background:#fffaf0;border:2px dashed #b99a74;padding:2px 8px;margin:0 2px;cursor:pointer;vertical-align:middle}
+.slot.full{border-style:solid;background:#cfe3f6}
+.slot.right{background:#d8efc9;border-color:var(--green)}.slot.wrong{background:#f7d2cc;border-color:var(--red)}
+.cpool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip.right{background:var(--green)}.chip.wrong{background:var(--red)}.chip.miss{outline:3px dashed var(--gold);outline-offset:-5px}
+.wt{width:100%;min-height:130px;font-family:inherit;font-size:18px;background:#fffdf6;color:var(--text);border:3px solid var(--line);padding:10px}
+.checkbox-panel{background:#fff6e3;border:3px solid var(--line);padding:12px;margin-top:12px}
+label.chk{display:flex;gap:10px;align-items:flex-start;font-size:17px;padding:5px 0;cursor:pointer}
+label.chk input{width:22px;height:22px;flex:0 0 22px;margin-top:2px}
+.prog span{display:flex;align-items:center;justify-content:center;font-size:13px;height:24px;line-height:1}
+.prog span.ok,.prog span.bad{background:#fffaf0}
+textarea.code{width:100%;min-height:80px;font-family:ui-monospace,monospace;font-size:13px;background:#fffdf6;color:var(--text);border:3px solid var(--line);padding:8px}
+.inline-confirm{margin-top:10px;background:#f7d2cc;border:3px solid var(--line);padding:10px}
+@media (max-width:560px){body{font-size:17px}.q{font-size:19px}h1{font-size:14px}}
+
+/* ---- Tierhof-Stil ---- */
+h1{font-size:24px}h2{font-size:21px}h3{font-size:17px}
+.pix{font-size:15px!important}.world .nm{font-size:19px}.num-badge{font-size:13px}.combo{font-size:15px}
+.fb .ok,.fb .bad{font-size:17px}.toast .tt{font-size:13px}.taskhead .pix{font-size:14px!important}
+.panel,.world,.card,.toast,.sol,.hintbox,.mrow,.ctext,.checkbox-panel,.orderlist .item,.calc .ckeys,.curvebox,.inline-confirm,.fb .ok,.fb .bad{border-radius:16px}
+.panel,.world,.card{border-width:3px;box-shadow:0 4px 0 rgba(122,82,48,.22)}
+.btn,.mo,.cw,.chip,.slot,input.in,.wt,textarea.code,.el,.prog span{border-radius:10px}
+.btn{box-shadow:0 3px 0 rgba(122,82,48,.35)}
+.btn.green,.btn.red,.btn.blue,.btn.gold,.choices .btn.right,.choices .btn.wrong,.chip.right,.chip.wrong,.mo.sel,.chip.sel{color:#fff}
+.mo,.cw,.chip{box-shadow:0 2px 0 rgba(122,82,48,.3)}
+.world .ic{border-radius:12px;background:#f3e3c3}
+.logo{background:#c8463d;border-radius:10px;box-shadow:none}
+.xpbar{border-radius:10px;overflow:hidden;background:#fffdf6}.xpbar>div{background:linear-gradient(#9bdc6f,#5da544);box-shadow:none}
+.ores{height:46px;border-bottom:3px solid var(--line);background:linear-gradient(#bfe6a8,#8fcf6a);font-size:24px;align-items:flex-end;gap:14px;padding:0 10px;white-space:nowrap}
+.pic{width:100%;max-width:520px;display:block;margin:10px 0;border:3px solid var(--line);border-radius:14px;background:#fffdf6}
+.markbox{max-width:560px;border:3px solid var(--line);border-radius:14px;background:#fffdf6;padding:6px;margin:8px 0}
+.markbox svg{width:100%;height:auto;display:block;touch-action:manipulation;cursor:crosshair}
+.coinbar{font-weight:700;white-space:nowrap}
+.xptxt{font-size:12px;color:#3b2a1a}
+a.btn{color:var(--text)}
+.foxart{font-size:92px;line-height:1;text-align:center}
+.multb{font-size:13px;font-weight:700;padding:2px 8px;border-radius:8px;background:rgba(242,201,76,.18);border:1px solid rgba(242,201,76,.6);white-space:nowrap}.multb.low{background:rgba(150,150,150,.15);border-color:rgba(150,150,150,.5)}
+</style>
+</head>
+<body>
+<div class="ores" id="ores"></div>
+<header class="top">
+  <div class="hrow">
+    <div class="brand"><a href="../" class="btn small" id="hublink" style="text-decoration:none">◀ Hof</a><div class="logo">🛖</div><h1>Steinzeit-Dorf</h1></div>
+    <div class="player">
+      <div class="rank" id="rank"></div>
+      <div class="xpbar"><div id="xpfill" style="width:0"></div><div class="xptxt" id="xptxt"></div></div>
+      <div class="streak" id="streak"></div><div class="coinbar" id="coinbar"></div>
+    </div>
+  </div>
+  <nav class="tabs">
+    <button class="btn small" data-nav="map">🗺 Karte</button>
+    <a class="btn small" href="../#automat" style="text-decoration:none">🎰 Tier-Automat</a>
+    <button class="btn small" data-nav="sheet">📜 Lernzettel</button>
+    <button class="btn small" data-nav="save">💾 Spielstand</button>
+  </nav>
+</header>
+<main class="wrap" id="view"></main>
+<div id="toasts"></div>
+
+<script src="../shared/profil.js"></script>
+<script>
+"use strict";
+/* ============ Daten ============ */
+const KEY='piaGeschichte_v1';
+const A={H:1,C:12,N:14,O:16,Na:23,Mg:24,Al:27,S:32,Cl:35.5,Ca:40,Fe:56,Cu:63.5,Zn:65};
+const EN={H:'Wasserstoff',C:'Kohlenstoff',N:'Stickstoff',O:'Sauerstoff',Na:'Natrium',Mg:'Magnesium',Al:'Aluminium',S:'Schwefel',Cl:'Chlor',Ca:'Calcium',Fe:'Eisen',Cu:'Kupfer',Zn:'Zink'};
+const NAMES={H2O:'Wasser',CO2:'Kohlenstoffdioxid',O2:'Sauerstoff',H2:'Wasserstoff',N2:'Stickstoff',Cl2:'Chlor',NaCl:'Natriumchlorid',CH4:'Methan',NH3:'Ammoniak',MgO:'Magnesiumoxid',FeS:'Eisensulfid',HCl:'Chlorwasserstoff',H2SO4:'Schwefelsäure',CaCO3:'Calciumcarbonat',Al2O3:'Aluminiumoxid',Fe2O3:'Eisenoxid',CuO:'Kupferoxid',C2H6O:'Ethanol',ZnCl2:'Zinkchlorid',Cu2S:'Kupfersulfid',C3H8:'Propan',AlCl3:'Aluminiumchlorid',FeCl3:'Eisenchlorid',MgCl2:'Magnesiumchlorid',NaOH:'Natriumhydroxid',CO:'Kohlenstoffmonooxid',Cu2O:'rotes Kupferoxid',Na2O:'Natriumoxid',CaCl2:'Calciumchlorid',Fe:'Eisen',Mg:'Magnesium',C:'Kohlenstoff',Cu:'Kupfer',Al:'Aluminium',S:'Schwefel',Zn:'Zink',Na:'Natrium'};
+const ECOL={H:'#f4f4f4',O:'#e0473a',C:'#3a3a3a',N:'#3f7be0',Cl:'#56c24a',Na:'#9b59d0',Mg:'#c9c9d6',Al:'#a9b4bf',S:'#f2d23c',Ca:'#e8e2c8',Fe:'#b8693a',Cu:'#d9813f',Zn:'#7f97a8'};
+const NA=6.022e23, U=1.66e-24;
+
+/* ============ Helfer ============ */
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pickN=(a,n)=>shuffle(a).slice(0,n);
+const r2=x=>Math.round(x*100)/100;
+function fmt(x,d=2){const p=Math.pow(10,d);return (Math.round(x*p)/p).toLocaleString('de-DE',{maximumFractionDigits:d});}
+function sci(x){let e=Math.floor(Math.log10(Math.abs(x)));let m=x/Math.pow(10,e);m=Math.round(m*100)/100;if(m>=10){m=m/10;e++;}return fmt(m,2)+' · 10<sup>'+e+'</sup>';}
+const fx=f=>f.replace(/(\d+)/g,'<sub>$1</sub>');
+const nm=f=>NAMES[f]||f;
+function parseF(f){const c={};f.replace(/([A-Z][a-z]?)(\d*)/g,(_,e,n)=>{c[e]=(c[e]||0)+(n?+n:1);return '';});return c;}
+function molar(f){const c=parseF(f);let s=0;for(const e in c)s+=A[e]*c[e];return Math.round(s*10)/10;}
+function breakdown(f){const c=parseF(f);return Object.keys(c).map(e=>(c[e]>1?c[e]+' · ':'')+fmt(A[e],1)+' u').join(' + ');}
+function coefHtml(c,f){return (c>1?c+' ':'')+fx(f);}
+function eqHtml(sp,nr){const l=sp.slice(0,nr).map(s=>coefHtml(s[1],s[0])).join(' + ');const r=sp.slice(nr).map(s=>coefHtml(s[1],s[0])).join(' + ');return l+' → '+r;}
+function gcd(a,b){return b?gcd(b,a%b):a;}
+
+/* ============ Aufgaben-Bausteine ============ */
+function num(q,ans,unit,sol,hint,o){return Object.assign({kind:'num',q,ans,unit,sol,hint},o||{});}
+function sciT(q,ans,unit,sol,hint,o){return Object.assign({kind:'sci',q,ans,unit,sol,hint},o||{});}
+function mc(q,choices,e,o){const idx=shuffle(choices.map((_,i)=>i));return Object.assign({kind:'mc',q,choices:idx.map(i=>choices[i]),correct:idx.indexOf(0),sol:e},o||{});}
+const poolMC=p=>mc(p.q,p.c,p.e);
+
+/* ============ Geschichte-Inhalte Klasse 6: Jungsteinzeit ============ */
+const norm=s=>String(s).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss');
+function tfT(q,a,e){return {kind:'tf',q:`<b>Stimmt das?</b><br>${q}`,ans:a,sol:e};}
+function matchT(q,rows,opts,sol,o){return Object.assign({kind:'match',q,rows,opts,sol},o||{});}
+function sortT(q,pool,n,opts,sol){const rows=pickN(pool,n).map(([l,a])=>({l,a}));return matchT(q,rows,opts,sol);}
+function pairT(q,pairs,n,sol){const sel=pickN(pairs,n);const opts=shuffle(sel.map(p=>p[1]));return matchT(q,sel.map(p=>({l:p[0],a:opts.indexOf(p[1])})),opts,sol);}
+function clozeT(q,text,distract,sol,o){const ans=[];text.replace(/\[([^\]]+)\]/g,(_,w)=>{ans.push(w);return '';});return Object.assign({kind:'cloze',q,text,ans,pool:shuffle(ans.concat(distract)),sol},o||{});}
+function orderT(q,steps,sol){return {kind:'order',q,steps,sol:sol||'<ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>'};}
+function writeT(q,keys,model,hint,need){return {kind:'write',q,keys,model,hint,need:need||Math.ceil(keys.length*0.6),sol:''};}
+function multiT(q,opts,ans,sol){const idx=shuffle(opts.map((_,i)=>i));return {kind:'multi',q,opts:idx.map(i=>opts[i]),ans:ans.map(a=>idx.indexOf(a)),sol};}
+function valT(q,ans,unit,sol,hint,o){return Object.assign({kind:'val',q,ans,unit,sol,hint,tol:0},o||{});}
+const CL_HINT='Tippe auf ein Wort, es wandert in die nächste freie Lücke. Tippe auf eine Lücke, um sie wieder zu leeren.';
+const de=(x,d)=>fmt(x,d===undefined?2:d);
+const DIAG={};
+
+/* ---------- Station 1: Lagerplatz (sesshaft werden, Lückentext aus dem Heft) ---------- */
+const CL_HEFT=[
+ ()=>clozeT(CL_HINT,'Die Altsteinzeit endete mit dem Übergang zur [Jungsteinzeit] vor etwa [10 000] Jahren. Hier begannen die Menschen, [wilde Tiere zu zähmen] und diese als Haustiere zu halten. So wurden unsere Vorfahren [sesshaft].',['5500','Nomaden'],''),
+ ()=>clozeT(CL_HINT,'Die Menschen reisten nicht mehr als [Nomaden] umher. Sie entwickelten sich vom [Jäger] und [Sammler] zum [Vieh- und Ackerbauern].',['sesshaft','Händler'],''),
+ ()=>clozeT(CL_HINT,'Eine der [ersten Regionen], in welchen Menschen [sesshaft] wurden, war der [Fruchtbare Halbmond]. Das war ein sehr fruchtbares und deshalb gut bebaubares, [halbkreisförmiges Gebiet in Vorderasien], das von Mesopotamien bis zum [Mittelmeer] reichte.',['Atlantik','Nomaden'],'')];
+const BEG=[['sesshaft','an einem festen Ort wohnen bleiben'],['Nomaden','Menschen, die von Ort zu Ort umherziehen'],['Jäger und Sammler','Menschen, die sich von Jagd und gesammelten Pflanzen ernähren'],['Ackerbauer','baut Getreide auf Feldern an'],['Viehzüchter','hält und züchtet Tiere'],['Jungsteinzeit','Epoche, in der die Menschen von Ackerbau und Viehzucht lebten'],['neolithische Revolution','Fachwort für den Übergang zu Ackerbau, Viehzucht und Sesshaftigkeit']];
+const gBeg=()=>pairT('Ordne die wichtigen Wörter richtig zu.',BEG,4,BEG.map(b=>`<b>${b[0]}:</b> ${b[1]}`).join('<br>'));
+const ALTJUNG=[['zogen von Ort zu Ort',0],['lebten in Zelten und Höhlen',0],['ernährten sich von Jagen und Sammeln',0],['sammelten wilde Getreidekörner',0],['lebten in festen Häusern und Dörfern',1],['bauten Getreide auf Feldern an',1],['hielten Haustiere wie Schafe und Ziegen',1],['legten Vorräte für den Winter an',1],['töpferten Gefäße aus Ton',1]];
+const gAltJung=()=>sortT('Wie lebten die Menschen? <b>Altsteinzeit</b> oder <b>Jungsteinzeit</b>?',ALTJUNG,6,['Altsteinzeit','Jungsteinzeit'],'In der <b>Altsteinzeit</b> zogen die Menschen als Jäger und Sammler umher. In der <b>Jungsteinzeit</b> wurden sie sesshaft und lebten von Ackerbau und Viehzucht.');
+const MC_SESS=[
+ {q:'Warum blieben die Menschen in der Jungsteinzeit an einem Ort?',c:['Sie mussten ihre Felder mehrmals im Jahr bearbeiten','Weil sie nicht mehr laufen wollten','Weil es keine Tiere mehr gab','Weil der König es befahl'],e:'Säen, pflegen, ernten: Felder brauchen das ganze Jahr Arbeit. Deshalb wurden die Menschen <b>sesshaft</b>.'},
+ {q:'Was fanden die Menschen über wilde Getreidekörner heraus?',c:['Wenn man einen Teil der Körner wieder aussät, wächst neues Getreide','Dass man sie nicht essen kann','Dass sie nur im Winter wachsen','Dass Tiere sie pflanzen'],e:'So legten die Menschen die ersten <b>Felder</b> an.'},
+ {q:'Wie nennen Forscher den großen Wandel vom Jäger und Sammler zum Bauern?',c:['Neolithische Revolution','Industrielle Revolution','Völkerwanderung','Eiszeit'],e:'„Neolithikum“ ist das Fachwort für die <b>Jungsteinzeit</b>.'},
+ {q:'Warum mussten die Menschen Häuser bauen?',c:['Um im Winter Vorräte trocken zu lagern und genug zu essen zu haben','Damit sie besser jagen konnten','Weil Zelte verboten waren','Um Tiere zu verstecken'],e:'Aus vielen Häusern wurden die ersten <b>Dörfer</b>.'}];
+
+/* ---------- Station 2: Kornfeld (Ackerbau, Fruchtbarer Halbmond, Ausbreitung) ---------- */
+const MC_ACK=[
+ {q:'Wo begannen die Menschen zuerst mit dem Ackerbau?',c:['In Vorderasien, im fruchtbaren Gebiet an den Flüssen Euphrat und Tigris (Fruchtbarer Halbmond)','In Mitteleuropa','In Amerika','In Skandinavien'],e:'Das Gebiet reichte von <b>Mesopotamien</b> bis zum <b>Mittelmeer</b> und hatte die Form eines Halbmonds.'},
+ {q:'An welchen zwei Flüssen lag das erste Ackerbaugebiet?',c:['Euphrat und Tigris','Rhein und Donau','Nil und Kongo','Elbe und Oder'],e:'Das Land zwischen den Flüssen heißt <b>Mesopotamien</b> („Zwischenstromland“).'},
+ {q:'Wann begann die Jungsteinzeit in <b>Mitteleuropa</b>, also bei uns?',c:['Um 5500 v. Chr.','Vor 1 Million Jahren','Um 1500 n. Chr.','Im Jahr 0'],e:'In Vorderasien schon vor etwa 10 000 Jahren, bei uns erst um <b>5500 v. Chr.</b> Sie endete um 2200 v. Chr.'},
+ {q:'Wie kam der Ackerbau nach Europa?',c:['Wahrscheinlich wanderten die ersten Bauern aus Vorderasien ein und brachten ihre Lebensweise mit','Er wurde mit dem Flugzeug gebracht','Er entstand in Europa zuerst','Durch Bücher'],e:'Auf der Karte siehst du: Der Ackerbau breitete sich vom 9. bis zum 6. Jahrtausend v. Chr. Schritt für Schritt nach Europa aus.'},
+ {q:'Welche Tiere züchteten die ersten Bauern?',c:['Schafe, Ziegen, Schweine und Rinder','Löwen und Tiger','Pinguine','Elefanten'],e:'Sie lieferten <b>Fleisch, Milch, Felle und Wolle</b>.'}];
+const TIERNUTZ=[['Schaf','Wolle, Milch, Fleisch, Fell'],['Ziege','Milch, Fleisch, Fell'],['Rind','Fleisch, Milch, Leder, Zugkraft'],['Schwein','Fleisch']];
+const gTier=()=>pairT('Was lieferten die Haustiere den Menschen?',TIERNUTZ,4,'Schafe, Ziegen, Schweine und Rinder waren die ersten Haustiere der Bauern.');
+const gAusb=()=>orderT('Die Karte „Der Ackerbau breitet sich aus“: Bring die Gebiete in die Reihenfolge, in der dort Ackerbau begann.',['Vorderasien (Euphrat und Tigris), 9./8. Jahrtausend v. Chr.','Südosteuropa, z. B. Griechenland, 7./6. Jahrtausend v. Chr.','Mitteleuropa, ab etwa 5500 v. Chr.'],'Der Ackerbau kam von <b>Südosten</b> nach Europa.');
+const TF_ACK=[['Die Jungsteinzeit begann überall auf der Welt zur gleichen Zeit.',false,'Falsch: In Vorderasien vor etwa 10 000 Jahren, in Mitteleuropa erst um 5500 v. Chr.'],['Der Fruchtbare Halbmond liegt in Vorderasien.',true,'Richtig.'],['Die ersten Bauern hielten Schafe, Ziegen, Schweine und Rinder.',true,'Richtig.']];
+
+/* ---------- Station 3: Werkzeughütte (Erfindungen) ---------- */
+const ERF=[['Steinbeil','Bäume fällen und Wald roden'],['Hacke','im Frühjahr den Boden lockern'],['Sichel mit Feuersteinklinge','Getreide ernten'],['Mahlstein','Getreide zu Mehl mahlen'],['Backofen','Brot backen'],['Tongefäß','Vorräte trocken lagern und über dem Feuer kochen'],['Webstuhl','Stoff weben'],['Rad und Wagen','Lasten transportieren (vor etwa 5000 Jahren erfunden)']];
+const gErf=()=>pairT('Wozu brauchten die Menschen diese <b>Erfindungen</b>?',ERF,4,ERF.map(e=>`<b>${e[0]}:</b> ${e[1]}`).join('<br>'));
+const gBrot=()=>orderT('Vom Wald zum Brot: Bring die Arbeitsschritte in die richtige Reihenfolge.',['Mit Steinbeilen ein Waldstück roden','Im Frühjahr mit Hacken den Boden lockern','Samenkörner aussäen','Im Sommer das Getreide mit Sicheln ernten','Getreide auf dem Mahlstein zu Mehl mahlen','Brot im Backofen backen'],'Ein Teil des Getreides wurde für die nächste <b>Aussaat</b> aufbewahrt.');
+const MC_ERF=[
+ {q:'Welchen besonderen Vorteil hatten Tongefäße?',c:['Sie waren feuerfest, man konnte darin über dem Feuer kochen','Sie waren unzerbrechlich','Sie waren aus Gold','Sie konnten schwimmen'],e:'Außerdem konnte man darin Vorräte <b>trocken</b> lagern.'},
+ {q:'Woran erkennen Archäologen, aus welchem Gebiet ein Tongefäß stammt?',c:['Jedes Gebiet hatte einen eigenen Stil für die Verzierungen','An der Farbe des Himmels','Am Preisschild','Gar nicht'],e:'Viele Gefäße wurden mit <b>Mustern</b> verziert.'},
+ {q:'Woher wissen wir, wie ein Wagen der Jungsteinzeit aussah?',c:['Archäologen fanden Einzelteile im Moor und haben den Holzwagen nachgebaut','Aus alten Fotos','Aus Büchern der Steinzeit','Aus Filmen'],e:'Im Moor bleibt Holz besonders gut erhalten.'},
+ {q:'Wie haben Wissenschaftler herausgefunden, dass der nachgebaute Webstuhl funktioniert?',c:['Sie haben ihn nachgebaut und ausprobiert','Sie haben geraten','Ein Steinzeitmensch hat es erzählt','Sie haben ihn im Museum gekauft'],e:'Hinweise gaben Stoffreste, Webgewichte aus Ton und Felszeichnungen.'},
+ {q:'Woraus war die Klinge der Sichel?',c:['Aus Feuerstein','Aus Eisen','Aus Plastik','Aus Gold'],e:'Metall kannten die Menschen der Jungsteinzeit noch nicht, deshalb heißt sie <b>Stein</b>zeit.'}];
+const gHeute=()=>multiT('Welche Erfindungen der Jungsteinzeit benutzen wir im Prinzip <b>heute noch</b>? Tippe alle an.',['Rad und Wagen','Gefäße zum Kochen','Backofen','Gewebte Stoffe','Smartphone','Elektrischer Strom'],[0,1,2,3],'Rad, Topf, Ofen und Stoff gibt es heute noch, nur aus anderen Materialien.');
+
+/* ---------- Station 4: Handwerkerhaus (Arbeitsteilung) ---------- */
+const HW=[['Weber','webt Kleidung aus Flachsgarn'],['Töpfer','formt Gefäße aus Lehm und Ton'],['Werkzeugmacher','stellt Steinbeile und Klingen her'],['Bergmann','baut Feuerstein in Bergwerken ab'],['Bauer','baut Getreide an und hält Tiere'],['Händler','zieht von Dorf zu Dorf und bietet Waren an']];
+const gHW=()=>pairT('Wer macht was? Die ersten <b>Handwerker</b>.',HW,4,HW.map(h=>`<b>${h[0]}:</b> ${h[1]}`).join('<br>'));
+const MC_HW=[
+ {q:'Was bedeutet <b>Arbeitsteilung</b>?',c:['Jeder macht die Arbeit, die er besonders gut kann, und die anderen profitieren davon','Alle machen alles selbst','Niemand arbeitet','Die Arbeit wird halbiert'],e:'Heute: Die Architektin plant, der Maurer baut die Wände, der Elektriker verlegt Stromleitungen. Begonnen hat das schon in der <b>Jungsteinzeit</b>.'},
+ {q:'Wo gab es besonders viele Weber?',c:['In Dörfern, die viel Flachs anbauten (aus Flachsfasern spann man Garn)','Am Meer','In Höhlen','In Bergwerken'],e:'Die Spezialisierung hing davon ab, was es im Ort gab: Flachs, Feuerstein oder guten Ton.'},
+ {q:'Wo stellten die Menschen vor allem Gefäße her?',c:['An Orten mit gutem Lehm und Ton','Im Wald','Auf dem Feld','Im See'],e:'So entstanden die ersten <b>Handwerke</b>.'},
+ {q:'Welchen Vorteil hatte die Arbeitsteilung?',c:['Spezialisten arbeiteten geschickter und schneller, die Dinge wurden besser','Alle mussten mehr arbeiten','Es gab weniger zu essen','Keinen'],e:'Nachteil: Man ist auf die anderen <b>angewiesen</b>.'}];
+
+/* ---------- Station 5: Marktplatz (Handel und Tauschwirtschaft) ---------- */
+const MC_HAN=[
+ {q:'Was ist <b>Tauschwirtschaft</b>?',c:['Handel ohne Geld: Waren werden gegen andere Waren getauscht','Handel mit Münzen','Einkaufen im Supermarkt','Arbeiten gegen Lohn'],e:'Zum Beispiel ein Steinbeil gegen Getreide, ein Brot oder ein Ferkel.'},
+ {q:'Wo tauschten die Menschen ihre Waren?',c:['Auf Märkten, außerdem zogen Händler von Dorf zu Dorf','Im Internet','In Banken','Gar nicht'],e:'So kamen auch Waren in Dörfer, die sie selbst nicht herstellen konnten.'},
+ {q:'Was konnte ein Töpfer gegen seine Gefäße eintauschen?',c:['Getreide, ein Brot oder ein Ferkel','Geldscheine','Ein Handy','Eisen'],e:'Geld gab es noch nicht.'},
+ {q:'Was war ein Problem beim Tauschen ohne Geld?',c:['Man musste jemanden finden, der genau das hatte, was man brauchte, und der genau das wollte, was man anbot','Es gab keine Waren','Tauschen war verboten','Es war zu einfach'],e:'Später erfanden die Menschen deshalb Geld.'}];
+const TAUSCH=[['Ich bin Töpferin','Ich biete Tongefäße, ich brauche Getreide'],['Ich bin Bauer','Ich biete Getreide, ich brauche ein Steinbeil'],['Ich bin Werkzeugmacher','Ich biete Steinbeile, ich brauche Kleidung'],['Ich bin Weberin','Ich biete Stoff, ich brauche Tongefäße']];
+const gTausch=()=>pairT('Wer bietet was an? Ordne zu.',TAUSCH,4,'Jeder bietet das an, was er gut kann, und tauscht gegen das, was er braucht.');
+const wrTAUSCH=()=>writeT('Du bist Bäuerin oder Bauer und möchtest mit einem Handwerker tauschen. <b>Schreibe</b>, was du anbieten kannst und was du von ihm brauchst.',
+ [['Angebot: Getreide, Brot, Tier (Ferkel), Milch, Wolle',['getreide','brot','ferkel','milch','wolle','fleisch','schaf','ziege']],['Bedarf: Steinbeil, Sichel, Tongefäß, Kleidung',['beil','sichel','gefaess','topf','kleid','stoff','werkzeug']],['Begründung, warum man es braucht',['weil','damit','brauche','um']]],
+ 'Ich bin Bauer und biete <b>Getreide</b> und ein <b>Ferkel</b> an. Vom Werkzeugmacher brauche ich ein neues <b>Steinbeil</b>, <b>weil</b> ich ein Waldstück roden will, um ein neues Feld anzulegen.',
+ 'Was hast du? Was brauchst du? Warum?',2);
+
+/* ---------- Station 6: Pfahlbausteg (Dorfleben, Natur verändern) ---------- */
+const MC_DORF=[
+ {q:'Wo kann man heute nachgebaute <b>Pfahlbauten</b> der Jungsteinzeit besuchen?',c:['In Unteruhldingen am Bodensee','In Berlin','In Hamburg','In Rom'],e:'Archäologen haben die Häuser dort so nachgebaut, wie sie in der Jungsteinzeit und Bronzezeit am Bodensee ausgesehen haben.'},
+ {q:'Womit war Mitteleuropa in der Jungsteinzeit bedeckt?',c:['Mit dichten Urwäldern aus Eichen und Linden','Mit Wüste','Mit Eis','Mit Städten'],e:'Bevor sie Felder anlegen konnten, mussten die Menschen <b>Bäume und Büsche beseitigen</b>.'},
+ {q:'Warum mussten die Menschen nach 15 bis 20 Jahren ein neues Dorf anlegen?',c:['Die Häuser waren baufällig und der Ackerboden war erschöpft','Weil sie Urlaub machten','Weil der Fluss weg war','Weil sie Nomaden wurden'],e:'Dann rodeten sie in einiger Entfernung wieder Wald.'},
+ {q:'Was begann in der Jungsteinzeit und hält bis heute an?',c:['Der Mensch begann, die Natur zu verändern','Die Eiszeit','Das Internet','Die Raumfahrt'],e:'Wälder roden, Felder anlegen, Tiere züchten: Der Mensch formt seine Umwelt.'},
+ {q:'Warum standen die Häuser am Bodensee auf <b>Pfählen</b>?',c:['Der Boden am Ufer war feucht und der Wasserstand des Sees schwankte','Weil die Menschen fliegen wollten','Weil es Pflicht war','Damit die Tiere oben wohnen'],e:'Auf Pfählen blieben die Häuser auch bei Hochwasser trocken. Im feuchten Boden am Bodensee haben sich viele Reste bis heute erhalten.'}];
+const TF_DORF=[['In der Jungsteinzeit begann der Mensch, die Natur zu verändern.',true,'Richtig: z. B. durch das Roden von Wäldern.'],['Die Dörfer blieben über Jahrhunderte an derselben Stelle.',false,'Falsch: Nach 15 bis 20 Jahren waren Häuser und Boden erschöpft, dann zog man weiter.'],['Die Menschen der Jungsteinzeit kannten schon Eisenwerkzeuge.',false,'Falsch: Werkzeuge waren aus Stein, Holz und Knochen.']];
+const wrERF=()=>writeT('<b>Beschreibe</b>, wie sich das Leben der Menschen in der Jungsteinzeit verändert hat. Nenne mindestens drei Veränderungen.',
+ [['sesshaft statt Nomaden',['sesshaft','nomad','ort']],['Ackerbau (Getreide, Felder)',['ackerbau','getreide','feld']],['Viehzucht (Haustiere)',['vieh','tier','schaf','ziege','rind']],['Häuser und Dörfer, Vorräte',['haus','haeuser','dorf','vorrat']],['Erfindungen (Tongefäße, Webstuhl, Rad …)',['ton','gefaess','webstuhl','rad','beil','sichel','backofen']],['Arbeitsteilung und Handel',['arbeitsteilung','handwerk','handel','tausch']]],
+ 'In der Jungsteinzeit wurden die Menschen <b>sesshaft</b>, sie zogen nicht mehr als Nomaden umher. Sie lebten vom <b>Ackerbau</b> und bauten Getreide auf Feldern an, und von der <b>Viehzucht</b> mit Schafen, Ziegen, Schweinen und Rindern. Sie bauten <b>Häuser und Dörfer</b> und legten Vorräte an. Neue <b>Erfindungen</b> wie Tongefäße, Sicheln, Backofen, Webstuhl und später das Rad erleichterten das Leben. Es entstanden <b>Arbeitsteilung</b>, erste Handwerke und <b>Tauschhandel</b>.',
+ 'Wohnen, Ernährung, Erfindungen, Arbeit.',3);
+
+/* ============ Welten ============ */
+const W=[
+ {id:'lager',name:'Lagerplatz',icon:'🔥',topic:'Vom Jäger und Sammler zum Bauern · sesshaft werden · dein Hefteintrag',build:()=>shuffle([pick(CL_HEFT)(),pick(CL_HEFT)(),gBeg(),gAltJung(),poolMC(pick(MC_SESS))])},
+ {id:'feld',name:'Kornfeld',icon:'🌾',topic:'Ackerbau und Viehzucht · Fruchtbarer Halbmond · Ausbreitung nach Europa',build:()=>shuffle([CL_HEFT[2](),gTier(),gAusb(),poolMC(pick(MC_ACK)),poolMC(pick(MC_ACK)),tfT(...pick(TF_ACK))])},
+ {id:'werkzeug',name:'Werkzeughütte',icon:'🪓',topic:'Erfindungen: Steinbeil, Sichel, Mahlstein, Backofen, Tongefäß, Webstuhl, Rad',build:()=>shuffle([gErf(),gBrot(),gHeute(),poolMC(pick(MC_ERF)),poolMC(pick(MC_ERF))])},
+ {id:'handwerk',name:'Handwerkerhaus',icon:'🏺',topic:'Die ersten Handwerker · Arbeitsteilung',build:()=>shuffle([gHW(),gErf(),poolMC(pick(MC_HW)),poolMC(pick(MC_HW)),poolMC(pick(MC_HW))])},
+ {id:'markt',name:'Marktplatz',icon:'🧺',topic:'Handel und Tauschwirtschaft',build:()=>shuffle([gTausch(),poolMC(pick(MC_HAN)),poolMC(pick(MC_HAN)),gHW()]).concat([wrTAUSCH()])},
+ {id:'steg',name:'Pfahlbausteg',icon:'🛖',topic:'Pfahlbauten am Bodensee · der Mensch verändert die Natur · Rückblick',build:()=>shuffle([poolMC(pick(MC_DORF)),poolMC(pick(MC_DORF)),tfT(...pick(TF_DORF)),gAltJung(),gBrot()]).concat([wrERF()])}
+];
+function bossBuild(){
+  const g=[[()=>pick(CL_HEFT)(),'lager'],[gBeg,'lager'],[gAltJung,'lager'],[gTier,'feld'],[()=>poolMC(pick(MC_ACK)),'feld'],[gErf,'werkzeug'],[gBrot,'werkzeug'],[gHW,'handwerk'],[()=>poolMC(pick(MC_HW)),'handwerk'],[gTausch,'markt'],[()=>poolMC(pick(MC_HAN)),'markt'],[()=>poolMC(pick(MC_DORF)),'steg']];
+  return shuffle(g.map(([fn,w])=>Object.assign(fn(),{w})));
+}
+
+/* ============ Ränge & Erfolge ============ */
+const H=window.LernHub, APP='geschichte';
+/* Rang gilt nur in dieser App */
+const RANKS=[['Stallhilfe',0,'#c9a27a'],['Futtermeisterin',200,'#e2a83a'],['Tierpflegerin',500,'#8fcf6a'],['Reitschülerin',900,'#3d8ccf'],['Hofmanagerin',1500,'#9b4fcf'],['Hofchefin',2300,'#c8463d'],['Hof-Legende',3300,'#d4911c']];
+function rankIdx(xp){let r=0;RANKS.forEach((k,i)=>{if(xp>=k[1])r=i;});return r;}
+const starsTotal=()=>W.reduce((s,w)=>s+(S.stars[w.id]||0),0);
+const worldsDone=()=>W.filter(w=>(S.stars[w.id]||0)>0).length;
+const K=k=>S.stats['k_'+k]||0;
+const ACH=[];
+/* Coins statt Erfolgen: pro richtiger Antwort, für neue Sterne, für fertige Runden und den Endgegner */
+const COIN={right:4,round:10,star:20,boss:50,bossFirst:100};
+
+/* ============ Spielstand ============ */
+function defState(){return {name:'',xp:0,stars:{},plays:{},ach:{},stats:{correct:0,byWorld:{},bestCombo:0,cheat:0,nohint:0,bossWins:0,bossPerfect:0},streak:{last:'',days:0}};}
+function merge(d,o){for(const k in o){if(o[k]&&typeof o[k]==='object'&&!Array.isArray(o[k])&&d[k]&&typeof d[k]==='object')merge(d[k],o[k]);else d[k]=o[k];}return d;}
+function load(){try{const r=localStorage.getItem(KEY);if(r)return merge(defState(),JSON.parse(r));}catch(e){}return defState();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+let S=load();
+function todayStr(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function touchStreak(){H.touchStreak();}
+
+/* ============ UI-Grundgerüst ============ */
+const $=s=>document.querySelector(s);
+const view=$('#view');
+function oreStripOld(){
+  let h='';for(let i=0;i<40;i++){const f=i/39;
+    const c=f<.4?(i%2?'#bfe6f5':'#9fd3ea'):f<.6?(i%2?'#8a7e74':'#7a6f66'):(i%2?'#e0572b':'#c4502a');
+    const d=f<.4?`<i style="left:10px;top:10px;background:#fff"></i><i style="left:26px;top:26px;background:#e8f7ff"></i>`:f>=.6?`<i style="left:10px;top:12px;background:#ffd68c"></i><i style="left:26px;top:26px;background:#ffb04a"></i>`:'';
+    h+=`<div class="ore" style="background:${c}">${d}</div>`;}
+  $('#ores').innerHTML=h;
+}
+function oreStrip(){const a=['🌾','🛖','🐐','🌾','🔥','🐑','🪓','🌾','🐄','🏺','🌳','🐖','🌾','🧺','🌳','🐐','🛶','🌾','🐑','🌳'];$('#ores').innerHTML=a.concat(a).map(x=>`<span>${x}</span>`).join('');}
+function updateHeader(){
+  const G=H.get(),r=rankIdx(S.xp),cur=RANKS[r],nxt=RANKS[r+1];
+  $('#rank').innerHTML=`<span class="rankblock" style="background:${cur[2]}"></span><span>${G.name?G.name+' · ':''}${cur[0]}</span>`;
+  const pct=nxt?((S.xp-cur[1])/(nxt[1]-cur[1]))*100:100;
+  $('#xpfill').style.width=Math.min(100,pct)+'%';
+  $('#xptxt').textContent=nxt?`${S.xp} / ${nxt[1]} XP → ${nxt[0]}`:`${S.xp} XP · Höchster Rang!`;
+  $('#streak').textContent=`🔥 ${G.streak.days||0} ${G.streak.days===1?'Tag':'Tage'}`;
+  $('#coinbar').textContent=`🪙 ${H.coins()}`;
+}
+document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{P=null;go(b.dataset.nav);}));
+function go(v){window.scrollTo(0,0);({map:renderMap,sheet:renderSheet,save:renderSave})[v]();}
+
+/* Toasts & Konfetti */
+const tq=[];let tBusy=0;
+function toast(icon,title,name){tq.push([icon,title,name]);if(!tBusy)nextToast();}
+function nextToast(){const t=tq.shift();if(!t){tBusy=0;return;}tBusy=1;const el=document.createElement('div');el.className='toast';
+  el.innerHTML=`<div class="ti">${t[0]}</div><div><div class="tt">${t[1]}</div><div class="tn">${t[2]}</div></div>`;$('#toasts').appendChild(el);
+  setTimeout(()=>{el.classList.add('out');setTimeout(()=>{el.remove();nextToast();},400);},2600);}
+function confetti(n){const cols=['#5fbf3a','#f2c94c','#4ee6e0','#e0473a','#3f7be0','#d9813f'];
+  for(let i=0;i<(n||40);i++){const c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=pick(cols);
+    c.style.animationDuration=(1.6+Math.random()*1.6)+'s';c.style.animationDelay=(Math.random()*.4)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3800);}}
+function checkAch(){registerApp();updateHeader();}
+H.on(ev=>{if(ev.type==='coins'&&ev.why){toast('🪙','+'+ev.n+' Coins',ev.why);}updateHeader();});
+function coins(n,why){if(!n)return;H.addCoins(APP,n,why||'');if(P)P.coins=(P.coins||0)+n;}
+let lastRank=rankIdx(S.xp);
+function gainXP(n){S.xp+=n;const r=rankIdx(S.xp);if(r>lastRank){lastRank=r;toast('⬆️','Neuer Rang!',RANKS[r][0]);confetti(60);}H.addXP(APP,n);}
+function registerApp(){H.registerApp({id:APP,name:'Steinzeit-Dorf',icon:'🛖',fach:'Geschichte',klasse:6,achTotal:0,maxStars:W.length*3,stars:starsTotal()});}
+
+/* ============ Karte ============ */
+function starHtml(n){let h='';for(let i=0;i<3;i++)h+=i<n?'★':'<span class="off">★</span>';return h;}
+function renderMap(){
+  const unlocked=worldsDone()>=4;
+  let h='';
+  if(!H.get().name){
+    h+=`<div class="panel"><h2>Willkommen im Steinzeit-Dorf!</h2><p>Wie heißt du?</p><div class="row"><input class="in" id="nm" maxlength="16" placeholder="Name" style="width:220px"><button class="btn green" id="nmok">Los geht's</button></div></div>`;
+  }
+  h+=`<div class="panel intro"><h2>Geschichte Klasse 6 · Die Jungsteinzeit</h2>
+  <p>Reise 7000 Jahre zurück: Neben dem Hof entsteht ein Dorf der ersten Bauern. Mit jeder Station kommt etwas dazu: Lagerplatz, Kornfeld, Werkzeughütte, Handwerkerhaus, Marktplatz und Pfahlbausteg. Für jede richtige Antwort bekommst du <b>🪙 ${COIN.right} Coins</b>, für jeden neuen Stern <b>🪙 ${COIN.star}</b>. Damit drehst du im Hof am <b>Tier-Automaten</b>.</p>
+  <p class="muted">🎁 Stationen, in denen dir noch Sterne fehlen oder die du lange nicht geübt hast, geben <b>doppelte</b> Belohnung. Wer dieselbe Station am selben Tag immer wieder spielt, bekommt ab der 3. Runde weniger.</p>
+  <p class="muted">Wenn du an 4 Stationen mindestens einen Stern hast, schleicht sich ein Wolfsrudel an die Ziegen …</p></div>
+  <div class="worlds">`;
+  W.forEach((w,i)=>{const s=S.stars[w.id]||0;h+=`<button class="world" data-w="${w.id}"><div class="ic">${w.icon}</div><div><div class="num-badge">STATION ${i+1}</div><div class="nm">${w.name}</div><div class="tp">${w.topic}</div>${(()=>{const pm=H.peekMult(APP,w.id,S.stars[w.id]||0);return pm.label?`<div class="multb ${pm.m<1?'low':''}" style="display:inline-block;margin-top:4px">${pm.label}</div>`:'';})()}${w.note?`<div class="tag">${w.note}</div>`:''}<div class="stars">${starHtml(s)}</div></div></button>`;});
+  h+=`<button class="world boss ${unlocked?'':'locked'}" id="bossbtn"><div class="ic">🐺</div><div><div class="num-badge">ENDGEGNER</div><div class="nm">Das Wolfsrudel</div><div class="tp">${unlocked?'12 gemischte Aufgaben. Du hast 3 Ziegen: Bei jeder falschen Antwort holt sich das Wolfsrudel eine. Beschützt du deine Herde?':`🔒 Noch ${4-worldsDone()} Station(en) mit mindestens 1 Stern nötig`}</div>${S.stats.bossWins?`<div class="stars">👑 ${S.stats.bossWins}× besiegt</div>`:''}</div></button></div>`;
+  view.innerHTML=h;
+  view.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>startWorld(b.dataset.w));
+  $('#bossbtn').onclick=()=>{if(unlocked)startBoss();};
+  const nmok=$('#nmok');if(nmok){const doIt=()=>{const v=$('#nm').value.trim();if(v){H.setName(v);updateHeader();renderMap();}};nmok.onclick=doIt;$('#nm').onkeydown=e=>{if(e.key==='Enter')doIt();};}
+}
+
+/* ============ Spiel ============ */
+let P=null;
+function startWorld(id){const _m=H.roundMult(APP,id,S.stars[id]||0);const w=W.find(x=>x.id===id);const tasks=w.build().map(t=>Object.assign({w:id},t));P={mult:_m,world:id,name:w.name,icon:w.icon,tasks,i:0,res:[],combo:(S.curCombo||0),hints:0,boss:false,secs:0};renderTask();}
+function startBoss(){P={mult:H.roundMult(APP,'boss',3),world:'boss',name:'Das Wolfsrudel',icon:'🐺',tasks:bossBuild(),i:0,res:[],combo:(S.curCombo||0),hints:0,boss:true,hearts:3,secs:0};renderTask();}
+function bossSvg(hp){return `<div class="foxart">${hp>0?'🐺':'🐺💨'}</div>`;}
+function renderTask(){
+  document.onkeydown=null;const t=P.tasks[P.i];P.answered=false;P.usedHint=false;P.taskT=Date.now();
+  let prog='';P.tasks.forEach((_,k)=>{prog+=`<span class="${k<P.res.length?(P.res[k]?'ok':'bad'):(k===P.i?'cur':'')}">${k<P.res.length?(P.res[k]?'🥕':'🍂'):'🌱'}</span>`;});
+  view.innerHTML=`<div class="playtop"><button class="btn small" id="quit">✕ Karte</button><div class="pix" style="font-size:11px">${P.icon} ${P.name}</div><div class="prog">${prog}</div>
+   ${P.boss?`<div class="hearts">${'🐐'.repeat(P.hearts)}${'🦴'.repeat(3-P.hearts)}</div>`:''}${P.mult&&P.mult.label?`<div class="multb ${P.mult.m<1?'low':''}">${P.mult.label}</div>`:''}<div class="combo">${P.combo>=2?'COMBO ×'+P.combo:''}</div></div>
+   ${P.boss?`<div class="boss-art">${bossSvg(P.hearts)}</div>`:''}
+   <div class="panel"><div class="taskhead"><span class="pix">AUFGABE ${P.i+1} / ${P.tasks.length}</span>${t.hint?'<button class="btn small gold" id="hintb">💡 Tipp</button>':''}</div>
+   <div class="q">${t.q}</div><div id="inp"></div><div id="hintbox"></div><div class="fb" id="fb"></div></div>`;
+  $('#quit').onclick=()=>{document.onkeydown=null;logRound(false,null);P=null;renderMap();};
+  if(t.hint)$('#hintb').onclick=()=>{if(P.answered)return;P.usedHint=true;P.hints++;$('#hintbox').innerHTML=`<div class="hintbox">💡 ${t.hint}<br><span class="muted" style="font-size:14px">(Mit Tipp gibt es keinen XP-Bonus.)</span></div>`;$('#hintb').disabled=true;};
+  INPUT[t.kind](t,$('#inp'));
+}
+function parseNum(s){s=String(s).trim().replace(/\s/g,'').replace(',','.');if(s===''||isNaN(+s))return null;return +s;}
+function numOk(v,t){if(v===null)return false;if(t.tol===0)return Math.abs(v-t.ans)<1e-9;const tol=t.tol||0.02;return Math.abs(v-t.ans)<=Math.max(Math.abs(t.ans)*tol,0.005);}
+/* Zehnerpotenz-Eingabe: getrennte Felder ODER alles in einem Feld (6,02*10^23, 6,02·10^23, 6,02x10^23, 6,02e23, 10^-24) */
+function parseSci(mStr,eStr,neg){
+  let s=String(mStr||'').trim().replace(/\s/g,'').replace(/,/g,'.').replace(/[\u2212\u2013\u2014]/g,'-').replace(/[\u00b7\u00d7\u22c5xX*]/g,'*');
+  let m=s.match(/^([-+]?\d*\.?\d+)\*?10\^\(?([-+]?\d+)\)?$/)||s.match(/^([-+]?\d*\.?\d+)[eE]([-+]?\d+)$/);
+  if(m)return (+m[1])*Math.pow(10,+m[2]);
+  m=s.match(/^10\^\(?([-+]?\d+)\)?$/);if(m)return Math.pow(10,+m[1]);
+  const mant=parseNum(s);if(mant===null)return null;
+  const e=String(eStr||'').trim().replace(/\s/g,'').replace(/[\u2212\u2013\u2014]/g,'-');
+  if(e===''||isNaN(+e))return null;
+  let ev=+e;if(neg&&ev>0)ev=-ev;
+  return mant*Math.pow(10,ev);
+}
+/* Taschenrechner wie der TI-30X Pro: + − × ÷, Klammern, EE, (–), delete, clear, enter (= ausrechnen), Prüfen */
+/* Taschenrechner wie der TI-30X Pro: Ziffern, Punkt, (–), EE, + − × ÷, Klammern, delete, clear, enter (= ausrechnen) */
+function calcEval(str){
+  // str: Zahlen mit Punkt, e für EE, ~ für Vorzeichen (–), Operatoren + - * /, Klammern
+  let i=0;const s=str;
+  function peek(){return s[i];}
+  function num(){const m=s.slice(i).match(/^(\d+\.?\d*|\.\d+)(e~?\d+)?/);if(!m)throw 0;i+=m[0].length;return parseFloat(m[0].replace('~','-'));}
+  function primary(){const c=peek();
+    if(c==='('){i++;const v=expr();if(peek()===')')i++;return v;}  // fehlende ")" am Ende wie beim TI ergänzen
+    return num();}
+  function factor(){if(peek()==='~'){i++;return -factor();}const b=primary();if(peek()==='^'){i++;return Math.pow(b,factor());}return b;}
+  function term(){let v=factor();while(peek()==='*'||peek()==='/'){const o=s[i++];const w=factor();v=o==='*'?v*w:v/w;}return v;}
+  function expr(){let v=term();while(peek()==='+'||peek()==='-'){const o=s[i++];const w=term();v=o==='+'?v+w:v-w;}return v;}
+  try{const v=expr();if(i!==s.length||!isFinite(v))return null;return v;}catch(e){return null;}
+}
+function calcFmt(v){if(v===0)return '0';const a=Math.abs(v);
+  if(a>=1e10||a<1e-4){let e=Math.floor(Math.log10(a));let m=v/Math.pow(10,e);m=Math.round(m*1e6)/1e6;if(Math.abs(m)>=10){m/=10;e++;}return {m:String(m),e};}
+  return {m:String(Math.round(v*1e9)/1e9),e:null};}
+function calcPad(t,el,isSci,check){
+  let tok=[],ans=null,done=false;
+  const OP={'+':'+','-':'−','*':'×','/':'÷','^':'^'};
+  const ex=isSci?'<b>6.022 EE 23</b> → 6.022E23 · <b>2.66 EE (–) 23</b> → 2.66E-23':'z. B. <b>2 × 56 + 3 × 16</b>, dann <b>enter</b>';
+  const keys=[['del','delete','fn'],['ac','clear','fn'],['^','^','op'],['sq','x²','op'],['(','(','fn'],[')',')','fn'],['exp','EE','fn'],['/','÷','op'],['7','','dg'],['8','','dg'],['9','','dg'],['*','×','op'],['4','','dg'],['5','','dg'],['6','','dg'],['-','−','op'],['1','','dg'],['2','','dg'],['3','','dg'],['+','+','op'],['0','','dg'],['.','.','dg'],['neg','(–)','dg'],['enter','enter','ok']];
+  el.innerHTML=`<div class="calc"><div class="cdisp" id="cd"></div>
+    <div class="ckeys">${keys.map(([k,l,c])=>`<button type="button" class="ck ${c||''}" data-key="${k}">${l||k}</button>`).join('')}</div>
+    <button type="button" class="btn green" id="calcok" style="width:100%;margin-top:10px;font-size:20px">✔ Ergebnis prüfen</button>
+    <div class="muted" style="font-size:15px;margin-top:8px">Rechne wie auf deinem TI-30X Pro: ${ex}. Mit <b>enter</b> rechnest du aus, mit <b>Ergebnis prüfen</b> gibst du ab. Zehnerpotenzen mit <b>EE</b>, negative Zahlen mit <b>(–)</b>, Hochzahlen mit <b>^</b> (z. B. 2^15).</div>
+    <div id="scimsg" class="hintbox" style="display:none"></div></div>`;
+  const cd=$('#cd');
+  const isOp=x=>x in OP;
+  function toStr(){return tok.map(x=>x==='E'?'e':x==='neg'?'~':x).join('');}
+  function draw(){
+    const line=tok.map(x=>x==='E'?'<span class="ce">E</span>':x==='neg'?'<span class="cneg">-</span>':isOp(x)?`<span class="cop">${OP[x]}</span>`:x).join('');
+    let res='';if(done&&ans!==null){const f=calcFmt(ans);res=f.m.replace('-','<span class="cneg">-</span>')+(f.e!==null?`<span class="ce">E</span>${f.e<0?'<span class="cneg">-</span>':''}${Math.abs(f.e)}`:'');}
+    cd.innerHTML=`<div class="cline">${line}${done?'':'<span class="cur"></span>'}</div><div class="cres">${res}<span class="cunit">${t.unit}</span></div>`;
+  }
+  function compute(){const v=calcEval(toStr());if(v===null){msg('Die Rechnung ist so nicht vollständig, prüfe Klammern und Rechenzeichen.');return false;}ans=v;done=true;return true;}
+  function msg(m){const x=$('#scimsg');x.style.display='block';x.innerHTML=m;}
+  function press(k){
+    if(!P||P.answered||!document.getElementById('cd'))return;$('#scimsg').style.display='none';
+    if(done&&k!=='enter'&&k!=='del'&&k!=='ac'){
+      if(isOp(k)){const f=calcFmt(ans);tok=[...(f.m.startsWith('-')?['neg',...f.m.slice(1)]:f.m)];if(f.e!==null){tok.push('E');if(f.e<0)tok.push('neg');tok.push(...String(Math.abs(f.e)));}}
+      else tok=[];
+      done=false;
+    }
+    const last=tok[tok.length-1];
+    if(/^[0-9]$/.test(k)){if(last===')')tok.push('*');tok.push(k);}
+    else if(k==='.'){if(last===')')tok.push('*');tok.push('.');}
+    else if(k==='neg'){tok.push('neg');}
+    else if(k==='exp'){if(!last||isOp(last)||last==='('||last==='neg')tok.push('1');tok.push('E');}
+    else if(isOp(k)){if(!tok.length&&ans!==null){const f=calcFmt(ans);tok=[...(f.m.startsWith('-')?['neg',...f.m.slice(1)]:f.m)];if(f.e!==null){tok.push('E');if(f.e<0)tok.push('neg');tok.push(...String(Math.abs(f.e)));}}const l2=tok[tok.length-1];if(l2&&isOp(l2))tok[tok.length-1]=k;else if(tok.length)tok.push(k);}
+    else if(k==='sq'){if(last&&/[0-9.)]/.test(last)){tok.push('^','2');}}
+    else if(k==='('){if(last&&(/[0-9.)]/.test(last)))tok.push('*');tok.push('(');}
+    else if(k===')'){tok.push(')');}
+    else if(k==='del'){if(done){done=false;}else tok.pop();}
+    else if(k==='ac'){tok=[];done=false;ans=null;}
+    else if(k==='enter'){if(!tok.length)return;if(done){submit();return;}compute();}
+    draw();
+  }
+  function submit(){
+    if(!P||P.answered)return;
+    if(!done){if(!tok.length){msg('Bitte zuerst eine Zahl oder Rechnung eintippen.');return;}if(!compute())return;draw();}
+    document.onkeydown=null;el.querySelectorAll('.ck').forEach(b=>b.disabled=true);$('#calcok').disabled=true;
+    const [ok,extra]=check(ans);answer(ok,extra);
+  }
+  el.querySelectorAll('.ck').forEach(b=>b.onclick=()=>press(b.dataset.key));
+  $('#calcok').onclick=submit;
+  document.onkeydown=e=>{if(!P||P.answered)return;const k=e.key;let m=null;
+    if(/^[0-9]$/.test(k))m=k;else if(k===','||k==='.')m='.';else if(k==='+')m='+';else if(k==='*'||k==='x'||k==='X')m='*';else if(k==='/'||k===':')m='/';
+    else if(k==='-'){const last=tok[tok.length-1];m=(!tok.length&&!done)||isOp(last)||last==='('||last==='E'?'neg':'-';}
+    else if(k==='('||k===')')m=k;else if(k==='^')m='^';else if(k==='e'||k==='E')m='exp';
+    else if(k==='Backspace')m='del';else if(k==='Escape'||k==='Delete')m='ac';else if(k==='Enter')m='enter';
+    if(m){e.preventDefault();press(m);}};
+  draw();
+}
+const INPUT={
+  val(t,el){el.innerHTML=`<div class="row"><input class="in" id="vin" inputmode="decimal" autocomplete="off" placeholder="Zahl"><span class="unit">${t.unit}</span><button class="btn green" id="vok">Prüfen</button></div>`;
+    const go=()=>{if(P.answered)return;const v=parseNum($('#vin').value);if(v===null){$('#vin').focus();return;}$('#vin').disabled=true;$('#vok').disabled=true;answer(numOk(v,t),`Richtig wäre: <b>${fmt(t.ans,2)} ${t.unit}</b>`);};
+    $('#vok').onclick=go;$('#vin').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go();}};setTimeout(()=>{const x=$('#vin');if(x)x.focus();},50);},
+  mark(t,el){const ox=20,sc=4,W2=ox*2+t.len*sc,y0=40,h=80;
+    const posX=mm=>t.from==='links'?ox+mm*sc:ox+(t.len-mm)*sc;
+    function svg(sel){let r='';for(let i=0;i<=t.len;i++){const x=posX(i);const hh=i%10===0?16:i%5===0?11:6;r+=`<line x1="${x}" y1="${y0-24}" x2="${x}" y2="${y0-24+hh}" stroke="#3b2a1a" stroke-width="${i%10===0?1.5:.8}"/>`;if(i%10===0)r+=`<text x="${x}" y="${y0-28}" font-size="11" text-anchor="middle" fill="#3b2a1a">${i/10}</text>`;}
+      let m='';if(sel!=null){m+=`<line x1="${posX(sel)}" y1="${y0}" x2="${posX(sel)}" y2="${y0+h}" stroke="#3d8ccf" stroke-width="3"/>`;}
+      if(P.answered)m+=`<line x1="${posX(t.target)}" y1="${y0-4}" x2="${posX(t.target)}" y2="${y0+h+4}" stroke="#5da544" stroke-width="3" stroke-dasharray="6 4"/>`;
+      return `<svg viewBox="0 0 ${W2} ${y0+h+26}" id="msvg"><rect x="${ox-4}" y="${y0-26}" width="${t.len*sc+8}" height="22" fill="#e9edf0" stroke="#7d868e" rx="3"/>${r}
+        <rect x="${ox}" y="${y0}" width="${t.len*sc}" height="${h}" fill="#e8c38f" stroke="#7a5230" stroke-width="2"/>
+        ${[0.25,0.5,0.75].map(f=>`<path d="M${ox} ${y0+h*f} Q ${ox+t.len*sc/2} ${y0+h*f+6} ${ox+t.len*sc} ${y0+h*f}" stroke="#c99d6c" fill="none"/>`).join('')}
+        <text x="${t.from==='links'?ox:ox+t.len*sc}" y="${y0+h+20}" font-size="12" text-anchor="${t.from==='links'?'start':'end'}" fill="#3b2a1a">▲ 0 liegt ${t.from==='links'?'links':'rechts'}</text>${m}</svg>`;}
+    el.innerHTML=`<div class="markbox">${svg(null)}</div><div class="muted" style="font-size:15px">Das Lineal (Zahlen in cm) liegt schon am Holz. Tippe auf das Holz, um die Linie zu setzen. Du kannst neu tippen, bis du auf „Prüfen“ drückst.</div><div class="row" style="margin-top:8px"><button class="btn green" id="mok" disabled>Prüfen</button><span id="mval" class="muted"></span></div>`;
+    let sel=null;
+    function bind(){const sv=$('#msvg');sv.addEventListener('click',e=>{if(P.answered)return;const r=sv.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*W2;let mm=t.from==='links'?(x-ox)/sc:t.len-(x-ox)/sc;mm=Math.round(Math.max(0,Math.min(t.len,mm)));sel=mm;el.querySelector('.markbox').innerHTML=svg(sel);bind();$('#mok').disabled=false;$('#mval').textContent='';});}
+    bind();
+    $('#mok').onclick=()=>{if(P.answered||sel==null)return;$('#mok').disabled=true;const ok=Math.abs(sel-t.target)<=1;answer(ok,`Deine Linie liegt bei <b>${sel} mm</b>, richtig sind <b>${t.target} mm</b> (grün gestrichelt).`);el.querySelector('.markbox').innerHTML=svg(sel);};},
+  tap(t,el){const D=DIAG[t.diagram];el.innerHTML=`<div class="curvebox">${drawDiag(D.zones,D.deco,null)}</div><div class="muted" style="font-size:15px">Tippe auf den richtigen Bereich im Schaubild.</div>`;
+    el.querySelectorAll('[data-z]').forEach(z=>z.addEventListener('click',()=>{if(P.answered)return;const v=z.getAttribute('data-z');
+      el.querySelector('.curvebox').innerHTML=drawDiag(D.zones,D.deco,{sel:v,corr:t.zone},D.overlay);const nm=(D.zones.find(q=>q[0]===v)||[])[1];answer(v===t.zone,`Du hast „${nm}“ angetippt.`);}));},
+
+  match(t,el){const sel=t.rows.map(()=>-1);
+    el.innerHTML=`<div class="mrows">${t.rows.map((r,i)=>`<div class="mrow" data-r="${i}"><div class="ml">${r.l}</div><div class="mopts">${t.opts.map((o,j)=>`<button type="button" class="mo" data-r="${i}" data-o="${j}">${o}</button>`).join('')}</div></div>`).join('')}</div><button class="btn green" id="chk" disabled>Prüfen</button>`;
+    el.querySelectorAll('.mo').forEach(b=>b.onclick=()=>{if(P.answered)return;const r=+b.dataset.r,o=+b.dataset.o;sel[r]=o;el.querySelectorAll(`.mo[data-r="${r}"]`).forEach(x=>x.classList.toggle('sel',+x.dataset.o===o));$('#chk').disabled=sel.includes(-1);});
+    $('#chk').onclick=()=>{if(P.answered)return;let ok=true;t.rows.forEach((r,i)=>{const good=sel[i]===r.a;if(!good)ok=false;el.querySelector(`.mrow[data-r="${i}"]`).classList.add(good?'right':'wrong');
+      el.querySelectorAll(`.mo[data-r="${i}"]`).forEach(x=>{x.disabled=true;if(+x.dataset.o===r.a)x.classList.add('corr');});});$('#chk').disabled=true;answer(ok,ok?'':'Grün umrandet = richtige Zuordnung.');};},
+  cloze(t,el){const fill=t.ans.map(()=>null);
+    function draw(){let k=0;const txt=t.text.replace(/\[[^\]]+\]/g,()=>{const i=k++;const v=fill[i];return `<button type="button" class="slot ${v!==null?'full':''}" data-s="${i}">${v!==null?t.pool[v]:'&nbsp;'}</button>`;});
+      el.innerHTML=`<div class="ctext">${txt}</div><div class="cpool">${t.pool.map((w,i)=>`<button type="button" class="cw" data-w="${i}" ${fill.includes(i)?'disabled':''}>${w}</button>`).join('')}</div><button class="btn green" id="chk" ${fill.includes(null)?'disabled':''}>Prüfen</button>`;
+      el.querySelectorAll('.cw').forEach(b=>b.onclick=()=>{if(P.answered)return;const i=fill.indexOf(null);if(i<0)return;fill[i]=+b.dataset.w;draw();});
+      el.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{if(P.answered)return;fill[+b.dataset.s]=null;draw();});
+      $('#chk').onclick=()=>{if(P.answered)return;let ok=true;el.querySelectorAll('.slot').forEach(b=>{const i=+b.dataset.s;const good=t.pool[fill[i]]===t.ans[i];if(!good)ok=false;b.classList.add(good?'right':'wrong');b.disabled=true;});
+        el.querySelectorAll('.cw').forEach(b=>b.disabled=true);$('#chk').disabled=true;let k2=0;const full=t.text.replace(/\[([^\]]+)\]/g,(_,w)=>`<b>${w}</b>`);answer(ok,'');P.tasks[P.i].sol=(ok?'':'Richtig heißt es: ')+full;$('#fb .sol').innerHTML=(ok?'':'Richtig heißt es: ')+full;};}
+    draw();},
+  curve(t,el){el.innerHTML=`<div class="curvebox">${curveSvg(null,true)}</div><div class="muted" style="font-size:15px">Tippe auf den passenden Abschnitt der Kurve (die gestrichelten Bereiche).</div>`;
+    el.querySelectorAll('[data-z]').forEach(z=>z.addEventListener('click',()=>{if(P.answered)return;const v=z.getAttribute('data-z');el.querySelector('.curvebox').innerHTML=curveSvg({sel:v,corr:t.zone},false);answer(v===t.zone,`Du hast ${ZNAME[v]} angetippt.`);}));},
+  multi(t,el){const sel=new Set();
+    el.innerHTML=`<div class="chips">${t.opts.map((o,i)=>`<button type="button" class="chip" data-i="${i}">${o}</button>`).join('')}</div><button class="btn green" id="chk">Prüfen</button>`;
+    el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{if(P.answered)return;const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);b.classList.toggle('sel');});
+    $('#chk').onclick=()=>{if(P.answered)return;const ok=sel.size===t.ans.length&&t.ans.every(a=>sel.has(a));
+      el.querySelectorAll('.chip').forEach(b=>{const i=+b.dataset.i,inA=t.ans.includes(i);b.classList.remove('sel');if(sel.has(i))b.classList.add(inA?'right':'wrong');else if(inA)b.classList.add('miss');b.disabled=true;});
+      $('#chk').disabled=true;answer(ok,ok?'':'Gelb gestrichelt = hat gefehlt, rot = passt nicht.');};},
+  write(t,el){el.innerHTML=`<textarea id="wt" class="wt" placeholder="Schreib deine Antwort hier – oder auf ein Blatt Papier, wie in der Klassenarbeit."></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn blue" id="show">Musterlösung zeigen</button></div><div id="wres"></div>`;
+    $('#show').onclick=()=>{if(P.answered)return;const txt=' '+norm($('#wt').value)+' ';$('#show').disabled=true;$('#wt').readOnly=true;
+      const hits=t.keys.map(([l,kws])=>kws.some(k=>txt.includes(norm(k))));
+      $('#wres').innerHTML=`<div class="sol" style="margin-top:12px"><b>Musterlösung:</b><br>${t.model}</div>
+        <div class="checkbox-panel"><b>Was hattest du?</b><div class="muted" style="font-size:15px;margin-bottom:6px">Hake ehrlich ab, was in deiner Antwort vorkommt${$('#wt').value.trim()?' (erkannte Begriffe sind schon angehakt, bitte prüfen)':''}. Ab <b>${t.need} von ${t.keys.length}</b> Punkten ist die Aufgabe geschafft.</div>
+        ${t.keys.map(([l],i)=>`<label class="chk"><input type="checkbox" data-wk="${i}" ${hits[i]?'checked':''}> ${l}</label>`).join('')}
+        <button class="btn green" id="eval" style="margin-top:10px">Auswerten</button></div>`;
+      $('#eval').onclick=()=>{if(P.answered)return;const n=[...el.querySelectorAll('input[data-wk]')].filter(x=>x.checked).length;el.querySelectorAll('input[data-wk]').forEach(x=>x.disabled=true);$('#eval').disabled=true;
+        t.sol=`Du hattest <b>${n} von ${t.keys.length}</b> Schlüsselpunkten.`+(n>=t.need?' Stark, so gibt es in der Klassenarbeit Punkte!':` Für „geschafft“ brauchst du ${t.need}. Lies die Musterlösung noch einmal und merk dir die fehlenden Punkte.`);
+        answer(n>=t.need,'');};};},
+
+  num(t,el){calcPad(t,el,false,v=>[numOk(v,t),`Richtig wäre: <b>${fmt(t.ans,3)} ${t.unit}</b>`]);},
+  sci(t,el){calcPad(t,el,true,v=>[Math.abs(v-t.ans)<=Math.abs(t.ans)*0.02,`Richtig wäre: <b>${sci(t.ans)} ${t.unit}</b>`]);},
+  mc(t,el){el.innerHTML=`<div class="choices">${t.choices.map((c,i)=>`<button class="btn" data-i="${i}">${c}</button>`).join('')}</div>`;
+    el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(P.answered)return;const i=+b.dataset.i;const ok=i===t.correct;
+      el.querySelectorAll('[data-i]').forEach(x=>{x.disabled=true;if(+x.dataset.i===t.correct)x.classList.add('right');});if(!ok)b.classList.add('wrong');answer(ok,'');});},
+  tf(t,el){el.innerHTML=`<div class="row"><button class="btn green" data-v="1" style="min-width:140px">✔ Wahr</button><button class="btn red" data-v="0" style="min-width:140px">✘ Falsch</button></div>`;
+    el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{if(P.answered)return;const v=b.dataset.v==='1';el.querySelectorAll('[data-v]').forEach(x=>x.disabled=true);answer(v===t.ans,`Richtig ist: <b>${t.ans?'Wahr':'Falsch'}</b>`);});},
+  grid(t,el){const sel=new Set();
+    el.innerHTML=`<div class="elgrid">${t.items.map(s=>`<button class="el" data-s="${s}">${s}</button>`).join('')}</div><button class="btn green" id="chk">Prüfen</button>`;
+    el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{if(P.answered)return;const s=b.dataset.s;sel.has(s)?sel.delete(s):sel.add(s);b.classList.toggle('sel');});
+    $('#chk').onclick=()=>{if(P.answered)return;let ok=sel.size===t.ans.length&&t.ans.every(s=>sel.has(s));
+      el.querySelectorAll('[data-s]').forEach(b=>{const s=b.dataset.s,inA=t.ans.includes(s);b.classList.remove('sel');if(sel.has(s))b.classList.add(inA?'right':'wrong');else if(inA)b.classList.add('miss');b.disabled=true;});
+      $('#chk').disabled=true;answer(ok,ok?'':'Gelb gestrichelt = vergessen, rot = falsch ausgewählt.');};},
+  bal(t,el){const sp=t.r.concat(t.p);const co=sp.map(()=>1);const nr=t.r.length;
+    const elems=[];sp.forEach(f=>Object.keys(parseF(f)).forEach(e=>{if(!elems.includes(e))elems.push(e);}));
+    function counts(side){const c={};sp.forEach((f,k)=>{if((k<nr)!==(side==='L'))return;const p=parseF(f);for(const e in p)c[e]=(c[e]||0)+p[e]*co[k];});return c;}
+    function blocks(e,n){if(n>24)return `<span class="cnt">${n}</span>`;return `<span class="cnt">${n}</span>`+`<span class="blk" style="background:${ECOL[e]||'#888'}"></span>`.repeat(n);}
+    function draw(){
+      let h='<div class="bal">';sp.forEach((f,k)=>{if(k===nr)h+='<span class="op">→</span>';else if(k>0)h+='<span class="op">+</span>';
+        h+=`<div class="sp"><div class="st"><button data-k="${k}" data-d="1">▲</button><button data-k="${k}" data-d="-1">▼</button></div><span class="co">${co[k]}</span><span>${fx(f)}</span></div>`;});
+      h+='</div>';const L=counts('L'),R=counts('R');
+      h+=`<table class="atoms"><tr><th>Atom</th><th>links</th><th>rechts</th></tr>${elems.map(e=>{const ok=L[e]===R[e];const cls=t.noColor?'':(ok?'okc':'badc');return `<tr><td><b>${e}</b> <span class="muted">${EN[e]||''}</span></td><td class="${cls}">${blocks(e,L[e]||0)}</td><td class="${cls}">${blocks(e,R[e]||0)}</td></tr>`;}).join('')}</table>
+      <button class="btn green" id="chk">Prüfen</button>`;
+      el.innerHTML=h;
+      el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(P.answered)return;const k=+b.dataset.k;co[k]=Math.max(1,Math.min(9,co[k]+(+b.dataset.d)));draw();});
+      $('#chk').onclick=()=>{if(P.answered)return;const L=counts('L'),R=counts('R');const bal=elems.every(e=>L[e]===R[e]);const g=co.reduce((a,b)=>gcd(a,b));
+        el.querySelectorAll('[data-k]').forEach(b=>b.disabled=true);$('#chk').disabled=true;
+        answer(bal&&g===1,bal&&g!==1?'Ausgeglichen, aber nicht mit den <b>kleinstmöglichen</b> Zahlen. Alle Koeffizienten lassen sich noch kürzen!':(bal?'':'Noch nicht ausgeglichen. Vergleiche links und rechts in der Tabelle.'));};
+    }
+    draw();},
+  order(t,el){const pool=shuffle(t.steps.map((s,i)=>i));const chosen=[];
+    function draw(){el.innerHTML=`<div class="orderlist">${chosen.map((i,k)=>`<div class="item"><b>${k+1}.</b>${t.steps[i]}</div>`).join('')}</div>
+      <div class="orderpool">${pool.filter(i=>!chosen.includes(i)).map(i=>`<button class="btn" style="text-align:left;background:#4a4a55" data-i="${i}">${t.steps[i]}</button>`).join('')}</div>
+      <div class="row"><button class="btn small" id="rs">↺ Zurücksetzen</button>${chosen.length===t.steps.length?'<button class="btn green" id="chk">Prüfen</button>':''}</div>`;
+      el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(P.answered)return;chosen.push(+b.dataset.i);draw();});
+      $('#rs').onclick=()=>{if(P.answered)return;chosen.length=0;draw();};
+      const c=$('#chk');if(c)c.onclick=()=>{if(P.answered)return;const ok=chosen.every((v,k)=>v===k);c.disabled=true;$('#rs').disabled=true;answer(ok,'');};}
+    draw();}
+};
+function answer(ok,extra){
+  if(P.answered)return;P.answered=true;const t=P.tasks[P.i];let gain=0;
+  P.secs+=Math.min(Date.now()-(P.taskT||Date.now()),300000)/1000;
+  if(ok){P.combo++;S.curCombo=P.combo;S.stats.correct++;const w=t.w||P.world;S.stats.byWorld[w]=(S.stats.byWorld[w]||0)+1;
+    gain=10+(P.usedHint?0:5);if(P.combo%5===0)gain+=10;gain=Math.max(1,Math.round(gain*((P.mult&&P.mult.m)||1)));S.stats.bestCombo=Math.max(S.stats.bestCombo,P.combo);if(t.onOk)t.onOk();S.stats['k_'+t.kind]=(S.stats['k_'+t.kind]||0)+1;if(t.kind==='num'&&/curvebox/.test(t.q))S.stats.curveNum=(S.stats.curveNum||0)+1;}
+  else{P.combo=0;S.curCombo=0;if(P.boss)P.hearts--;}
+  P.res.push(ok);if(gain)gainXP(gain);if(ok)coins(Math.max(1,Math.round(COIN.right*P.mult.m)));
+  const last=P.i===P.tasks.length-1||(P.boss&&P.hearts<=0);
+  $('#fb').innerHTML=(ok?`<div class="ok">✔ Richtig! +${gain} XP · +${Math.max(1,Math.round(COIN.right*P.mult.m))} 🪙${P.combo>=3?' · Combo ×'+P.combo:''}</div>`:`<div class="bad">✘ Leider falsch${P.boss?' · ein Wolf schnappt sich eine Ziege!':''}</div>`)+
+    `<div class="sol">${!ok&&extra?extra+'<br>':''}${t.sol||''}</div><div class="row" style="margin-top:12px"><button class="btn ${ok?'green':'blue'}" id="next">${last?'Ergebnis ▶':'Weiter ▶'}</button></div>`;
+  const hb=$('#hintb');if(hb)hb.disabled=true;
+  save();checkAch();
+  const n=$('#next');n.onclick=()=>{if(last)finish();else{P.i++;renderTask();}};
+  setTimeout(()=>{n.scrollIntoView({behavior:'smooth',block:'center'});},60);
+  document.onkeydown=e=>{if(e.key==='Enter'&&document.activeElement.tagName!=='INPUT'&&$('#next')){e.preventDefault();$('#next').click();}};
+}
+function logRound(done,stars){if(!P||!P.res.length)return;H.logRound({app:APP,appName:'Steinzeit-Dorf',world:P.world,worldName:P.name,boss:P.boss,won:P.boss?P.hearts>0:null,
+  right:P.res.filter(Boolean).length,total:P.res.length,planned:P.tasks.length,stars:stars,secs:Math.round(P.secs),hints:P.hints,done:done});}
+function finish(){
+  document.onkeydown=null;const total=P.tasks.length,right=P.res.filter(Boolean).length;
+  touchStreak();
+  let h='';
+  if(P.boss){
+    const won=P.hearts>0;
+    logRound(true,null);
+    if(won){const first=!S.stats.bossWins;S.stats.bossWins++;if(P.hearts===3)S.stats.bossPerfect++;gainXP(Math.round(100*P.mult.m));coins(first?COIN.bossFirst:Math.round(COIN.boss*P.mult.m),first?'Wölfe zum ersten Mal vertrieben!':'Wölfe vertrieben!');}
+    h=`<div class="panel result"><div class="boss-art">${bossSvg(won?0:3)}</div><h2>${won?'Die Wölfe sind in den Wald geflohen!':'Die Wölfe haben alle Ziegen erwischt …'}</h2>
+     <p>${right} von ${P.res.length} richtig${won?' · <b style="color:var(--gold)">+100 XP</b>':''} · <b>🪙 ${P.coins||0} Coins</b> in dieser Runde</p>
+     <p class="muted">${won?'Super, deine Herde ist in Sicherheit! Das war schon Klassenarbeits-Niveau.':'Übe noch einmal die Stationen, bei denen es gehakt hat, dann vertreibst du die Wölfe beim nächsten Mal!'}</p>
+     <div class="row" style="justify-content:center"><button class="btn green" id="again">Nochmal versuchen</button><button class="btn" id="tomap">Zur Karte</button></div></div>`;
+    if(won)confetti(90);
+  }else{
+    const st=right===total?3:right>=total-1?2:right>=Math.ceil(total*0.6)?1:0;
+    const prev=S.stars[P.world]||0;
+    S.stars[P.world]=Math.max(prev,st);S.plays[P.world]=(S.plays[P.world]||0)+1;
+    logRound(true,st);
+    if(st===3&&P.hints===0)S.stats.nohint++;
+    if(st)gainXP(Math.max(1,Math.round(st*10*P.mult.m)));if(st>prev)coins((st-prev)*COIN.star,(st-prev)===1?'Neuer Stern!':(st-prev)+' neue Sterne!');if(st)coins(Math.round(COIN.round*P.mult.m));
+    h=`<div class="panel result"><h2>${P.icon} ${P.name}: Runde beendet</h2><div class="bigstars">${[0,1,2].map(i=>i<st?'<span>★</span>':'<span class="off">★</span>').join('')}</div>
+     <p>${right} von ${total} richtig${st?` · <b style="color:var(--gold)">+${st*10} XP</b> Sternbonus`:''}${st>prev&&prev>0?' · neuer Rekord!':''} · <b>🪙 ${P.coins||0} Coins</b> verdient</p>
+     <p class="muted">${st===3?'Perfekt! Diese Station hast du im Griff.':st===2?'Fast perfekt. Noch eine Runde für den dritten Stern?':st===1?'Geschafft! Mit etwas Übung holst du mehr Sterne.':'Für einen Stern brauchst du '+Math.ceil(total*0.6)+' richtige. Versuch es gleich nochmal, die Aufgaben sind jedes Mal neu.'}</p>
+     <div class="row" style="justify-content:center"><button class="btn green" id="again">Neue Runde</button><button class="btn" id="tomap">Zur Karte</button></div></div>`;
+    if(st===3)confetti(70);
+  }
+  const wid=P.world;save();checkAch();view.innerHTML=h;window.scrollTo(0,0);
+  $('#again').onclick=()=>{wid==='boss'?startBoss():startWorld(wid);};$('#tomap').onclick=()=>{P=null;renderMap();};
+}
+
+/* ============ Erfolge ============ */
+function renderAch(){
+  const got=H.countApp(APP),G=H.get();
+  view.innerHTML=`<div class="panel"><h2>🏆 Erfolge: ${got} / ${ACH.length}</h2><p class="muted">Sterne gesamt: ${starsTotal()} / 27 · Beste Combo: ${S.stats.bestCombo} · Richtige Antworten: ${S.stats.correct}</p></div>
+  <div class="achs">${ACH.map(([id,ic,n,d])=>{const g=H.has(APP,id);return `<div class="ach ${g?'got':'locked'}"><div class="ai">${g?ic:'🔒'}</div><div><div class="an">${n}</div><div class="ad">${d}</div></div></div>`;}).join('')}</div>
+  <div class="panel" style="margin-top:22px"><h2>🌍 Meta-Erfolge (über alle Lern-Apps)</h2><p class="muted">Jede Lern-App hat ihren eigenen Rang und eigene Erfolge. Diese Meta-Erfolge sammelst du über alle Apps hinweg, im Lern-Hub steht deine ganze Trophäen-Vitrine.</p></div>
+  <div class="achs">${H.globalList().map(([id,ic,n,d,,hid])=>{const g=!!G.ach['hub:'+id];if(hid&&!g){ic='❓';n='???';d='Versteckter Erfolg. Wird später enthüllt …';}return `<div class="ach ${g?'got':'locked'}"><div class="ai">${g?ic:(hid?'❓':'🔒')}</div><div><div class="an">${n}</div><div class="ad">${d}</div></div></div>`;}).join('')}</div>`;
+}
+
+/* ============ Spickzettel ============ */
+function renderSheet(){
+  if(!S.stats.cheat){S.stats.cheat=1;save();}
+  view.innerHTML=`<div class="panel"><h2>📜 Lernzettel Jungsteinzeit</h2><p>Das Wichtigste aus Heft und Buch (S. 38–41).</p></div>
+  <div class="sheet">
+   <div class="card"><h3>🔥 Sesshaft werden</h3><p>Vor etwa <b>10 000</b> Jahren in Vorderasien: Aus <b>Jägern und Sammlern</b> (Nomaden) werden <b>Ackerbauern und Viehzüchter</b>. Sie werden <b>sesshaft</b>, bauen Häuser und Dörfer, legen Vorräte an. Fachwort: neolithische Revolution.</p></div>
+   <div class="card"><h3>🌾 Ackerbau</h3><p>Begann im <b>Fruchtbaren Halbmond</b> (Vorderasien, Euphrat und Tigris, von Mesopotamien bis zum Mittelmeer). In <b>Mitteleuropa</b>: Jungsteinzeit von etwa <b>5500 bis 2200 v. Chr.</b> Haustiere: Schaf, Ziege, Schwein, Rind.</p></div>
+   <div class="card"><h3>🪓 Erfindungen</h3><p>Steinbeil (roden), Hacke (Boden lockern), Sichel mit Feuersteinklinge (ernten), Mahlstein, Backofen, Tongefäß (feuerfest, Vorräte), Webstuhl, Rad und Wagen (vor ca. 5000 Jahren).</p></div>
+   <div class="card"><h3>🏺 Arbeitsteilung</h3><p>Spezialisten: Weber (Flachs), Töpfer (Ton), Werkzeugmacher, Bergleute (Feuerstein), Bauern, Händler. So entstanden die ersten <b>Handwerke</b>.</p></div>
+   <div class="card"><h3>🧺 Tauschwirtschaft</h3><p>Kein Geld: Waren werden auf Märkten gegen Waren getauscht, z. B. Getreide, Brot oder ein Ferkel. Händler ziehen von Dorf zu Dorf.</p></div>
+   <div class="card"><h3>🛖 Natur verändern</h3><p>Urwälder aus Eichen und Linden wurden gerodet. Nach 15–20 Jahren: Häuser baufällig, Boden erschöpft → neues Dorf. Pfahlbauten am Bodensee (Unteruhldingen).</p></div>
+  </div>`;
+}
+
+/* ============ Spielstand ============ */
+function renderSave(){
+  let code='';try{code=btoa(unescape(encodeURIComponent(JSON.stringify({v:2,app:APP,state:S,profil:H.exportData()}))));}catch(e){}
+  view.innerHTML=`<div class="panel"><h2>💾 Spielstand</h2>
+   <p>Name: <input class="in" id="nm2" maxlength="16" value="${(H.get().name||'').replace(/"/g,'&quot;')}" style="width:220px"> <button class="btn small green" id="nmsave">Speichern</button></p>
+   <p class="muted">Dein Fortschritt wird automatisch auf diesem Gerät gespeichert. Der Speichercode enthält diese App <b>und</b> deinen Hof (Name, Serie, Coins und Tiere). Für ein anderes Gerät oder zur Sicherheit kopierst du ihn und fügst ihn dort unter „Laden“ ein.</p>
+   <h3>Speichercode</h3><textarea class="code" id="code" readonly>${code}</textarea>
+   <div class="row" style="margin-top:8px"><button class="btn blue small" id="copy">📋 Kopieren</button><span id="copymsg" class="muted"></span></div>
+   <h3 style="margin-top:20px">Laden</h3><textarea class="code" id="imp" placeholder="Speichercode hier einfügen"></textarea>
+   <div class="row" style="margin-top:8px"><button class="btn green small" id="load">Laden</button><span id="loadmsg"></span></div>
+   <h3 style="margin-top:20px">Neu anfangen</h3><button class="btn red small" id="reset">Diese App zurücksetzen</button><div id="rsbox"></div></div>`;
+  $('#nmsave').onclick=()=>{H.setName($('#nm2').value.trim());updateHeader();};
+  $('#copy').onclick=()=>{const ta=$('#code');try{navigator.clipboard.writeText(ta.value).then(()=>$('#copymsg').textContent='Kopiert!',()=>{ta.select();$('#copymsg').textContent='Markiert, jetzt mit Strg+C kopieren.';});}catch(e){ta.select();$('#copymsg').textContent='Markiert, jetzt mit Strg+C kopieren.';}};
+  $('#load').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('#imp').value.trim()))));if(o.v===2){H.importData(o.profil);S=merge(defState(),o.state);lastRank=rankIdx(S.xp);}else if(typeof o.xp==='number'){S=merge(defState(),o);migrate(true);}else throw 0;save();updateHeader();$('#loadmsg').textContent=' ✔ Geladen!';}catch(e){$('#loadmsg').textContent=' ✘ Der Code ist ungültig.';}};
+  $('#reset').onclick=()=>{$('#rsbox').innerHTML=`<div class="inline-confirm">Rang und Sterne dieser App löschen? (Coins und Tiere auf dem Hof bleiben erhalten.) <button class="btn red small" id="rsyes">Ja, löschen</button> <button class="btn small" id="rsno">Abbrechen</button></div>`;
+    $('#rsyes').onclick=()=>{S=defState();const G=H.get();Object.keys(G.ach).forEach(k=>{if(k.indexOf(APP+':')===0)delete G.ach[k];});H.importData(G);lastRank=0;save();registerApp();updateHeader();renderMap();};$('#rsno').onclick=()=>{$('#rsbox').innerHTML='';};};
+}
+
+/* ============ Start ============ */
+/* Alten Spielstand (vor dem gemeinsamen Profil) einmalig übernehmen */
+function migrate(force){const G=H.get();if(!force&&(S.migrated||!(S.xp>0)))return;
+  if(force||!G.xpByApp[APP]){G.xp+=S.xp;G.xpByApp[APP]=(G.xpByApp[APP]||0)+S.xp;}
+  if(S.name&&!G.name)G.name=S.name;
+  if(S.streak&&S.streak.days>(G.streak.days||0))G.streak=S.streak;
+  if(S.ach)ACH.forEach(([id,ic,n,d])=>{if(S.ach[id]&&!G.ach[APP+':'+id])G.ach[APP+':'+id]={t:S.ach[id],app:APP,icon:ic,name:n,desc:d};});
+  H.importData(G);S.migrated=true;save();}
+oreStrip();updateHeader();renderMap();checkAch();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){window.addEventListener('load',()=>{navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{});});}
+</script>
+</body>
+</html>
