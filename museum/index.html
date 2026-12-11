@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hof-Museum – Geschichte Klasse 6</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pias Tierhof">
+<meta name="theme-color" content="#f6efd9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6efd9;--panel:#fffaf0;--panel2:#fff3dc;--line:#7a5230;--text:#3b2a1a;--muted:#8a7258;--green:#5da544;--green-d:#3f7d2c;--gold:#d4911c;--red:#c8463d;--blue:#3d8ccf;--dia:#3d8ccf;--stone:#b9a58a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text)}
+body{font-family:'Atkinson Hyperlegible',ui-monospace,Menlo,Consolas,monospace;font-size:19px;line-height:1.45;
+  background-image:linear-gradient(rgba(255,255,255,.025) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.025) 2px,transparent 2px);
+  background-size:32px 32px;min-height:100vh}
+h1,h2,h3,.pix{font-family:'Fredoka',system-ui,sans-serif;font-weight:400;letter-spacing:.5px}
+h1{font-size:18px;margin:0;line-height:1.5}
+h2{font-size:15px;margin:0 0 14px;line-height:1.6}
+h3{font-size:12px;margin:0 0 8px;line-height:1.6}
+sub,sup{font-size:.7em;line-height:0}
+button{font-family:inherit;font-size:18px;color:var(--text);cursor:pointer}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px 60px}
+
+/* ore strip */
+.ores{display:flex;overflow:hidden;height:44px;border-bottom:4px solid var(--line)}
+.ore{flex:0 0 44px;height:44px;position:relative;background:#6f6f6f;
+  box-shadow:inset -4px -4px 0 rgba(0,0,0,.28),inset 4px 4px 0 rgba(255,255,255,.12);
+  display:flex;align-items:center;justify-content:center;font-family:'Fredoka',system-ui,sans-serif;font-size:10px;color:rgba(0,0,0,.55)}
+.ore i{position:absolute;width:8px;height:8px}
+/* header */
+header.top{background:#fff3dc;border-bottom:4px solid var(--line)}
+.hrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:12px 14px;max-width:980px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;background:var(--green);box-shadow:inset -4px -4px 0 var(--green-d),inset 4px 4px 0 rgba(255,255,255,.3);border:3px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:18px}
+.player{display:flex;align-items:center;gap:12px;flex:1;min-width:260px}
+.rank{display:flex;align-items:center;gap:8px;font-weight:700}
+.rankblock{width:22px;height:22px;border:3px solid var(--line);box-shadow:inset -3px -3px 0 rgba(0,0,0,.3),inset 3px 3px 0 rgba(255,255,255,.35)}
+.xpbar{flex:1;min-width:120px;height:18px;background:#fffdf6;border:3px solid var(--line);position:relative}
+.xpbar>div{height:100%;background:linear-gradient(#8ff05a,#5fbf3a);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25);transition:width .5s}
+.xptxt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;}
+.streak{font-weight:700;white-space:nowrap}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 12px;max-width:980px;margin:0 auto}
+
+/* buttons */
+.btn{background:#c99d6c;border:3px solid var(--line);padding:9px 16px;
+  box-shadow:inset -4px -4px 0 rgba(0,0,0,.35),inset 4px 4px 0 rgba(255,255,255,.22);}
+.btn:hover{filter:brightness(1.12)}
+.btn:active{box-shadow:inset 4px 4px 0 rgba(0,0,0,.35)}
+.btn:disabled{filter:grayscale(1) brightness(.7);cursor:default}
+.btn.green{background:var(--green)}
+.btn.gold{background:#e2a83a}
+.btn.red{background:#c8463d}
+.btn.blue{background:#3d8ccf}
+.btn.small{font-size:16px;padding:6px 12px}
+.btn.on{background:var(--green)}
+
+/* panels */
+.panel{background:var(--panel);border:4px solid var(--line);box-shadow:inset -4px -4px 0 rgba(0,0,0,.3),inset 4px 4px 0 rgba(255,255,255,.07);padding:18px;margin:16px 0}
+.muted{color:var(--muted)}
+.intro p{margin:6px 0}
+
+/* world map */
+.worlds{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.world{background:var(--panel2);border:4px solid var(--line);padding:14px;text-align:left;display:flex;gap:12px;align-items:flex-start;
+  box-shadow:inset -4px -4px 0 rgba(0,0,0,.35),inset 4px 4px 0 rgba(255,255,255,.08);transition:transform .1s}
+.world:hover{transform:translateY(-3px)}
+.world .ic{font-size:36px;line-height:1;width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:#fff6e3;border:3px solid var(--line);flex:0 0 52px}
+.world .nm{font-family:'Fredoka',system-ui,sans-serif;font-size:11px;line-height:1.6;margin-bottom:4px}
+.world .tp{font-size:15px;color:var(--muted);line-height:1.3}
+.stars{color:var(--gold);font-size:20px;letter-spacing:2px;margin-top:6px}
+.stars .off{color:#dccbad}
+.world.boss{grid-column:1/-1;background:#fde3d6}
+.world.locked{filter:grayscale(.8);opacity:.75}
+.num-badge{font-family:'Fredoka',system-ui,sans-serif;font-size:9px;color:var(--muted)}
+.tag{display:inline-block;font-size:13px;background:#f3d9a8;border:2px solid var(--line);padding:0 6px;margin-top:4px}
+
+/* play */
+.playtop{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.prog{flex:1;display:flex;gap:4px;min-width:180px}
+.prog span{flex:1;height:16px;background:#fffdf6;border:3px solid var(--line)}
+.prog span.ok{background:var(--green)}
+.prog span.bad{background:var(--red)}
+.prog span.cur{background:#e0c9a6}
+.hearts{font-size:22px;letter-spacing:2px}
+.combo{font-family:'Fredoka',system-ui,sans-serif;font-size:10px;color:var(--gold)}
+.q{font-size:21px;margin:6px 0 16px}
+.q .eq{display:inline-block;background:#fff6e3;border:3px solid var(--line);padding:6px 12px;margin:8px 0;font-size:22px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input.in{font-family:inherit;font-size:22px;width:170px;padding:8px 10px;background:#fffdf6;color:var(--text);border:3px solid var(--line);box-shadow:inset 3px 3px 0 rgba(0,0,0,.6)}
+input.in.exp{width:80px}
+input.in:focus{outline:3px solid var(--blue)}
+.unit{font-size:21px}
+.choices{display:grid;gap:10px}
+.choices .btn{text-align:left;font-size:18px;padding:12px 14px;background:#f3e1c0}
+.choices .btn.right{background:var(--green)}
+.choices .btn.wrong{background:var(--red)}
+.fb{margin-top:16px}
+.fb .ok,.fb .bad{font-family:'Fredoka',system-ui,sans-serif;font-size:12px;padding:10px 12px;border:3px solid var(--line);margin-bottom:10px;line-height:1.6}
+.fb .ok{background:#d8efc9}
+.fb .bad{background:#f7d2cc}
+.sol{background:#fff6e3;border:3px solid var(--line);padding:12px 14px;font-size:18px}
+.sol ol{margin:4px 0;padding-left:22px}
+.hintbox{margin-top:12px;background:#fff1c4;border:3px solid var(--line);padding:10px 12px;font-size:17px}
+.taskhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.taskhead .pix{font-size:10px;color:var(--muted)}
+
+/* element grid */
+.elgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-bottom:14px}
+.el{height:64px;font-family:'Fredoka',system-ui,sans-serif;font-size:15px;background:#ead2aa;border:3px solid var(--line);
+  box-shadow:inset -4px -4px 0 rgba(0,0,0,.35),inset 4px 4px 0 rgba(255,255,255,.2)}
+.el.sel{background:var(--blue)}
+.el.right{background:var(--green)}
+.el.wrong{background:var(--red)}
+.el.miss{outline:4px dashed var(--gold);outline-offset:-8px}
+
+/* balance */
+.bal{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:24px;margin:6px 0 14px}
+.sp{display:flex;align-items:center;gap:6px;background:#fff6e3;border:3px solid var(--line);padding:6px 8px}
+.sp .co{font-family:'Fredoka',system-ui,sans-serif;font-size:16px;min-width:26px;text-align:center;color:var(--gold)}
+.sp .st{display:flex;flex-direction:column;gap:3px}
+.sp .st button{width:34px;height:26px;padding:0;font-size:16px;line-height:1;background:#ead2aa;border:2px solid var(--line)}
+.op{font-size:26px;color:var(--muted)}
+table.atoms{border-collapse:collapse;width:100%;font-size:17px;margin-bottom:12px}
+table.atoms td,table.atoms th{border:3px solid var(--line);padding:5px 8px;text-align:left;vertical-align:middle}
+table.atoms th{background:#fff6e3;font-weight:600}
+.blk{display:inline-block;width:13px;height:13px;margin:1px;border:2px solid rgba(0,0,0,.6)}
+.cnt{font-weight:700;margin-right:6px}
+td.okc{background:rgba(95,191,58,.25)} td.badc{background:rgba(224,90,71,.25)}
+
+/* order */
+.orderpool,.orderlist{display:grid;gap:8px;margin-bottom:12px}
+.orderlist .item{background:#fff6e3;border:3px solid var(--line);padding:8px 10px}
+.orderlist .item b{color:var(--gold);margin-right:8px}
+
+/* result */
+.result{text-align:center}
+.bigstars{font-size:58px;color:var(--gold);letter-spacing:6px;margin:10px 0}
+.bigstars .off{color:#dccbad}
+.bigstars span{display:inline-block;animation:pop .45s both}
+.bigstars span:nth-child(2){animation-delay:.25s}.bigstars span:nth-child(3){animation-delay:.5s}
+@keyframes pop{0%{transform:scale(0) rotate(-30deg)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
+.boss-art{display:flex;justify-content:center;margin:6px 0 4px}
+
+/* achievements */
+.achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ach{display:flex;gap:12px;align-items:center;background:var(--panel2);border:4px solid var(--line);padding:10px 12px}
+.ach .ai{font-size:30px;width:50px;height:50px;flex:0 0 50px;display:flex;align-items:center;justify-content:center;background:#fff6e3;border:3px solid var(--line)}
+.ach .an{font-weight:700;font-size:18px}
+.ach .ad{font-size:15px;color:var(--muted);line-height:1.3}
+.ach.locked .ai{filter:grayscale(1) brightness(.5)}
+.ach.locked .an{color:var(--muted)}
+.ach.got{background:#e4f3d6}
+
+/* cheat sheet */
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{background:#f3ead2;color:#2a2418;border:4px solid var(--line);padding:14px;box-shadow:inset -4px -4px 0 rgba(0,0,0,.12)}
+.card h3{color:#5a3d12}
+.card .f{font-size:21px;margin:4px 0}
+.card table{border-collapse:collapse;width:100%;font-size:16px}
+.card td{border:2px solid #b9a77a;padding:2px 6px}
+
+/* toast */
+#toasts{position:fixed;top:12px;right:12px;display:flex;flex-direction:column;gap:10px;z-index:50;pointer-events:none}
+.toast{background:#fffaf0;border:4px solid var(--line);box-shadow:0 0 0 3px #c99d6c;padding:10px 14px;display:flex;gap:12px;align-items:center;min-width:260px;max-width:340px;animation:tin .4s both}
+.toast .ti{font-size:30px}
+.toast .tt{font-family:'Fredoka',system-ui,sans-serif;font-size:9px;color:var(--gold);line-height:1.6}
+.toast .tn{font-weight:700}
+.toast.out{animation:tout .4s both}
+@keyframes tin{from{transform:translateX(120%)}to{transform:none}}
+@keyframes tout{to{transform:translateX(130%)}}
+.confetti{position:fixed;top:-20px;width:12px;height:12px;z-index:40;pointer-events:none;border:2px solid rgba(0,0,0,.5);animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+
+.calc{max-width:420px}
+.cdisp{background:#a9b89c;color:#14180f;border:6px solid #1c1c1f;border-radius:6px;box-shadow:inset 3px 3px 0 rgba(0,0,0,.22);padding:8px 12px;min-height:76px;font-size:30px;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;margin-bottom:12px;word-break:break-all;display:flex;flex-direction:column;justify-content:space-between}
+.cdisp .cline{text-align:left;min-height:1.2em;letter-spacing:.5px}
+.cdisp .ce{font-size:.78em;margin:0 1px}
+.cdisp .cneg{font-size:.8em;position:relative;top:-.12em;margin-right:1px}
+.cdisp .cunit{text-align:right;font-size:.55em;color:#3b4630}
+.cdisp .cur{display:inline-block;width:.5em;height:.95em;margin-left:2px;background:#2a3320;vertical-align:-.1em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.calc .ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;background:#141416;border:4px solid var(--line);border-radius:10px;padding:12px}
+.ck{font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-size:24px;font-weight:600;height:54px;color:#fff;background:#2a2a2e;border:none;border-radius:9px;box-shadow:0 4px 0 #000,inset 0 1px 0 rgba(255,255,255,.12);cursor:pointer;touch-action:manipulation}
+.ck:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
+.ck.dg{background:#e9e9ec;color:#fffdf6}
+.ck.fn{background:#1f1f22;font-size:19px}
+.ck.w2{grid-column:span 2}
+.ck.op{background:#6f8796;font-size:24px}
+.cdisp .cres{text-align:right;font-size:.95em;min-height:1.1em}
+.cdisp .cop{margin:0 3px}
+.ck.ok{background:#6f8796;font-size:19px}
+.ck.op{background:#3a3d44;font-size:24px}
+.ck.go{background:var(--green);font-size:19px}
+.ck.wide{grid-column:span 2}
+.cdisp .cres{text-align:right;font-size:1em;min-height:1.15em;font-weight:700}
+.cdisp .cline{font-size:.8em;word-break:break-all}
+.ck:disabled{filter:grayscale(1) brightness(.7)}
+
+.curvebox{background:#fff6e3;border:3px solid var(--line);padding:6px;margin:8px 0;max-width:520px}
+.curvebox svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.mrows{display:grid;gap:10px;margin-bottom:12px}
+.mrow{background:#fff6e3;border:3px solid var(--line);padding:8px 10px}
+.mrow.right{border-color:var(--green)}.mrow.wrong{border-color:var(--red)}
+.ml{font-size:18px;margin-bottom:6px}
+.mopts{display:flex;flex-wrap:wrap;gap:6px}
+.mo,.cw,.chip{font-family:inherit;font-size:16px;color:var(--text);background:#f3e1c0;border:3px solid var(--line);padding:6px 10px;cursor:pointer;box-shadow:inset -3px -3px 0 rgba(0,0,0,.3),inset 3px 3px 0 rgba(255,255,255,.12);text-align:left}
+.mo.sel,.chip.sel{background:var(--blue)}
+.mo.corr{outline:3px solid var(--green);outline-offset:-3px}
+.mo:disabled,.cw:disabled{cursor:default}
+.cw:disabled{opacity:.35}
+.ctext{font-size:20px;line-height:2.1;background:#fff6e3;border:3px solid var(--line);padding:10px 12px;margin-bottom:12px}
+.slot{font-family:inherit;font-size:17px;min-width:110px;color:var(--text);background:#fffaf0;border:2px dashed #b99a74;padding:2px 8px;margin:0 2px;cursor:pointer;vertical-align:middle}
+.slot.full{border-style:solid;background:#cfe3f6}
+.slot.right{background:#d8efc9;border-color:var(--green)}.slot.wrong{background:#f7d2cc;border-color:var(--red)}
+.cpool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip.right{background:var(--green)}.chip.wrong{background:var(--red)}.chip.miss{outline:3px dashed var(--gold);outline-offset:-5px}
+.wt{width:100%;min-height:130px;font-family:inherit;font-size:18px;background:#fffdf6;color:var(--text);border:3px solid var(--line);padding:10px}
+.checkbox-panel{background:#fff6e3;border:3px solid var(--line);padding:12px;margin-top:12px}
+label.chk{display:flex;gap:10px;align-items:flex-start;font-size:17px;padding:5px 0;cursor:pointer}
+label.chk input{width:22px;height:22px;flex:0 0 22px;margin-top:2px}
+.prog span{display:flex;align-items:center;justify-content:center;font-size:13px;height:24px;line-height:1}
+.prog span.ok,.prog span.bad{background:#fffaf0}
+textarea.code{width:100%;min-height:80px;font-family:ui-monospace,monospace;font-size:13px;background:#fffdf6;color:var(--text);border:3px solid var(--line);padding:8px}
+.inline-confirm{margin-top:10px;background:#f7d2cc;border:3px solid var(--line);padding:10px}
+@media (max-width:560px){body{font-size:17px}.q{font-size:19px}h1{font-size:14px}}
+
+/* ---- Tierhof-Stil ---- */
+h1{font-size:24px}h2{font-size:21px}h3{font-size:17px}
+.pix{font-size:15px!important}.world .nm{font-size:19px}.num-badge{font-size:13px}.combo{font-size:15px}
+.fb .ok,.fb .bad{font-size:17px}.toast .tt{font-size:13px}.taskhead .pix{font-size:14px!important}
+.panel,.world,.card,.toast,.sol,.hintbox,.mrow,.ctext,.checkbox-panel,.orderlist .item,.calc .ckeys,.curvebox,.inline-confirm,.fb .ok,.fb .bad{border-radius:16px}
+.panel,.world,.card{border-width:3px;box-shadow:0 4px 0 rgba(122,82,48,.22)}
+.btn,.mo,.cw,.chip,.slot,input.in,.wt,textarea.code,.el,.prog span{border-radius:10px}
+.btn{box-shadow:0 3px 0 rgba(122,82,48,.35)}
+.btn.green,.btn.red,.btn.blue,.btn.gold,.choices .btn.right,.choices .btn.wrong,.chip.right,.chip.wrong,.mo.sel,.chip.sel{color:#fff}
+.mo,.cw,.chip{box-shadow:0 2px 0 rgba(122,82,48,.3)}
+.world .ic{border-radius:12px;background:#f3e3c3}
+.logo{background:#c8463d;border-radius:10px;box-shadow:none}
+.xpbar{border-radius:10px;overflow:hidden;background:#fffdf6}.xpbar>div{background:linear-gradient(#9bdc6f,#5da544);box-shadow:none}
+.ores{height:46px;border-bottom:3px solid var(--line);background:linear-gradient(#bfe6a8,#8fcf6a);font-size:24px;align-items:flex-end;gap:14px;padding:0 10px;white-space:nowrap}
+.pic{width:100%;max-width:520px;display:block;margin:10px 0;border:3px solid var(--line);border-radius:14px;background:#fffdf6}
+.markbox{max-width:560px;border:3px solid var(--line);border-radius:14px;background:#fffdf6;padding:6px;margin:8px 0}
+.markbox svg{width:100%;height:auto;display:block;touch-action:manipulation;cursor:crosshair}
+.coinbar{font-weight:700;white-space:nowrap}
+.xptxt{font-size:12px;color:#3b2a1a}
+a.btn{color:var(--text)}
+.foxart{font-size:92px;line-height:1;text-align:center}
+.multb{font-size:13px;font-weight:700;padding:2px 8px;border-radius:8px;background:rgba(242,201,76,.18);border:1px solid rgba(242,201,76,.6);white-space:nowrap}.multb.low{background:rgba(150,150,150,.15);border-color:rgba(150,150,150,.5)}
+</style>
+</head>
+<body>
+<div class="ores" id="ores"></div>
+<header class="top">
+  <div class="hrow">
+    <div class="brand"><a href="../" class="btn small" id="hublink" style="text-decoration:none">◀ Hof</a><div class="logo">🏛️</div><h1>Hof-Museum</h1></div>
+    <div class="player">
+      <div class="rank" id="rank"></div>
+      <div class="xpbar"><div id="xpfill" style="width:0"></div><div class="xptxt" id="xptxt"></div></div>
+      <div class="streak" id="streak"></div><div class="coinbar" id="coinbar"></div>
+    </div>
+  </div>
+  <nav class="tabs">
+    <button class="btn small" data-nav="map">🗺 Karte</button>
+    <a class="btn small" href="../#automat" style="text-decoration:none">🎰 Tier-Automat</a>
+    <button class="btn small" data-nav="sheet">📜 Lernzettel</button>
+    <button class="btn small" data-nav="save">💾 Spielstand</button>
+  </nav>
+</header>
+<main class="wrap" id="view"></main>
+<div id="toasts"></div>
+
+<script src="../shared/profil.js"></script>
+<script>
+"use strict";
+/* ============ Daten ============ */
+const KEY='piaMuseum_v1';
+const A={H:1,C:12,N:14,O:16,Na:23,Mg:24,Al:27,S:32,Cl:35.5,Ca:40,Fe:56,Cu:63.5,Zn:65};
+const EN={H:'Wasserstoff',C:'Kohlenstoff',N:'Stickstoff',O:'Sauerstoff',Na:'Natrium',Mg:'Magnesium',Al:'Aluminium',S:'Schwefel',Cl:'Chlor',Ca:'Calcium',Fe:'Eisen',Cu:'Kupfer',Zn:'Zink'};
+const NAMES={H2O:'Wasser',CO2:'Kohlenstoffdioxid',O2:'Sauerstoff',H2:'Wasserstoff',N2:'Stickstoff',Cl2:'Chlor',NaCl:'Natriumchlorid',CH4:'Methan',NH3:'Ammoniak',MgO:'Magnesiumoxid',FeS:'Eisensulfid',HCl:'Chlorwasserstoff',H2SO4:'Schwefelsäure',CaCO3:'Calciumcarbonat',Al2O3:'Aluminiumoxid',Fe2O3:'Eisenoxid',CuO:'Kupferoxid',C2H6O:'Ethanol',ZnCl2:'Zinkchlorid',Cu2S:'Kupfersulfid',C3H8:'Propan',AlCl3:'Aluminiumchlorid',FeCl3:'Eisenchlorid',MgCl2:'Magnesiumchlorid',NaOH:'Natriumhydroxid',CO:'Kohlenstoffmonooxid',Cu2O:'rotes Kupferoxid',Na2O:'Natriumoxid',CaCl2:'Calciumchlorid',Fe:'Eisen',Mg:'Magnesium',C:'Kohlenstoff',Cu:'Kupfer',Al:'Aluminium',S:'Schwefel',Zn:'Zink',Na:'Natrium'};
+const ECOL={H:'#f4f4f4',O:'#e0473a',C:'#3a3a3a',N:'#3f7be0',Cl:'#56c24a',Na:'#9b59d0',Mg:'#c9c9d6',Al:'#a9b4bf',S:'#f2d23c',Ca:'#e8e2c8',Fe:'#b8693a',Cu:'#d9813f',Zn:'#7f97a8'};
+const NA=6.022e23, U=1.66e-24;
+
+/* ============ Helfer ============ */
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pickN=(a,n)=>shuffle(a).slice(0,n);
+const r2=x=>Math.round(x*100)/100;
+function fmt(x,d=2){const p=Math.pow(10,d);return (Math.round(x*p)/p).toLocaleString('de-DE',{maximumFractionDigits:d});}
+function sci(x){let e=Math.floor(Math.log10(Math.abs(x)));let m=x/Math.pow(10,e);m=Math.round(m*100)/100;if(m>=10){m=m/10;e++;}return fmt(m,2)+' · 10<sup>'+e+'</sup>';}
+const fx=f=>f.replace(/(\d+)/g,'<sub>$1</sub>');
+const nm=f=>NAMES[f]||f;
+function parseF(f){const c={};f.replace(/([A-Z][a-z]?)(\d*)/g,(_,e,n)=>{c[e]=(c[e]||0)+(n?+n:1);return '';});return c;}
+function molar(f){const c=parseF(f);let s=0;for(const e in c)s+=A[e]*c[e];return Math.round(s*10)/10;}
+function breakdown(f){const c=parseF(f);return Object.keys(c).map(e=>(c[e]>1?c[e]+' · ':'')+fmt(A[e],1)+' u').join(' + ');}
+function coefHtml(c,f){return (c>1?c+' ':'')+fx(f);}
+function eqHtml(sp,nr){const l=sp.slice(0,nr).map(s=>coefHtml(s[1],s[0])).join(' + ');const r=sp.slice(nr).map(s=>coefHtml(s[1],s[0])).join(' + ');return l+' → '+r;}
+function gcd(a,b){return b?gcd(b,a%b):a;}
+
+/* ============ Aufgaben-Bausteine ============ */
+function num(q,ans,unit,sol,hint,o){return Object.assign({kind:'num',q,ans,unit,sol,hint},o||{});}
+function sciT(q,ans,unit,sol,hint,o){return Object.assign({kind:'sci',q,ans,unit,sol,hint},o||{});}
+function mc(q,choices,e,o){const idx=shuffle(choices.map((_,i)=>i));return Object.assign({kind:'mc',q,choices:idx.map(i=>choices[i]),correct:idx.indexOf(0),sol:e},o||{});}
+const poolMC=p=>mc(p.q,p.c,p.e);
+
+/* ============ Geschichte-Inhalte Klasse 6: LÜP Einstieg + Steinzeit ============ */
+const norm=s=>String(s).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss');
+function tfT(q,a,e){return {kind:'tf',q:`<b>Stimmt das?</b><br>${q}`,ans:a,sol:e};}
+function matchT(q,rows,opts,sol,o){return Object.assign({kind:'match',q,rows,opts,sol},o||{});}
+function sortT(q,pool,n,opts,sol){const rows=pickN(pool,n).map(([l,a])=>({l,a}));return matchT(q,rows,opts,sol);}
+function pairT(q,pairs,n,sol){const sel=pickN(pairs,n);const opts=shuffle(sel.map(p=>p[1]));return matchT(q,sel.map(p=>({l:p[0],a:opts.indexOf(p[1])})),opts,sol);}
+function clozeT(q,text,distract,sol,o){const ans=[];text.replace(/\[([^\]]+)\]/g,(_,w)=>{ans.push(w);return '';});return Object.assign({kind:'cloze',q,text,ans,pool:shuffle(ans.concat(distract)),sol},o||{});}
+function orderT(q,steps,sol){return {kind:'order',q,steps,sol:sol||'<ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>'};}
+function writeT(q,keys,model,hint,need){return {kind:'write',q,keys,model,hint,need:need||Math.ceil(keys.length*0.6),sol:''};}
+function multiT(q,opts,ans,sol){const idx=shuffle(opts.map((_,i)=>i));return {kind:'multi',q,opts:idx.map(i=>opts[i]),ans:ans.map(a=>idx.indexOf(a)),sol};}
+function valT(q,ans,unit,sol,hint,o){return Object.assign({kind:'val',q,ans,unit,sol,hint,tol:0},o||{});}
+const CL_HINT='Tippe auf ein Wort, es wandert in die nächste freie Lücke. Tippe auf eine Lücke, um sie wieder zu leeren.';
+const de=(x,d)=>fmt(x,d===undefined?2:d);
+const DIAG={};
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+
+/* ---------- Station 1: Eingangshalle – Was ist Geschichte? ---------- */
+const CL_GESCH=[
+ ()=>clozeT(CL_HINT,'Geschichte beschäftigt sich mit der [Vergangenheit] der Menschen. Wir fragen, wie die Menschen früher [gelebt] haben und warum sich Dinge [verändert] haben. Dabei hilft uns die Vergangenheit, die [Gegenwart] besser zu verstehen.',['Zukunft','Natur'],''),
+ ()=>clozeT(CL_HINT,'Fachleute, die die Vergangenheit erforschen, heißen [Historiker]. [Archäologen] graben nach Spuren im Boden. Alles, woraus wir etwas über früher erfahren, nennt man [Quellen].',['Astronauten','Geologen'],''),
+ ()=>clozeT(CL_HINT,'Die Zeit, die schon vorbei ist, heißt [Vergangenheit]. Die Zeit, in der wir jetzt leben, heißt [Gegenwart]. Die Zeit, die noch kommt, heißt [Zukunft].',['Epoche','Steinzeit'],'')];
+const MC_GESCH=[
+ {q:'Womit beschäftigt sich das Fach <b>Geschichte</b>?',c:['Mit der Vergangenheit der Menschen und wie sie früher gelebt haben','Mit Pflanzen und Tieren','Mit dem Wetter von morgen','Mit Rechenaufgaben'],e:'Geschichte erforscht die <b>Vergangenheit</b>, um die Gegenwart besser zu verstehen.'},
+ {q:'Was machen <b>Archäologen</b>?',c:['Sie graben Reste aus der Vergangenheit aus und untersuchen sie','Sie sagen das Wetter vorher','Sie bauen Häuser','Sie schreiben Zeitungen'],e:'Archäologen finden z. B. Werkzeuge, Knochen, Gefäße oder Reste von Häusern.'},
+ {q:'Was ist ein <b>Historiker</b>?',c:['Ein Wissenschaftler, der die Geschichte erforscht','Ein Arzt','Ein Bauer','Ein Sportler'],e:'Historiker werten Quellen aus und schreiben auf, was sie herausgefunden haben.'},
+ {q:'Warum lernen wir Geschichte?',c:['Um zu verstehen, wie unsere Welt von heute entstanden ist','Weil früher alles besser war','Damit wir in die Zukunft reisen können','Das hat keinen Grund'],e:'Vieles von heute (Häuser, Brot, Rad, Schrift) hat seinen Ursprung in der Vergangenheit.'},
+ {q:'Was gehört zu deiner <b>eigenen</b> Geschichte?',c:['Fotos von deiner Geburt, dein erster Schultag, Erzählungen deiner Eltern','Der Wetterbericht von morgen','Die Hausaufgaben von nächster Woche','Ein Film über Außerirdische'],e:'Auch jeder Mensch und jede Familie hat eine Geschichte.'}];
+const VGZ=[['Die Pfahlbauten am Bodensee wurden errichtet.',0],['Pia schreibt eine LÜP.',1],['Die ersten Bauern zogen nach Europa.',0],['Menschen fliegen vielleicht einmal zum Mars.',2],['Kolumbus fuhr nach Amerika.',0],['Ich sitze gerade vor dem Tablet.',1],['Ich mache in einigen Jahren meinen Schulabschluss.',2]];
+const gVGZ=()=>sortT('Vergangenheit, Gegenwart oder Zukunft?',VGZ,5,['Vergangenheit','Gegenwart','Zukunft'],'Vergangenheit ist vorbei, Gegenwart ist jetzt, Zukunft kommt noch.');
+const BEG1=[['Geschichte','Erforschung der Vergangenheit der Menschen'],['Historiker','erforscht Geschichte und wertet Quellen aus'],['Archäologe','gräbt Funde aus dem Boden aus'],['Quelle','alles, woraus wir etwas über die Vergangenheit erfahren'],['Museum','Ort, an dem Funde aufbewahrt und gezeigt werden'],['Epoche','ein großer Zeitabschnitt der Geschichte']];
+const gBeg1=()=>pairT('Ordne die Fachwörter richtig zu.',BEG1,4,BEG1.map(b=>`<b>${b[0]}:</b> ${b[1]}`).join('<br>'));
+
+/* ---------- Station 2: Zeitstrahl-Gang – Zeitrechnung ---------- */
+const MC_ZEIT=[
+ {q:'Womit beginnt unsere christliche Zeitrechnung?',c:['Mit der Geburt von Jesus Christus','Mit der Erfindung des Rades','Mit dem Ende der Eiszeit','Mit dem Bau der Pyramiden'],e:'Jahre davor heißen <b>v. Chr.</b> (vor Christus), Jahre danach <b>n. Chr.</b> (nach Christus).'},
+ {q:'Was bedeutet <b>v. Chr.</b>?',c:['vor Christi Geburt','viel Chronik','vor Christus kam der Winter','von Christian'],e:'Bei Jahren <b>v. Chr.</b> zählt man von Christi Geburt aus <b>rückwärts</b>.'},
+ {q:'Gibt es auf dem Zeitstrahl ein <b>Jahr 0</b>?',c:['Nein, auf das Jahr 1 v. Chr. folgt direkt das Jahr 1 n. Chr.','Ja, das Jahr 0 ist Christi Geburt','Ja, aber nur in Schaltjahren','Ja, das Jahr 0 dauerte zwei Jahre'],e:'Die Zahl Null kannten die Menschen damals in Europa noch nicht. Deshalb gibt es <b>kein Jahr 0</b>.'},
+ {q:'Wie viele Jahre hat ein <b>Jahrhundert</b>?',c:['100','10','1000','50'],e:'Ein Jahrzehnt = 10 Jahre, ein <b>Jahrhundert</b> = 100 Jahre, ein Jahrtausend = 1000 Jahre.'},
+ {q:'Wie viele Jahre hat ein <b>Jahrtausend</b>?',c:['1000','100','10','10 000'],e:'Ein <b>Jahrtausend</b> hat 1000 Jahre. Wir leben im 3. Jahrtausend n. Chr.'},
+ {q:'Was ist ein <b>Jahrzehnt</b>?',c:['10 Jahre','100 Jahre','12 Monate','1000 Jahre'],e:'Zum Beispiel die Jahre 2020 bis 2029.'},
+ {q:'Welches Jahr liegt <b>weiter</b> in der Vergangenheit?',c:['500 v. Chr.','200 v. Chr.','100 n. Chr.','2000 n. Chr.'],e:'Bei v. Chr. gilt: Je <b>größer</b> die Zahl, desto <b>länger</b> ist es her.'},
+ {q:'Haben alle Menschen auf der Welt dieselbe Zeitrechnung?',c:['Nein, z. B. Muslime und Juden haben eigene Kalender mit einem anderen Beginn','Ja, alle zählen ab Christi Geburt','Ja, alle zählen ab der Steinzeit','Nein, nur Deutschland hat eine'],e:'Die islamische Zeitrechnung beginnt z. B. im Jahr 622 n. Chr. Die christliche Zeitrechnung wird aber fast überall auf der Welt im Alltag benutzt.'}];
+const ord=n=>n+'.';
+function gJh(){const vc=Math.random()<0.3;let y=ri(1,20)*100-ri(1,99);if(vc)y=ri(1,30)*100-ri(1,99);const jh=Math.ceil(y/100);
+ const ys=vc?`${y} v. Chr.`:`${y} n. Chr.`;
+ return valT(`In welchem <b>Jahrhundert</b> liegt das Jahr <b>${ys}</b>? Gib nur die Zahl ein.`,jh,vc?'. Jh. v. Chr.':'. Jahrhundert',`Das 1. Jahrhundert umfasst die Jahre 1 bis 100. Darum gilt: ${y} liegt im <b>${jh}. Jahrhundert${vc?' v. Chr.':''}</b>.`,'Trick: Die Hunderter um 1 erhöhen (z. B. 1350 → 13 + 1 = 14. Jahrhundert).');}
+function gDauer(){const t=Math.random();
+ if(t<0.4){const y=ri(1,19)*100+ri(0,99);const now=2026;return valT(`Wie viele Jahre ist das Jahr <b>${y}</b> her? (Wir haben das Jahr ${now}.)`,now-y,'Jahre',`${now} − ${y} = <b>${now-y}</b> Jahre.`,'Rechne: heutiges Jahr minus damaliges Jahr.');}
+ if(t<0.75){const a=ri(10,60)*100,b=a-ri(3,40)*100;return valT(`Wie viele Jahre liegen zwischen <b>${a} v. Chr.</b> und <b>${b} v. Chr.</b>?`,a-b,'Jahre',`Beide Jahre liegen vor Christus: ${a} − ${b} = <b>${a-b}</b> Jahre.`,'Beide v. Chr.: größere Zahl minus kleinere Zahl.');}
+ const a=ri(2,20)*100,b=a+ri(2,9)*100;return valT(`Wie viele Jahre liegen zwischen <b>${a} n. Chr.</b> und <b>${b} n. Chr.</b>?`,b-a,'Jahre',`${b} − ${a} = <b>${b-a}</b> Jahre.`,'Beide n. Chr.: größere Zahl minus kleinere Zahl.');}
+const ZSTRAHL=[
+ [['Bau der großen Pyramiden in Ägypten','um 2500 v. Chr.'],['Gründung Roms (Sage)','753 v. Chr.'],['Geburt von Jesus Christus','Beginn unserer Zeitrechnung'],['Karl der Große wird Kaiser','800 n. Chr.'],['Kolumbus erreicht Amerika','1492 n. Chr.'],['Erste Menschen auf dem Mond','1969 n. Chr.']],
+ [['Ende der Altsteinzeit in Mitteleuropa','um 9500 v. Chr.'],['Beginn der Jungsteinzeit in Mitteleuropa','um 5500 v. Chr.'],['Ötzi lebt in den Alpen','um 3300 v. Chr.'],['Gründung Roms (Sage)','753 v. Chr.'],['Geburt von Jesus Christus','Jahr 1'],['Kolumbus erreicht Amerika','1492 n. Chr.']]];
+const gZS=()=>{const set=pick(ZSTRAHL);const sel=set.filter((_,i)=>i===0||Math.random()<0.8).slice(0,5);return orderT('Bring die Ereignisse in die richtige Reihenfolge auf dem <b>Zeitstrahl</b> (das älteste zuerst).',sel.map(e=>`${e[0]} (${e[1]})`));};
+function gZahlen(){const pool=[];while(pool.length<5){const vc=Math.random()<0.55;const n=vc?ri(1,60)*50:ri(1,40)*50;const k=(vc?-n:n);if(!pool.some(p=>p.k===k))pool.push({k,s:vc?`${n} v. Chr.`:`${n} n. Chr.`});}
+ pool.sort((a,b)=>a.k-b.k);return orderT('Sortiere die Jahreszahlen auf dem Zeitstrahl, das <b>älteste</b> Jahr zuerst.',pool.map(p=>p.s),'Merke: Bei <b>v. Chr.</b> ist die größere Zahl älter, bei <b>n. Chr.</b> die kleinere.<br>'+pool.map(p=>p.s).join(' → '));}
+const TF_ZEIT=[['Das Jahr 300 v. Chr. liegt weiter zurück als das Jahr 100 v. Chr.',true,'Richtig: Bei v. Chr. ist die größere Zahl älter.'],['Auf das Jahr 1 v. Chr. folgt das Jahr 0.',false,'Falsch: Es gibt kein Jahr 0. Auf 1 v. Chr. folgt 1 n. Chr.'],['Wir leben im 21. Jahrhundert.',true,'Richtig: Die Jahre 2001 bis 2100 sind das 21. Jahrhundert.'],['Das Jahr 1850 liegt im 18. Jahrhundert.',false,'Falsch: 1850 liegt im 19. Jahrhundert (1801 bis 1900).']];
+
+/* ---------- Station 3: Fundkammer – Quellenarten und Darstellungen ---------- */
+const QART=[['Steinbeil',0],['Tonscherbe',0],['Knochen eines Mammuts',0],['Münze',0],['Faustkeil',0],['Höhlenmalerei',1],['altes Foto',1],['Gemälde einer Burg',1],['Brief der Urgroßmutter',2],['Tagebuch',2],['Urkunde',2],['Inschrift auf einem Grabstein',2],['Opa erzählt von seiner Kindheit',3],['Interview mit einer Zeitzeugin',3]];
+const gQart=()=>sortT('Welche <b>Quellenart</b> ist das?',QART,6,['Sachquelle','Bildquelle','Schriftquelle','mündliche Quelle'],'<b>Sachquellen:</b> Gegenstände (Werkzeuge, Knochen, Gebäude)<br><b>Bildquellen:</b> Bilder aus der Zeit (Höhlenmalerei, Fotos, Gemälde)<br><b>Schriftquellen:</b> Geschriebenes (Briefe, Urkunden, Inschriften)<br><b>Mündliche Quellen:</b> Erzählungen von Zeitzeugen');
+const QD=[['ein Faustkeil, gefunden in einer Höhle',0],['eine echte Höhlenmalerei',0],['der Brief eines Soldaten von damals',0],['eine Tonscherbe aus der Jungsteinzeit',0],['der Text im Geschichtsbuch',1],['eine heutige Zeichnung, wie ein Steinzeitdorf ausgesehen haben könnte',1],['ein Film über die Steinzeit',1],['nachgebaute Pfahlbauten im Museum',1],['ein Jugendbuch über einen Steinzeitjungen',1]];
+const gQD=()=>sortT('<b>Quelle</b> oder <b>Darstellung</b>?',QD,6,['Quelle','Darstellung'],'<b>Quellen</b> stammen aus der Zeit selbst. <b>Darstellungen</b> wurden später gemacht, z. B. von Historikern, Zeichnern oder Filmemachern, und erklären die Vergangenheit.');
+const MC_QU=[
+ {q:'Was ist eine <b>Quelle</b>?',c:['Alles aus der Vergangenheit, das uns etwas über die damalige Zeit verrät','Ein Brunnen','Ein Buch, das heute geschrieben wurde','Ein Film aus dem Kino'],e:'Quellen stammen <b>aus der Zeit selbst</b>.'},
+ {q:'Was ist eine <b>Darstellung</b>?',c:['Etwas, das später über die Vergangenheit gemacht wurde, z. B. ein Schulbuchtext oder eine Rekonstruktionszeichnung','Ein Fund aus der Steinzeit','Ein Brief von damals','Ein Knochen'],e:'Darstellungen entstehen <b>später</b> und beruhen auf Quellen.'},
+ {q:'Warum gibt es aus der Steinzeit <b>keine Schriftquellen</b>?',c:['Die Schrift war noch nicht erfunden','Die Bücher sind verbrannt','Die Menschen wollten nichts aufschreiben','Es gab kein Papier im Laden'],e:'Für die Steinzeit sind wir vor allem auf <b>Sachquellen</b> und Bildquellen (Höhlenmalereien) angewiesen.'},
+ {q:'Welche Quellenart ist ein <b>Faustkeil</b>?',c:['Sachquelle','Schriftquelle','Bildquelle','mündliche Quelle'],e:'Gegenstände sind <b>Sachquellen</b>.'},
+ {q:'Welche Quellenart ist eine <b>Höhlenmalerei</b>?',c:['Bildquelle','Schriftquelle','mündliche Quelle','Darstellung'],e:'Sie wurde von Menschen der Altsteinzeit selbst gemalt, also eine <b>Bildquelle</b>.'},
+ {q:'Eine Zeichnung im Schulbuch zeigt, wie ein Steinzeitlager ausgesehen haben <b>könnte</b>. Was ist das?',c:['Eine Darstellung (Rekonstruktion)','Eine Sachquelle','Eine Schriftquelle','Eine mündliche Quelle'],e:'Der Zeichner lebte nicht in der Steinzeit. Er hat sich das auf Grundlage von Funden <b>vorgestellt</b>.'},
+ {q:'Warum sollte man auch einer Darstellung nicht alles blind glauben?',c:['Sie kann Fehler enthalten oder Vermutungen zeigen, weil der Verfasser nicht dabei war','Weil Darstellungen immer gelogen sind','Weil sie zu bunt sind','Weil sie zu alt sind'],e:'Darum vergleichen Historiker verschiedene Quellen und Darstellungen.'}];
+const TF_QU=[['Ein Brief aus dem Jahr 1900 ist eine Schriftquelle.',true,'Richtig.'],['Ein Film über die Steinzeit ist eine Quelle aus der Steinzeit.',false,'Falsch: Er wurde heute gedreht, also eine Darstellung.'],['Knochen und Werkzeuge sind Sachquellen.',true,'Richtig.'],['Aus der Steinzeit gibt es viele Briefe.',false,'Falsch: Die Schrift war noch nicht erfunden.']];
+
+/* ---------- Station 4: Epochen-Galerie ---------- */
+const EPO=['Urgeschichte (Vorgeschichte): Steinzeit und Metallzeit','Antike (Altertum): z. B. Ägypter, Griechen, Römer','Mittelalter: z. B. Ritter und Burgen','Neuzeit: z. B. Entdeckung Amerikas, Erfindungen, Industrie','Zeitgeschichte: die Zeit, die noch Menschen miterlebt haben'];
+const gEpo=()=>orderT('Bring die <b>Epochen</b> in die richtige Reihenfolge, die älteste zuerst.',EPO.slice(0,ri(4,5)));
+const STZ=['Altsteinzeit: Jäger und Sammler in der Eiszeit','Mittelsteinzeit: Jäger, Sammler und Fischer nach der Eiszeit','Jungsteinzeit: erste Bauern, sesshaft','Bronzezeit','Eisenzeit'];
+const gStz=()=>orderT('Bring die Abschnitte der <b>Urgeschichte</b> in die richtige Reihenfolge.',ri(0,1)?STZ:STZ.slice(0,3));
+const EPOZU=[['Faustkeil und Höhlenmalerei','Urgeschichte'],['Pyramiden und Pharaonen','Antike'],['Ritter und Burgen','Mittelalter'],['Kolumbus erreicht Amerika','Neuzeit'],['Handy und Internet','Zeitgeschichte']];
+const gEpoZu=()=>pairT('Was passt zu welcher <b>Epoche</b>?',EPOZU,4,EPOZU.map(e=>`<b>${e[1]}:</b> ${e[0]}`).join('<br>'));
+const MC_EPO=[
+ {q:'Was ist eine <b>Epoche</b>?',c:['Ein großer Zeitabschnitt in der Geschichte mit typischen Merkmalen','Ein einzelner Tag','Eine Quelle','Ein Museum'],e:'Historiker teilen die Geschichte in Epochen ein, damit man sich besser zurechtfindet.'},
+ {q:'Warum heißt die Steinzeit „Steinzeit“?',c:['Die Menschen stellten ihre Werkzeuge und Waffen vor allem aus Stein her','Die Menschen wohnten in Steinhäusern','Es regnete Steine','Die Menschen aßen Steine'],e:'Daneben nutzten sie auch Holz, Knochen und Geweih. Metall kannten sie noch nicht.'},
+ {q:'Welches Ereignis trennt die <b>Urgeschichte</b> von der Antike?',c:['Die Erfindung der Schrift','Die Erfindung des Autos','Die Entdeckung Amerikas','Die erste Mondlandung'],e:'Ab der Schrift gibt es <b>Schriftquellen</b>. Die Schrift entstand vor etwa 5000 Jahren (um 3000 v. Chr.) in Mesopotamien und Ägypten.'},
+ {q:'In welche drei Abschnitte teilt man die <b>Steinzeit</b>?',c:['Altsteinzeit, Mittelsteinzeit, Jungsteinzeit','Frühzeit, Spätzeit, Neuzeit','Bronzezeit, Eisenzeit, Goldzeit','Antike, Mittelalter, Neuzeit'],e:'Die <b>Altsteinzeit</b> war mit Abstand der längste Abschnitt.'},
+ {q:'Welcher Abschnitt der Steinzeit dauerte am <b>längsten</b>?',c:['Die Altsteinzeit (weit über 2 Millionen Jahre)','Die Mittelsteinzeit','Die Jungsteinzeit','Alle gleich lang'],e:'Die Altsteinzeit macht fast die gesamte Menschheitsgeschichte aus.'},
+ {q:'Was kam nach der Steinzeit?',c:['Die Metallzeit (Bronzezeit, dann Eisenzeit)','Das Mittelalter','Die Eiszeit','Die Neuzeit'],e:'Die Menschen lernten, Metalle zu gewinnen und zu verarbeiten.'},
+ {q:'Wann endete in Mitteleuropa die <b>Altsteinzeit</b> ungefähr?',c:['Mit dem Ende der letzten Eiszeit, vor etwa 11 500 Jahren (um 9500 v. Chr.)','Im Jahr 1492','Vor 100 Jahren','Um 500 n. Chr.'],e:'Danach begann die <b>Mittelsteinzeit</b>. Bücher geben hier leicht unterschiedliche Zahlen an.'},
+ {q:'Wann begann in Mitteleuropa die <b>Jungsteinzeit</b> ungefähr?',c:['Um 5500 v. Chr.','Vor 2 Millionen Jahren','Im Jahr 0','Um 1500 n. Chr.'],e:'In Vorderasien (Fruchtbarer Halbmond) begann sie schon viel früher, vor etwa 10 000 Jahren.'}];
+
+/* ---------- Station 5: Eiszeit-Höhle – Altsteinzeit: Jagdwaffen, Tiere, Wohnort ---------- */
+const WAFFE=[['Faustkeil','Allzweckwerkzeug aus Stein: schneiden, hacken, schaben'],['Speer','langer Holzstab mit Spitze zum Werfen oder Stoßen'],['Speerschleuder','verlängert den Arm, der Speer fliegt weiter und schneller'],['Harpune','Spitze mit Widerhaken aus Knochen oder Geweih, für Fische'],['Schaber','Steinwerkzeug zum Säubern von Fellen'],['Steinklinge','scharfes Steinstück zum Schneiden von Fleisch'],['Knochennadel','zum Nähen von Kleidung aus Fellen']];
+const gWaffe=()=>pairT('<b>Jagdwaffen und Werkzeuge</b> der Altsteinzeit: Wozu dienten sie?',WAFFE,4,WAFFE.map(w=>`<b>${w[0]}:</b> ${w[1]}`).join('<br>'));
+const TIERE=[['Mammut',0],['Wollnashorn',0],['Rentier',0],['Höhlenbär',0],['Wildpferd',0],['Rothirsch',1],['Reh',1],['Wildschwein',1],['Schaf',2],['Ziege',2],['Rind',2]];
+const gTiere=()=>sortT('Welche Tiere gehören wohin?',TIERE,6,['Eiszeit: gejagt in der Altsteinzeit','Wald: gejagt in der Mittelsteinzeit','Haustier: gezüchtet in der Jungsteinzeit'],'<b>Altsteinzeit</b> (Eiszeit): Mammut, Wollnashorn, Rentier, Wildpferd, Höhlenbär<br><b>Mittelsteinzeit</b> (Wälder nach der Eiszeit): Rothirsch, Reh, Wildschwein, Fische<br><b>Jungsteinzeit</b>: Haustiere wie Schaf, Ziege, Rind und Schwein');
+const MAMMUT=[['Fleisch','Nahrung'],['Fell','warme Kleidung und Zeltplanen'],['Knochen','Werkzeuge, Nadeln, Gerüst für Hütten'],['Sehnen','Fäden zum Nähen und Binden'],['Fett','Brennstoff für Lampen'],['Stoßzähne (Elfenbein)','Schmuck und Figuren']];
+const gMammut=()=>pairT('Ein erlegtes Mammut wurde <b>komplett</b> verwertet. Wozu dienten die Teile?',MAMMUT,4,MAMMUT.map(m=>`<b>${m[0]}:</b> ${m[1]}`).join('<br>'));
+const MC_ALT=[
+ {q:'Wo wohnten die Menschen der <b>Altsteinzeit</b>?',c:['In Höhleneingängen, unter Felsdächern und in Zelten aus Fell und Stangen','In Steinhäusern mit Garten','In festen Dörfern','In Pfahlbauten'],e:'Sie waren <b>Nomaden</b> und zogen den Tierherden hinterher, deshalb brauchten sie Unterkünfte, die man schnell auf- und abbauen konnte.'},
+ {q:'Warum zogen die Menschen der Altsteinzeit immer weiter?',c:['Sie folgten den Tierherden und suchten neue Pflanzen zum Sammeln','Weil sie gern Urlaub machten','Weil sie Felder suchten','Weil ihre Häuser kaputt waren'],e:'Als <b>Jäger und Sammler</b> mussten sie dorthin, wo es Nahrung gab.'},
+ {q:'Wie ernährten sich die Menschen der Altsteinzeit?',c:['Durch Jagen, Fischen und Sammeln von Beeren, Nüssen, Wurzeln und Pilzen','Durch Ackerbau','Aus dem Supermarkt','Nur von Fleisch aus dem Stall'],e:'Die Männer und Frauen waren <b>Jäger und Sammler</b>.'},
+ {q:'Warum war das <b>Feuer</b> so wichtig?',c:['Es spendete Wärme und Licht, hielt wilde Tiere fern und man konnte damit Fleisch braten','Es war nur Dekoration','Man brauchte es zum Telefonieren','Es war nicht wichtig'],e:'Mit Feuer konnten die Menschen auch in der kalten <b>Eiszeit</b> überleben.'},
+ {q:'Wie jagten die Menschen große Tiere wie das Mammut?',c:['Gemeinsam in der Gruppe, z. B. trieben sie die Tiere in Fallgruben oder Sümpfe','Allein mit bloßen Händen','Mit Gewehren','Gar nicht'],e:'Nur <b>zusammen</b> hatten sie gegen so große Tiere eine Chance.'},
+ {q:'Wie sah das Klima in der Altsteinzeit bei uns meist aus?',c:['Es war Eiszeit: kalt, mit Steppen und Tundra statt Wald','Tropisch heiß','Genau wie heute','Es gab nur Wüste'],e:'Gletscher bedeckten große Teile Europas. Auf den Steppen lebten Mammuts, Rentiere und Wildpferde.'},
+ {q:'Wozu nutzten die Menschen der Altsteinzeit die Speerschleuder?',c:['Damit der Speer weiter und mit mehr Wucht flog','Zum Feuermachen','Zum Nähen','Zum Kochen'],e:'Die Speerschleuder wirkt wie ein <b>verlängerter Arm</b>.'},
+ {q:'Was haben Archäologen auf der <b>Schwäbischen Alb</b> in Höhlen gefunden?',c:['Sehr alte Kunstwerke wie den Löwenmenschen und Flöten aus Knochen','Ein Auto aus der Steinzeit','Goldmünzen der Römer','Ein Schloss'],e:'Die Funde sind etwa 40 000 Jahre alt und gehören zu den ältesten Kunstwerken der Welt.'}];
+const TF_ALT=[['Die Menschen der Altsteinzeit lebten in festen Dörfern.',false,'Falsch: Sie waren Nomaden und lebten in Höhlen und Zelten.'],['In der Altsteinzeit jagten die Menschen Mammuts und Rentiere.',true,'Richtig.'],['Die Menschen der Altsteinzeit hatten schon Kühe im Stall.',false,'Falsch: Haustiere wie Rinder gab es erst in der Jungsteinzeit.'],['Aus Mammutknochen und Fellen baute man Hütten.',true,'Richtig.']];
+
+/* ---------- Station 6: Waldlager – Mittelsteinzeit ---------- */
+const MC_MIT=[
+ {q:'Was veränderte sich am Ende der Eiszeit?',c:['Es wurde wärmer, Wälder wuchsen, Mammut und Rentier verschwanden oder zogen nach Norden','Es wurde noch kälter','Alle Tiere wurden zu Haustieren','Es entstanden Städte'],e:'Damit begann die <b>Mittelsteinzeit</b>.'},
+ {q:'Welche Tiere jagten die Menschen in der <b>Mittelsteinzeit</b>?',c:['Kleinere, schnelle Waldtiere wie Rothirsch, Reh und Wildschwein, dazu Fische und Vögel','Mammuts','Dinosaurier','Kühe und Schafe aus dem Stall'],e:'Im Wald brauchte man andere Waffen als in der offenen Steppe.'},
+ {q:'Welche Waffe wurde für die Jagd im Wald besonders wichtig?',c:['Pfeil und Bogen','Das Schwert','Die Kanone','Der Faustkeil allein'],e:'Mit <b>Pfeil und Bogen</b> konnte man flinke Tiere aus der Entfernung treffen.'},
+ {q:'Was sind <b>Mikrolithen</b>?',c:['Winzige, scharfe Feuersteinstückchen, z. B. als Pfeilspitzen','Kleine Steinhäuser','Steinzeit-Münzen','Kleine Höhlen'],e:'„Mikro“ heißt klein, „lithos“ heißt Stein.'},
+ {q:'Wie fingen die Menschen der Mittelsteinzeit Fische?',c:['Mit Harpunen, Angelhaken aus Knochen und Reusen, unterwegs im Einbaum','Mit Netzen aus Plastik','Mit Motorbooten','Gar nicht'],e:'Ein <b>Einbaum</b> ist ein Boot aus einem ausgehöhlten Baumstamm.'},
+ {q:'Wie lebten die Menschen in der Mittelsteinzeit?',c:['Weiter als Jäger, Sammler und Fischer, oft länger an guten Plätzen an Seen und Flüssen','Als Ackerbauern in Dörfern','In Burgen','In Städten'],e:'Sesshaft mit Ackerbau wurden sie erst in der <b>Jungsteinzeit</b>.'},
+ {q:'Welches Tier war der erste treue Begleiter des Menschen?',c:['Der Hund (gezähmter Wolf)','Die Katze','Das Pferd','Das Huhn'],e:'Hunde halfen bei der Jagd und bewachten das Lager. Sie wurden schon von Jägern gezähmt, lange vor den anderen Haustieren.'}];
+const ALTMIT=[['Mammut und Wollnashorn jagen',0],['Speerschleuder und Speer',0],['kalte Steppe und Tundra',0],['Rentierherden folgen',0],['Rothirsch und Wildschwein jagen',1],['Pfeil und Bogen',1],['dichter Wald nach der Eiszeit',1],['mit dem Einbaum fischen',1],['Mikrolithen als Pfeilspitzen',1]];
+const gAltMit=()=>sortT('<b>Altsteinzeit</b> oder <b>Mittelsteinzeit</b>?',ALTMIT,6,['Altsteinzeit','Mittelsteinzeit'],'<b>Altsteinzeit:</b> Eiszeit, Steppe, Großwild, Speer<br><b>Mittelsteinzeit:</b> wärmer, Wald, kleinere Tiere, Pfeil und Bogen, Fischfang');
+const CL_MIT=[()=>clozeT(CL_HINT,'Nach dem Ende der [Eiszeit] wurde es wärmer. Es wuchsen dichte [Wälder]. Die Menschen jagten nun [Rothirsche], Rehe und Wildschweine mit [Pfeil und Bogen]. Mit dem [Einbaum] fuhren sie zum Fischen auf Seen und Flüsse.',['Mammuts','Pflug'],'')];
+const TF_MIT=[['In der Mittelsteinzeit bauten die Menschen schon Getreide an.',false,'Falsch: Ackerbau kam erst in der Jungsteinzeit.'],['In der Mittelsteinzeit wurde Pfeil und Bogen wichtig.',true,'Richtig.'],['Nach der Eiszeit breiteten sich Wälder aus.',true,'Richtig.']];
+
+/* ---------- Station 7: Vergleichs-Saal – Altsteinzeit vs. Jungsteinzeit ---------- */
+const VGL=[['Wohnort: Höhlen und Zelte',0],['Wohnort: feste Häuser in Dörfern',1],['Ernährung: jagen und sammeln',0],['Ernährung: Ackerbau und Viehzucht',1],['Lebensweise: Nomaden, ziehen umher',0],['Lebensweise: sesshaft',1],['Tiere: wilde Tiere wie Mammut und Rentier',0],['Tiere: Haustiere wie Schaf, Ziege, Rind',1],['Werkzeuge: Faustkeil, Speer, Speerschleuder',0],['Werkzeuge: geschliffenes Steinbeil, Sichel, Mahlstein',1],['Vorräte: kaum, man nahm nur mit, was man tragen konnte',0],['Vorräte: Getreide in Tongefäßen für den Winter',1],['Kleidung: aus Fellen genäht',0],['Kleidung: auch gewebte Stoffe aus Flachs und Wolle',1]];
+const gVgl=()=>sortT('Vergleich: <b>Altsteinzeit</b> oder <b>Jungsteinzeit</b>?',VGL,6,['Altsteinzeit','Jungsteinzeit'],'<table style="width:100%;font-size:.9em"><tr><th></th><th>Altsteinzeit</th><th>Jungsteinzeit</th></tr><tr><td>Wohnen</td><td>Höhlen, Zelte</td><td>Häuser, Dörfer</td></tr><tr><td>Essen</td><td>Jagen, Sammeln</td><td>Ackerbau, Viehzucht</td></tr><tr><td>Leben</td><td>Nomaden</td><td>sesshaft</td></tr><tr><td>Tiere</td><td>wild (Mammut, Rentier)</td><td>Haustiere</td></tr><tr><td>Werkzeug</td><td>Faustkeil, Speer</td><td>Steinbeil, Sichel, Tongefäß</td></tr></table>');
+const VGLP=[['Höhle und Zelt','festes Haus'],['Jagen und Sammeln','Ackerbau und Viehzucht'],['Nomade','sesshaft'],['Mammut und Rentier','Schaf und Ziege'],['Faustkeil','geschliffenes Steinbeil'],['Fellkleidung','gewebter Stoff']];
+const gVglP=()=>pairT('Was wurde in der <b>Jungsteinzeit</b> daraus? Ordne jeder Sache aus der Altsteinzeit ihr Gegenstück zu.',VGLP,4,VGLP.map(v=>`${v[0]} → <b>${v[1]}</b>`).join('<br>'));
+const MC_VGL=[
+ {q:'Was war die <b>größte Veränderung</b> von der Altsteinzeit zur Jungsteinzeit?',c:['Die Menschen wurden sesshaft und lebten von Ackerbau und Viehzucht','Die Menschen erfanden das Handy','Die Menschen hörten auf zu essen','Es änderte sich nichts'],e:'Fachwort: <b>neolithische Revolution</b>.'},
+ {q:'Was hatten Menschen der Altsteinzeit und der Jungsteinzeit <b>gemeinsam</b>?',c:['Ihre Werkzeuge waren vor allem aus Stein, Holz und Knochen','Beide wohnten in Dörfern','Beide hatten Haustiere wie Rinder','Beide bauten Getreide an'],e:'Metall kannten beide noch nicht, darum gehören beide zur <b>Stein</b>zeit.'},
+ {q:'Warum konnten die Menschen der Altsteinzeit kaum Vorräte anlegen?',c:['Sie zogen ständig umher und konnten nur mitnehmen, was sie tragen konnten','Sie hatten keinen Hunger','Vorräte waren verboten','Sie hatten zu viele Kühlschränke'],e:'Erst sesshafte Bauern lagerten Getreide in <b>Tongefäßen</b>.'},
+ {q:'Warum lohnte es sich in der Jungsteinzeit, feste Häuser zu bauen?',c:['Weil man an einem Ort blieb, um die Felder zu bestellen','Weil die Höhlen alle besetzt waren','Weil Zelte verboten waren','Weil es keine Tiere mehr gab'],e:'Felder brauchen das ganze Jahr über Arbeit.'}];
+const wrVGL=()=>writeT('<b>Vergleiche</b> das Leben in der Altsteinzeit mit dem Leben in der Jungsteinzeit. Schreibe mindestens drei Unterschiede auf.',
+ [['Wohnen: Höhlen/Zelte ↔ Häuser/Dörfer',['hoehle','zelt','haus','haeuser','dorf']],['Ernährung: Jagen/Sammeln ↔ Ackerbau/Viehzucht',['jag','sammel','ackerbau','viehzucht','getreide','feld']],['Lebensweise: Nomaden ↔ sesshaft',['nomad','sesshaft','umher','zogen']],['Tiere: wilde Tiere ↔ Haustiere',['mammut','rentier','haustier','schaf','ziege','rind']],['Werkzeuge: Faustkeil/Speer ↔ Steinbeil/Sichel/Tongefäß',['faustkeil','speer','beil','sichel','gefaess','ton']]],
+ 'In der <b>Altsteinzeit</b> lebten die Menschen als <b>Nomaden</b> in Höhlen und Zelten. In der <b>Jungsteinzeit</b> wurden sie <b>sesshaft</b> und wohnten in festen Häusern und Dörfern. Früher ernährten sie sich vom <b>Jagen und Sammeln</b>, später von <b>Ackerbau und Viehzucht</b>. In der Altsteinzeit jagten sie wilde Tiere wie Mammuts und Rentiere, in der Jungsteinzeit hielten sie <b>Haustiere</b> wie Schafe und Ziegen. Statt Faustkeil und Speer benutzten sie nun Steinbeil, Sichel und Tongefäße.',
+ 'Wohnen, Ernährung, Lebensweise, Tiere, Werkzeuge.',3);
+const wrALT=()=>writeT('<b>Beschreibe</b> das Leben der Menschen in der Altsteinzeit: Wo wohnten sie, was jagten sie und womit?',
+ [['Wohnort: Höhlen, Felsdächer, Zelte',['hoehle','zelt','fels','huette']],['Nomaden, zogen den Tieren hinterher',['nomad','zogen','umher','herde']],['Tiere: Mammut, Rentier, Wildpferd, Wollnashorn',['mammut','rentier','pferd','nashorn','baer']],['Waffen: Speer, Speerschleuder, Faustkeil, Harpune',['speer','faustkeil','schleuder','harpune','klinge']],['Feuer, Fellkleidung, Sammeln',['feuer','fell','sammel','beeren']]],
+ 'Die Menschen der Altsteinzeit waren <b>Jäger und Sammler</b>. Sie lebten als <b>Nomaden</b> und zogen den Tierherden hinterher. Sie wohnten in <b>Höhleneingängen</b>, unter Felsdächern und in <b>Zelten</b> aus Fellen. Sie jagten <b>Mammuts, Rentiere</b> und Wildpferde mit <b>Speeren</b> und der Speerschleuder. Mit dem <b>Faustkeil</b> zerlegten sie die Beute. Das <b>Feuer</b> wärmte sie in der Eiszeit.',
+ 'Wohnort, Lebensweise, Tiere, Waffen.',3);
+
+/* ============ Welten ============ */
+const W=[
+ {id:'halle',name:'Eingangshalle',icon:'🚪',topic:'Einstieg ins Fach: Was ist Geschichte? · Vergangenheit, Gegenwart, Zukunft · Historiker und Archäologen',build:()=>shuffle([pick(CL_GESCH)(),gVGZ(),gBeg1(),poolMC(pick(MC_GESCH)),poolMC(pick(MC_GESCH))])},
+ {id:'zeit',name:'Zeitstrahl-Gang',icon:'📏',topic:'Zeitrechnung: v. Chr. und n. Chr. · kein Jahr 0 · Jahrhundert · Zeitstrahl · rechnen',build:()=>shuffle([poolMC(pick(MC_ZEIT)),poolMC(pick(MC_ZEIT)),gJh(),gDauer(),pick([gZS,gZahlen])(),tfT(...pick(TF_ZEIT))])},
+ {id:'fund',name:'Fundkammer',icon:'🔍',topic:'Quellenarten (Sach-, Bild-, Schrift-, mündliche Quellen) und Darstellungen',build:()=>shuffle([gQart(),gQD(),poolMC(pick(MC_QU)),poolMC(pick(MC_QU)),tfT(...pick(TF_QU))])},
+ {id:'galerie',name:'Epochen-Galerie',icon:'🖼️',topic:'Epochen der Geschichte · Gliederung der Steinzeit: Alt-, Mittel- und Jungsteinzeit',build:()=>shuffle([gEpo(),gStz(),gEpoZu(),poolMC(pick(MC_EPO)),poolMC(pick(MC_EPO))])},
+ {id:'hoehle',name:'Eiszeit-Höhle',icon:'🦣',topic:'Altsteinzeit: Jagdwaffen, Tiere, Wohnort · Feuer · Mammut-Verwertung',build:()=>shuffle([gWaffe(),pick([gTiere,gMammut])(),poolMC(pick(MC_ALT)),poolMC(pick(MC_ALT)),tfT(...pick(TF_ALT))]).concat([wrALT()])},
+ {id:'wald',name:'Waldlager',icon:'🏹',topic:'Mittelsteinzeit: Ende der Eiszeit, Wald, Pfeil und Bogen, Fischfang, Einbaum',build:()=>shuffle([gAltMit(),CL_MIT[0](),poolMC(pick(MC_MIT)),poolMC(pick(MC_MIT)),gTiere(),tfT(...pick(TF_MIT))])},
+ {id:'vergleich',name:'Vergleichs-Saal',icon:'⚖️',topic:'Vergleich Altsteinzeit und Jungsteinzeit: Wohnen, Ernährung, Tiere, Werkzeuge',build:()=>shuffle([gVgl(),gVglP(),poolMC(pick(MC_VGL)),poolMC(pick(MC_VGL)),gTiere()]).concat([wrVGL()])}
+];
+function bossBuild(){
+  const g=[[()=>pick(CL_GESCH)(),'halle'],[gVGZ,'halle'],[()=>poolMC(pick(MC_ZEIT)),'zeit'],[gJh,'zeit'],[gZahlen,'zeit'],[gQart,'fund'],[gQD,'fund'],[gEpo,'galerie'],[gStz,'galerie'],[gWaffe,'hoehle'],[()=>poolMC(pick(MC_ALT)),'hoehle'],[gAltMit,'wald'],[gVgl,'vergleich'],[gVglP,'vergleich']];
+  return shuffle(g.map(([fn,w])=>Object.assign(fn(),{w})));
+}
+
+/* ============ Ränge & Erfolge ============ */
+const H=window.LernHub, APP='museum';
+/* Rang gilt nur in dieser App */
+const RANKS=[['Stallhilfe',0,'#c9a27a'],['Futtermeisterin',200,'#e2a83a'],['Tierpflegerin',500,'#8fcf6a'],['Reitschülerin',900,'#3d8ccf'],['Hofmanagerin',1500,'#9b4fcf'],['Hofchefin',2300,'#c8463d'],['Hof-Legende',3300,'#d4911c']];
+function rankIdx(xp){let r=0;RANKS.forEach((k,i)=>{if(xp>=k[1])r=i;});return r;}
+const starsTotal=()=>W.reduce((s,w)=>s+(S.stars[w.id]||0),0);
+const worldsDone=()=>W.filter(w=>(S.stars[w.id]||0)>0).length;
+const K=k=>S.stats['k_'+k]||0;
+const ACH=[];
+/* Coins statt Erfolgen: pro richtiger Antwort, für neue Sterne, für fertige Runden und den Endgegner */
+const COIN={right:4,round:10,star:20,boss:50,bossFirst:100};
+
+/* ============ Spielstand ============ */
+function defState(){return {name:'',xp:0,stars:{},plays:{},ach:{},stats:{correct:0,byWorld:{},bestCombo:0,cheat:0,nohint:0,bossWins:0,bossPerfect:0},streak:{last:'',days:0}};}
+function merge(d,o){for(const k in o){if(o[k]&&typeof o[k]==='object'&&!Array.isArray(o[k])&&d[k]&&typeof d[k]==='object')merge(d[k],o[k]);else d[k]=o[k];}return d;}
+function load(){try{const r=localStorage.getItem(KEY);if(r)return merge(defState(),JSON.parse(r));}catch(e){}return defState();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+let S=load();
+function todayStr(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function touchStreak(){H.touchStreak();}
+
+/* ============ UI-Grundgerüst ============ */
+const $=s=>document.querySelector(s);
+const view=$('#view');
+function oreStripOld(){
+  let h='';for(let i=0;i<40;i++){const f=i/39;
+    const c=f<.4?(i%2?'#bfe6f5':'#9fd3ea'):f<.6?(i%2?'#8a7e74':'#7a6f66'):(i%2?'#e0572b':'#c4502a');
+    const d=f<.4?`<i style="left:10px;top:10px;background:#fff"></i><i style="left:26px;top:26px;background:#e8f7ff"></i>`:f>=.6?`<i style="left:10px;top:12px;background:#ffd68c"></i><i style="left:26px;top:26px;background:#ffb04a"></i>`:'';
+    h+=`<div class="ore" style="background:${c}">${d}</div>`;}
+  $('#ores').innerHTML=h;
+}
+function oreStrip(){const a=['🏛️','🦣','📜','🌾','🔥','🏹','🪨','🖼️','🐴','🏺','🌳','🦌','📏','🔍','🌳','🐗','🛶','🌾','🐟','🦴'];$('#ores').innerHTML=a.concat(a).map(x=>`<span>${x}</span>`).join('');}
+function updateHeader(){
+  const G=H.get(),r=rankIdx(S.xp),cur=RANKS[r],nxt=RANKS[r+1];
+  $('#rank').innerHTML=`<span class="rankblock" style="background:${cur[2]}"></span><span>${G.name?G.name+' · ':''}${cur[0]}</span>`;
+  const pct=nxt?((S.xp-cur[1])/(nxt[1]-cur[1]))*100:100;
+  $('#xpfill').style.width=Math.min(100,pct)+'%';
+  $('#xptxt').textContent=nxt?`${S.xp} / ${nxt[1]} XP → ${nxt[0]}`:`${S.xp} XP · Höchster Rang!`;
+  $('#streak').textContent=`🔥 ${G.streak.days||0} ${G.streak.days===1?'Tag':'Tage'}`;
+  $('#coinbar').textContent=`🪙 ${H.coins()}`;
+}
+document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{P=null;go(b.dataset.nav);}));
+function go(v){window.scrollTo(0,0);({map:renderMap,sheet:renderSheet,save:renderSave})[v]();}
+
+/* Toasts & Konfetti */
+const tq=[];let tBusy=0;
+function toast(icon,title,name){tq.push([icon,title,name]);if(!tBusy)nextToast();}
+function nextToast(){const t=tq.shift();if(!t){tBusy=0;return;}tBusy=1;const el=document.createElement('div');el.className='toast';
+  el.innerHTML=`<div class="ti">${t[0]}</div><div><div class="tt">${t[1]}</div><div class="tn">${t[2]}</div></div>`;$('#toasts').appendChild(el);
+  setTimeout(()=>{el.classList.add('out');setTimeout(()=>{el.remove();nextToast();},400);},2600);}
+function confetti(n){const cols=['#5fbf3a','#f2c94c','#4ee6e0','#e0473a','#3f7be0','#d9813f'];
+  for(let i=0;i<(n||40);i++){const c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=pick(cols);
+    c.style.animationDuration=(1.6+Math.random()*1.6)+'s';c.style.animationDelay=(Math.random()*.4)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3800);}}
+function checkAch(){registerApp();updateHeader();}
+H.on(ev=>{if(ev.type==='coins'&&ev.why){toast('🪙','+'+ev.n+' Coins',ev.why);}updateHeader();});
+function coins(n,why){if(!n)return;H.addCoins(APP,n,why||'');if(P)P.coins=(P.coins||0)+n;}
+let lastRank=rankIdx(S.xp);
+function gainXP(n){S.xp+=n;const r=rankIdx(S.xp);if(r>lastRank){lastRank=r;toast('⬆️','Neuer Rang!',RANKS[r][0]);confetti(60);}H.addXP(APP,n);}
+function registerApp(){H.registerApp({id:APP,name:'Hof-Museum',icon:'🏛️',fach:'Geschichte',klasse:6,achTotal:0,maxStars:W.length*3,stars:starsTotal()});}
+
+/* ============ Karte ============ */
+function starHtml(n){let h='';for(let i=0;i<3;i++)h+=i<n?'★':'<span class="off">★</span>';return h;}
+function renderMap(){
+  const unlocked=worldsDone()>=5;
+  let h='';
+  if(!H.get().name){
+    h+=`<div class="panel"><h2>Willkommen im Hof-Museum!</h2><p>Wie heißt du?</p><div class="row"><input class="in" id="nm" maxlength="16" placeholder="Name" style="width:220px"><button class="btn green" id="nmok">Los geht's</button></div></div>`;
+  }
+  h+=`<div class="panel intro"><h2>Geschichte Klasse 6 · Fit für die LÜP</h2>
+  <p>In der alten Scheune entsteht ein Museum. Sieben Räume warten: Eingangshalle, Zeitstrahl-Gang, Fundkammer, Epochen-Galerie, Eiszeit-Höhle, Waldlager und Vergleichs-Saal. Für jede richtige Antwort bekommst du <b>🪙 ${COIN.right} Coins</b>, für jeden neuen Stern <b>🪙 ${COIN.star}</b>. Damit drehst du im Hof am <b>Tier-Automaten</b>.</p>
+  <p class="muted">🎁 Räume, in denen dir noch Sterne fehlen oder die du lange nicht geübt hast, geben <b>doppelte</b> Belohnung. Wer denselben Raum am selben Tag immer wieder spielt, bekommt ab der 3. Runde weniger.</p>
+  <p class="muted">Wenn du in 5 Räumen mindestens einen Stern hast, wacht in der Höhle ein Höhlenbär auf …</p></div>
+  <div class="worlds">`;
+  W.forEach((w,i)=>{const s=S.stars[w.id]||0;h+=`<button class="world" data-w="${w.id}"><div class="ic">${w.icon}</div><div><div class="num-badge">STATION ${i+1}</div><div class="nm">${w.name}</div><div class="tp">${w.topic}</div>${(()=>{const pm=H.peekMult(APP,w.id,S.stars[w.id]||0);return pm.label?`<div class="multb ${pm.m<1?'low':''}" style="display:inline-block;margin-top:4px">${pm.label}</div>`:'';})()}${w.note?`<div class="tag">${w.note}</div>`:''}<div class="stars">${starHtml(s)}</div></div></button>`;});
+  h+=`<button class="world boss ${unlocked?'':'locked'}" id="bossbtn"><div class="ic">🐻</div><div><div class="num-badge">ENDGEGNER</div><div class="nm">Der Höhlenbär</div><div class="tp">${unlocked?'14 gemischte Aufgaben. Du hast 3 Ponys: Bei jeder falschen Antwort scheucht der Höhlenbär eins davon. Bringst du ihn zurück in seinen Winterschlaf?':`🔒 Noch ${5-worldsDone()} Station(en) mit mindestens 1 Stern nötig`}</div>${S.stats.bossWins?`<div class="stars">👑 ${S.stats.bossWins}× besiegt</div>`:''}</div></button></div>`;
+  view.innerHTML=h;
+  view.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>startWorld(b.dataset.w));
+  $('#bossbtn').onclick=()=>{if(unlocked)startBoss();};
+  const nmok=$('#nmok');if(nmok){const doIt=()=>{const v=$('#nm').value.trim();if(v){H.setName(v);updateHeader();renderMap();}};nmok.onclick=doIt;$('#nm').onkeydown=e=>{if(e.key==='Enter')doIt();};}
+}
+
+/* ============ Spiel ============ */
+let P=null;
+function startWorld(id){const _m=H.roundMult(APP,id,S.stars[id]||0);const w=W.find(x=>x.id===id);const tasks=w.build().map(t=>Object.assign({w:id},t));P={mult:_m,world:id,name:w.name,icon:w.icon,tasks,i:0,res:[],combo:(S.curCombo||0),hints:0,boss:false,secs:0};renderTask();}
+function startBoss(){P={mult:H.roundMult(APP,'boss',3),world:'boss',name:'Der Höhlenbär',icon:'🐻',tasks:bossBuild(),i:0,res:[],combo:(S.curCombo||0),hints:0,boss:true,hearts:3,secs:0};renderTask();}
+function bossSvg(hp){return `<div class="foxart">${hp>0?'🐻':'🐻💤'}</div>`;}
+function renderTask(){
+  document.onkeydown=null;const t=P.tasks[P.i];P.answered=false;P.usedHint=false;P.taskT=Date.now();
+  let prog='';P.tasks.forEach((_,k)=>{prog+=`<span class="${k<P.res.length?(P.res[k]?'ok':'bad'):(k===P.i?'cur':'')}">${k<P.res.length?(P.res[k]?'🥕':'🍂'):'🌱'}</span>`;});
+  view.innerHTML=`<div class="playtop"><button class="btn small" id="quit">✕ Karte</button><div class="pix" style="font-size:11px">${P.icon} ${P.name}</div><div class="prog">${prog}</div>
+   ${P.boss?`<div class="hearts">${'🐴'.repeat(P.hearts)}${'💨'.repeat(3-P.hearts)}</div>`:''}${P.mult&&P.mult.label?`<div class="multb ${P.mult.m<1?'low':''}">${P.mult.label}</div>`:''}<div class="combo">${P.combo>=2?'COMBO ×'+P.combo:''}</div></div>
+   ${P.boss?`<div class="boss-art">${bossSvg(P.hearts)}</div>`:''}
+   <div class="panel"><div class="taskhead"><span class="pix">AUFGABE ${P.i+1} / ${P.tasks.length}</span>${t.hint?'<button class="btn small gold" id="hintb">💡 Tipp</button>':''}</div>
+   <div class="q">${t.q}</div><div id="inp"></div><div id="hintbox"></div><div class="fb" id="fb"></div></div>`;
+  $('#quit').onclick=()=>{document.onkeydown=null;logRound(false,null);P=null;renderMap();};
+  if(t.hint)$('#hintb').onclick=()=>{if(P.answered)return;P.usedHint=true;P.hints++;$('#hintbox').innerHTML=`<div class="hintbox">💡 ${t.hint}<br><span class="muted" style="font-size:14px">(Mit Tipp gibt es keinen XP-Bonus.)</span></div>`;$('#hintb').disabled=true;};
+  INPUT[t.kind](t,$('#inp'));
+}
+function parseNum(s){s=String(s).trim().replace(/\s/g,'').replace(',','.');if(s===''||isNaN(+s))return null;return +s;}
+function numOk(v,t){if(v===null)return false;if(t.tol===0)return Math.abs(v-t.ans)<1e-9;const tol=t.tol||0.02;return Math.abs(v-t.ans)<=Math.max(Math.abs(t.ans)*tol,0.005);}
+/* Zehnerpotenz-Eingabe: getrennte Felder ODER alles in einem Feld (6,02*10^23, 6,02·10^23, 6,02x10^23, 6,02e23, 10^-24) */
+function parseSci(mStr,eStr,neg){
+  let s=String(mStr||'').trim().replace(/\s/g,'').replace(/,/g,'.').replace(/[\u2212\u2013\u2014]/g,'-').replace(/[\u00b7\u00d7\u22c5xX*]/g,'*');
+  let m=s.match(/^([-+]?\d*\.?\d+)\*?10\^\(?([-+]?\d+)\)?$/)||s.match(/^([-+]?\d*\.?\d+)[eE]([-+]?\d+)$/);
+  if(m)return (+m[1])*Math.pow(10,+m[2]);
+  m=s.match(/^10\^\(?([-+]?\d+)\)?$/);if(m)return Math.pow(10,+m[1]);
+  const mant=parseNum(s);if(mant===null)return null;
+  const e=String(eStr||'').trim().replace(/\s/g,'').replace(/[\u2212\u2013\u2014]/g,'-');
+  if(e===''||isNaN(+e))return null;
+  let ev=+e;if(neg&&ev>0)ev=-ev;
+  return mant*Math.pow(10,ev);
+}
+/* Taschenrechner wie der TI-30X Pro: + − × ÷, Klammern, EE, (–), delete, clear, enter (= ausrechnen), Prüfen */
+/* Taschenrechner wie der TI-30X Pro: Ziffern, Punkt, (–), EE, + − × ÷, Klammern, delete, clear, enter (= ausrechnen) */
+function calcEval(str){
+  // str: Zahlen mit Punkt, e für EE, ~ für Vorzeichen (–), Operatoren + - * /, Klammern
+  let i=0;const s=str;
+  function peek(){return s[i];}
+  function num(){const m=s.slice(i).match(/^(\d+\.?\d*|\.\d+)(e~?\d+)?/);if(!m)throw 0;i+=m[0].length;return parseFloat(m[0].replace('~','-'));}
+  function primary(){const c=peek();
+    if(c==='('){i++;const v=expr();if(peek()===')')i++;return v;}  // fehlende ")" am Ende wie beim TI ergänzen
+    return num();}
+  function factor(){if(peek()==='~'){i++;return -factor();}const b=primary();if(peek()==='^'){i++;return Math.pow(b,factor());}return b;}
+  function term(){let v=factor();while(peek()==='*'||peek()==='/'){const o=s[i++];const w=factor();v=o==='*'?v*w:v/w;}return v;}
+  function expr(){let v=term();while(peek()==='+'||peek()==='-'){const o=s[i++];const w=term();v=o==='+'?v+w:v-w;}return v;}
+  try{const v=expr();if(i!==s.length||!isFinite(v))return null;return v;}catch(e){return null;}
+}
+function calcFmt(v){if(v===0)return '0';const a=Math.abs(v);
+  if(a>=1e10||a<1e-4){let e=Math.floor(Math.log10(a));let m=v/Math.pow(10,e);m=Math.round(m*1e6)/1e6;if(Math.abs(m)>=10){m/=10;e++;}return {m:String(m),e};}
+  return {m:String(Math.round(v*1e9)/1e9),e:null};}
+function calcPad(t,el,isSci,check){
+  let tok=[],ans=null,done=false;
+  const OP={'+':'+','-':'−','*':'×','/':'÷','^':'^'};
+  const ex=isSci?'<b>6.022 EE 23</b> → 6.022E23 · <b>2.66 EE (–) 23</b> → 2.66E-23':'z. B. <b>2 × 56 + 3 × 16</b>, dann <b>enter</b>';
+  const keys=[['del','delete','fn'],['ac','clear','fn'],['^','^','op'],['sq','x²','op'],['(','(','fn'],[')',')','fn'],['exp','EE','fn'],['/','÷','op'],['7','','dg'],['8','','dg'],['9','','dg'],['*','×','op'],['4','','dg'],['5','','dg'],['6','','dg'],['-','−','op'],['1','','dg'],['2','','dg'],['3','','dg'],['+','+','op'],['0','','dg'],['.','.','dg'],['neg','(–)','dg'],['enter','enter','ok']];
+  el.innerHTML=`<div class="calc"><div class="cdisp" id="cd"></div>
+    <div class="ckeys">${keys.map(([k,l,c])=>`<button type="button" class="ck ${c||''}" data-key="${k}">${l||k}</button>`).join('')}</div>
+    <button type="button" class="btn green" id="calcok" style="width:100%;margin-top:10px;font-size:20px">✔ Ergebnis prüfen</button>
+    <div class="muted" style="font-size:15px;margin-top:8px">Rechne wie auf deinem TI-30X Pro: ${ex}. Mit <b>enter</b> rechnest du aus, mit <b>Ergebnis prüfen</b> gibst du ab. Zehnerpotenzen mit <b>EE</b>, negative Zahlen mit <b>(–)</b>, Hochzahlen mit <b>^</b> (z. B. 2^15).</div>
+    <div id="scimsg" class="hintbox" style="display:none"></div></div>`;
+  const cd=$('#cd');
+  const isOp=x=>x in OP;
+  function toStr(){return tok.map(x=>x==='E'?'e':x==='neg'?'~':x).join('');}
+  function draw(){
+    const line=tok.map(x=>x==='E'?'<span class="ce">E</span>':x==='neg'?'<span class="cneg">-</span>':isOp(x)?`<span class="cop">${OP[x]}</span>`:x).join('');
+    let res='';if(done&&ans!==null){const f=calcFmt(ans);res=f.m.replace('-','<span class="cneg">-</span>')+(f.e!==null?`<span class="ce">E</span>${f.e<0?'<span class="cneg">-</span>':''}${Math.abs(f.e)}`:'');}
+    cd.innerHTML=`<div class="cline">${line}${done?'':'<span class="cur"></span>'}</div><div class="cres">${res}<span class="cunit">${t.unit}</span></div>`;
+  }
+  function compute(){const v=calcEval(toStr());if(v===null){msg('Die Rechnung ist so nicht vollständig, prüfe Klammern und Rechenzeichen.');return false;}ans=v;done=true;return true;}
+  function msg(m){const x=$('#scimsg');x.style.display='block';x.innerHTML=m;}
+  function press(k){
+    if(!P||P.answered||!document.getElementById('cd'))return;$('#scimsg').style.display='none';
+    if(done&&k!=='enter'&&k!=='del'&&k!=='ac'){
+      if(isOp(k)){const f=calcFmt(ans);tok=[...(f.m.startsWith('-')?['neg',...f.m.slice(1)]:f.m)];if(f.e!==null){tok.push('E');if(f.e<0)tok.push('neg');tok.push(...String(Math.abs(f.e)));}}
+      else tok=[];
+      done=false;
+    }
+    const last=tok[tok.length-1];
+    if(/^[0-9]$/.test(k)){if(last===')')tok.push('*');tok.push(k);}
+    else if(k==='.'){if(last===')')tok.push('*');tok.push('.');}
+    else if(k==='neg'){tok.push('neg');}
+    else if(k==='exp'){if(!last||isOp(last)||last==='('||last==='neg')tok.push('1');tok.push('E');}
+    else if(isOp(k)){if(!tok.length&&ans!==null){const f=calcFmt(ans);tok=[...(f.m.startsWith('-')?['neg',...f.m.slice(1)]:f.m)];if(f.e!==null){tok.push('E');if(f.e<0)tok.push('neg');tok.push(...String(Math.abs(f.e)));}}const l2=tok[tok.length-1];if(l2&&isOp(l2))tok[tok.length-1]=k;else if(tok.length)tok.push(k);}
+    else if(k==='sq'){if(last&&/[0-9.)]/.test(last)){tok.push('^','2');}}
+    else if(k==='('){if(last&&(/[0-9.)]/.test(last)))tok.push('*');tok.push('(');}
+    else if(k===')'){tok.push(')');}
+    else if(k==='del'){if(done){done=false;}else tok.pop();}
+    else if(k==='ac'){tok=[];done=false;ans=null;}
+    else if(k==='enter'){if(!tok.length)return;if(done){submit();return;}compute();}
+    draw();
+  }
+  function submit(){
+    if(!P||P.answered)return;
+    if(!done){if(!tok.length){msg('Bitte zuerst eine Zahl oder Rechnung eintippen.');return;}if(!compute())return;draw();}
+    document.onkeydown=null;el.querySelectorAll('.ck').forEach(b=>b.disabled=true);$('#calcok').disabled=true;
+    const [ok,extra]=check(ans);answer(ok,extra);
+  }
+  el.querySelectorAll('.ck').forEach(b=>b.onclick=()=>press(b.dataset.key));
+  $('#calcok').onclick=submit;
+  document.onkeydown=e=>{if(!P||P.answered)return;const k=e.key;let m=null;
+    if(/^[0-9]$/.test(k))m=k;else if(k===','||k==='.')m='.';else if(k==='+')m='+';else if(k==='*'||k==='x'||k==='X')m='*';else if(k==='/'||k===':')m='/';
+    else if(k==='-'){const last=tok[tok.length-1];m=(!tok.length&&!done)||isOp(last)||last==='('||last==='E'?'neg':'-';}
+    else if(k==='('||k===')')m=k;else if(k==='^')m='^';else if(k==='e'||k==='E')m='exp';
+    else if(k==='Backspace')m='del';else if(k==='Escape'||k==='Delete')m='ac';else if(k==='Enter')m='enter';
+    if(m){e.preventDefault();press(m);}};
+  draw();
+}
+const INPUT={
+  val(t,el){el.innerHTML=`<div class="row"><input class="in" id="vin" inputmode="decimal" autocomplete="off" placeholder="Zahl"><span class="unit">${t.unit}</span><button class="btn green" id="vok">Prüfen</button></div>`;
+    const go=()=>{if(P.answered)return;const v=parseNum($('#vin').value);if(v===null){$('#vin').focus();return;}$('#vin').disabled=true;$('#vok').disabled=true;answer(numOk(v,t),`Richtig wäre: <b>${fmt(t.ans,2)} ${t.unit}</b>`);};
+    $('#vok').onclick=go;$('#vin').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go();}};setTimeout(()=>{const x=$('#vin');if(x)x.focus();},50);},
+  mark(t,el){const ox=20,sc=4,W2=ox*2+t.len*sc,y0=40,h=80;
+    const posX=mm=>t.from==='links'?ox+mm*sc:ox+(t.len-mm)*sc;
+    function svg(sel){let r='';for(let i=0;i<=t.len;i++){const x=posX(i);const hh=i%10===0?16:i%5===0?11:6;r+=`<line x1="${x}" y1="${y0-24}" x2="${x}" y2="${y0-24+hh}" stroke="#3b2a1a" stroke-width="${i%10===0?1.5:.8}"/>`;if(i%10===0)r+=`<text x="${x}" y="${y0-28}" font-size="11" text-anchor="middle" fill="#3b2a1a">${i/10}</text>`;}
+      let m='';if(sel!=null){m+=`<line x1="${posX(sel)}" y1="${y0}" x2="${posX(sel)}" y2="${y0+h}" stroke="#3d8ccf" stroke-width="3"/>`;}
+      if(P.answered)m+=`<line x1="${posX(t.target)}" y1="${y0-4}" x2="${posX(t.target)}" y2="${y0+h+4}" stroke="#5da544" stroke-width="3" stroke-dasharray="6 4"/>`;
+      return `<svg viewBox="0 0 ${W2} ${y0+h+26}" id="msvg"><rect x="${ox-4}" y="${y0-26}" width="${t.len*sc+8}" height="22" fill="#e9edf0" stroke="#7d868e" rx="3"/>${r}
+        <rect x="${ox}" y="${y0}" width="${t.len*sc}" height="${h}" fill="#e8c38f" stroke="#7a5230" stroke-width="2"/>
+        ${[0.25,0.5,0.75].map(f=>`<path d="M${ox} ${y0+h*f} Q ${ox+t.len*sc/2} ${y0+h*f+6} ${ox+t.len*sc} ${y0+h*f}" stroke="#c99d6c" fill="none"/>`).join('')}
+        <text x="${t.from==='links'?ox:ox+t.len*sc}" y="${y0+h+20}" font-size="12" text-anchor="${t.from==='links'?'start':'end'}" fill="#3b2a1a">▲ 0 liegt ${t.from==='links'?'links':'rechts'}</text>${m}</svg>`;}
+    el.innerHTML=`<div class="markbox">${svg(null)}</div><div class="muted" style="font-size:15px">Das Lineal (Zahlen in cm) liegt schon am Holz. Tippe auf das Holz, um die Linie zu setzen. Du kannst neu tippen, bis du auf „Prüfen“ drückst.</div><div class="row" style="margin-top:8px"><button class="btn green" id="mok" disabled>Prüfen</button><span id="mval" class="muted"></span></div>`;
+    let sel=null;
+    function bind(){const sv=$('#msvg');sv.addEventListener('click',e=>{if(P.answered)return;const r=sv.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*W2;let mm=t.from==='links'?(x-ox)/sc:t.len-(x-ox)/sc;mm=Math.round(Math.max(0,Math.min(t.len,mm)));sel=mm;el.querySelector('.markbox').innerHTML=svg(sel);bind();$('#mok').disabled=false;$('#mval').textContent='';});}
+    bind();
+    $('#mok').onclick=()=>{if(P.answered||sel==null)return;$('#mok').disabled=true;const ok=Math.abs(sel-t.target)<=1;answer(ok,`Deine Linie liegt bei <b>${sel} mm</b>, richtig sind <b>${t.target} mm</b> (grün gestrichelt).`);el.querySelector('.markbox').innerHTML=svg(sel);};},
+  tap(t,el){const D=DIAG[t.diagram];el.innerHTML=`<div class="curvebox">${drawDiag(D.zones,D.deco,null)}</div><div class="muted" style="font-size:15px">Tippe auf den richtigen Bereich im Schaubild.</div>`;
+    el.querySelectorAll('[data-z]').forEach(z=>z.addEventListener('click',()=>{if(P.answered)return;const v=z.getAttribute('data-z');
+      el.querySelector('.curvebox').innerHTML=drawDiag(D.zones,D.deco,{sel:v,corr:t.zone},D.overlay);const nm=(D.zones.find(q=>q[0]===v)||[])[1];answer(v===t.zone,`Du hast „${nm}“ angetippt.`);}));},
+
+  match(t,el){const sel=t.rows.map(()=>-1);
+    el.innerHTML=`<div class="mrows">${t.rows.map((r,i)=>`<div class="mrow" data-r="${i}"><div class="ml">${r.l}</div><div class="mopts">${t.opts.map((o,j)=>`<button type="button" class="mo" data-r="${i}" data-o="${j}">${o}</button>`).join('')}</div></div>`).join('')}</div><button class="btn green" id="chk" disabled>Prüfen</button>`;
+    el.querySelectorAll('.mo').forEach(b=>b.onclick=()=>{if(P.answered)return;const r=+b.dataset.r,o=+b.dataset.o;sel[r]=o;el.querySelectorAll(`.mo[data-r="${r}"]`).forEach(x=>x.classList.toggle('sel',+x.dataset.o===o));$('#chk').disabled=sel.includes(-1);});
+    $('#chk').onclick=()=>{if(P.answered)return;let ok=true;t.rows.forEach((r,i)=>{const good=sel[i]===r.a;if(!good)ok=false;el.querySelector(`.mrow[data-r="${i}"]`).classList.add(good?'right':'wrong');
+      el.querySelectorAll(`.mo[data-r="${i}"]`).forEach(x=>{x.disabled=true;if(+x.dataset.o===r.a)x.classList.add('corr');});});$('#chk').disabled=true;answer(ok,ok?'':'Grün umrandet = richtige Zuordnung.');};},
+  cloze(t,el){const fill=t.ans.map(()=>null);
+    function draw(){let k=0;const txt=t.text.replace(/\[[^\]]+\]/g,()=>{const i=k++;const v=fill[i];return `<button type="button" class="slot ${v!==null?'full':''}" data-s="${i}">${v!==null?t.pool[v]:'&nbsp;'}</button>`;});
+      el.innerHTML=`<div class="ctext">${txt}</div><div class="cpool">${t.pool.map((w,i)=>`<button type="button" class="cw" data-w="${i}" ${fill.includes(i)?'disabled':''}>${w}</button>`).join('')}</div><button class="btn green" id="chk" ${fill.includes(null)?'disabled':''}>Prüfen</button>`;
+      el.querySelectorAll('.cw').forEach(b=>b.onclick=()=>{if(P.answered)return;const i=fill.indexOf(null);if(i<0)return;fill[i]=+b.dataset.w;draw();});
+      el.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{if(P.answered)return;fill[+b.dataset.s]=null;draw();});
+      $('#chk').onclick=()=>{if(P.answered)return;let ok=true;el.querySelectorAll('.slot').forEach(b=>{const i=+b.dataset.s;const good=t.pool[fill[i]]===t.ans[i];if(!good)ok=false;b.classList.add(good?'right':'wrong');b.disabled=true;});
+        el.querySelectorAll('.cw').forEach(b=>b.disabled=true);$('#chk').disabled=true;let k2=0;const full=t.text.replace(/\[([^\]]+)\]/g,(_,w)=>`<b>${w}</b>`);answer(ok,'');P.tasks[P.i].sol=(ok?'':'Richtig heißt es: ')+full;$('#fb .sol').innerHTML=(ok?'':'Richtig heißt es: ')+full;};}
+    draw();},
+  curve(t,el){el.innerHTML=`<div class="curvebox">${curveSvg(null,true)}</div><div class="muted" style="font-size:15px">Tippe auf den passenden Abschnitt der Kurve (die gestrichelten Bereiche).</div>`;
+    el.querySelectorAll('[data-z]').forEach(z=>z.addEventListener('click',()=>{if(P.answered)return;const v=z.getAttribute('data-z');el.querySelector('.curvebox').innerHTML=curveSvg({sel:v,corr:t.zone},false);answer(v===t.zone,`Du hast ${ZNAME[v]} angetippt.`);}));},
+  multi(t,el){const sel=new Set();
+    el.innerHTML=`<div class="chips">${t.opts.map((o,i)=>`<button type="button" class="chip" data-i="${i}">${o}</button>`).join('')}</div><button class="btn green" id="chk">Prüfen</button>`;
+    el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{if(P.answered)return;const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);b.classList.toggle('sel');});
+    $('#chk').onclick=()=>{if(P.answered)return;const ok=sel.size===t.ans.length&&t.ans.every(a=>sel.has(a));
+      el.querySelectorAll('.chip').forEach(b=>{const i=+b.dataset.i,inA=t.ans.includes(i);b.classList.remove('sel');if(sel.has(i))b.classList.add(inA?'right':'wrong');else if(inA)b.classList.add('miss');b.disabled=true;});
+      $('#chk').disabled=true;answer(ok,ok?'':'Gelb gestrichelt = hat gefehlt, rot = passt nicht.');};},
+  write(t,el){el.innerHTML=`<textarea id="wt" class="wt" placeholder="Schreib deine Antwort hier – oder auf ein Blatt Papier, wie in der Klassenarbeit."></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn blue" id="show">Musterlösung zeigen</button></div><div id="wres"></div>`;
+    $('#show').onclick=()=>{if(P.answered)return;const txt=' '+norm($('#wt').value)+' ';$('#show').disabled=true;$('#wt').readOnly=true;
+      const hits=t.keys.map(([l,kws])=>kws.some(k=>txt.includes(norm(k))));
+      $('#wres').innerHTML=`<div class="sol" style="margin-top:12px"><b>Musterlösung:</b><br>${t.model}</div>
+        <div class="checkbox-panel"><b>Was hattest du?</b><div class="muted" style="font-size:15px;margin-bottom:6px">Hake ehrlich ab, was in deiner Antwort vorkommt${$('#wt').value.trim()?' (erkannte Begriffe sind schon angehakt, bitte prüfen)':''}. Ab <b>${t.need} von ${t.keys.length}</b> Punkten ist die Aufgabe geschafft.</div>
+        ${t.keys.map(([l],i)=>`<label class="chk"><input type="checkbox" data-wk="${i}" ${hits[i]?'checked':''}> ${l}</label>`).join('')}
+        <button class="btn green" id="eval" style="margin-top:10px">Auswerten</button></div>`;
+      $('#eval').onclick=()=>{if(P.answered)return;const n=[...el.querySelectorAll('input[data-wk]')].filter(x=>x.checked).length;el.querySelectorAll('input[data-wk]').forEach(x=>x.disabled=true);$('#eval').disabled=true;
+        t.sol=`Du hattest <b>${n} von ${t.keys.length}</b> Schlüsselpunkten.`+(n>=t.need?' Stark, so gibt es in der Klassenarbeit Punkte!':` Für „geschafft“ brauchst du ${t.need}. Lies die Musterlösung noch einmal und merk dir die fehlenden Punkte.`);
+        answer(n>=t.need,'');};};},
+
+  num(t,el){calcPad(t,el,false,v=>[numOk(v,t),`Richtig wäre: <b>${fmt(t.ans,3)} ${t.unit}</b>`]);},
+  sci(t,el){calcPad(t,el,true,v=>[Math.abs(v-t.ans)<=Math.abs(t.ans)*0.02,`Richtig wäre: <b>${sci(t.ans)} ${t.unit}</b>`]);},
+  mc(t,el){el.innerHTML=`<div class="choices">${t.choices.map((c,i)=>`<button class="btn" data-i="${i}">${c}</button>`).join('')}</div>`;
+    el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(P.answered)return;const i=+b.dataset.i;const ok=i===t.correct;
+      el.querySelectorAll('[data-i]').forEach(x=>{x.disabled=true;if(+x.dataset.i===t.correct)x.classList.add('right');});if(!ok)b.classList.add('wrong');answer(ok,'');});},
+  tf(t,el){el.innerHTML=`<div class="row"><button class="btn green" data-v="1" style="min-width:140px">✔ Wahr</button><button class="btn red" data-v="0" style="min-width:140px">✘ Falsch</button></div>`;
+    el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{if(P.answered)return;const v=b.dataset.v==='1';el.querySelectorAll('[data-v]').forEach(x=>x.disabled=true);answer(v===t.ans,`Richtig ist: <b>${t.ans?'Wahr':'Falsch'}</b>`);});},
+  grid(t,el){const sel=new Set();
+    el.innerHTML=`<div class="elgrid">${t.items.map(s=>`<button class="el" data-s="${s}">${s}</button>`).join('')}</div><button class="btn green" id="chk">Prüfen</button>`;
+    el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{if(P.answered)return;const s=b.dataset.s;sel.has(s)?sel.delete(s):sel.add(s);b.classList.toggle('sel');});
+    $('#chk').onclick=()=>{if(P.answered)return;let ok=sel.size===t.ans.length&&t.ans.every(s=>sel.has(s));
+      el.querySelectorAll('[data-s]').forEach(b=>{const s=b.dataset.s,inA=t.ans.includes(s);b.classList.remove('sel');if(sel.has(s))b.classList.add(inA?'right':'wrong');else if(inA)b.classList.add('miss');b.disabled=true;});
+      $('#chk').disabled=true;answer(ok,ok?'':'Gelb gestrichelt = vergessen, rot = falsch ausgewählt.');};},
+  bal(t,el){const sp=t.r.concat(t.p);const co=sp.map(()=>1);const nr=t.r.length;
+    const elems=[];sp.forEach(f=>Object.keys(parseF(f)).forEach(e=>{if(!elems.includes(e))elems.push(e);}));
+    function counts(side){const c={};sp.forEach((f,k)=>{if((k<nr)!==(side==='L'))return;const p=parseF(f);for(const e in p)c[e]=(c[e]||0)+p[e]*co[k];});return c;}
+    function blocks(e,n){if(n>24)return `<span class="cnt">${n}</span>`;return `<span class="cnt">${n}</span>`+`<span class="blk" style="background:${ECOL[e]||'#888'}"></span>`.repeat(n);}
+    function draw(){
+      let h='<div class="bal">';sp.forEach((f,k)=>{if(k===nr)h+='<span class="op">→</span>';else if(k>0)h+='<span class="op">+</span>';
+        h+=`<div class="sp"><div class="st"><button data-k="${k}" data-d="1">▲</button><button data-k="${k}" data-d="-1">▼</button></div><span class="co">${co[k]}</span><span>${fx(f)}</span></div>`;});
+      h+='</div>';const L=counts('L'),R=counts('R');
+      h+=`<table class="atoms"><tr><th>Atom</th><th>links</th><th>rechts</th></tr>${elems.map(e=>{const ok=L[e]===R[e];const cls=t.noColor?'':(ok?'okc':'badc');return `<tr><td><b>${e}</b> <span class="muted">${EN[e]||''}</span></td><td class="${cls}">${blocks(e,L[e]||0)}</td><td class="${cls}">${blocks(e,R[e]||0)}</td></tr>`;}).join('')}</table>
+      <button class="btn green" id="chk">Prüfen</button>`;
+      el.innerHTML=h;
+      el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(P.answered)return;const k=+b.dataset.k;co[k]=Math.max(1,Math.min(9,co[k]+(+b.dataset.d)));draw();});
+      $('#chk').onclick=()=>{if(P.answered)return;const L=counts('L'),R=counts('R');const bal=elems.every(e=>L[e]===R[e]);const g=co.reduce((a,b)=>gcd(a,b));
+        el.querySelectorAll('[data-k]').forEach(b=>b.disabled=true);$('#chk').disabled=true;
+        answer(bal&&g===1,bal&&g!==1?'Ausgeglichen, aber nicht mit den <b>kleinstmöglichen</b> Zahlen. Alle Koeffizienten lassen sich noch kürzen!':(bal?'':'Noch nicht ausgeglichen. Vergleiche links und rechts in der Tabelle.'));};
+    }
+    draw();},
+  order(t,el){const pool=shuffle(t.steps.map((s,i)=>i));const chosen=[];
+    function draw(){el.innerHTML=`<div class="orderlist">${chosen.map((i,k)=>`<div class="item"><b>${k+1}.</b>${t.steps[i]}</div>`).join('')}</div>
+      <div class="orderpool">${pool.filter(i=>!chosen.includes(i)).map(i=>`<button class="btn" style="text-align:left;background:#4a4a55" data-i="${i}">${t.steps[i]}</button>`).join('')}</div>
+      <div class="row"><button class="btn small" id="rs">↺ Zurücksetzen</button>${chosen.length===t.steps.length?'<button class="btn green" id="chk">Prüfen</button>':''}</div>`;
+      el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(P.answered)return;chosen.push(+b.dataset.i);draw();});
+      $('#rs').onclick=()=>{if(P.answered)return;chosen.length=0;draw();};
+      const c=$('#chk');if(c)c.onclick=()=>{if(P.answered)return;const ok=chosen.every((v,k)=>v===k);c.disabled=true;$('#rs').disabled=true;answer(ok,'');};}
+    draw();}
+};
+function answer(ok,extra){
+  if(P.answered)return;P.answered=true;const t=P.tasks[P.i];let gain=0;
+  P.secs+=Math.min(Date.now()-(P.taskT||Date.now()),300000)/1000;
+  if(ok){P.combo++;S.curCombo=P.combo;S.stats.correct++;const w=t.w||P.world;S.stats.byWorld[w]=(S.stats.byWorld[w]||0)+1;
+    gain=10+(P.usedHint?0:5);if(P.combo%5===0)gain+=10;gain=Math.max(1,Math.round(gain*((P.mult&&P.mult.m)||1)));S.stats.bestCombo=Math.max(S.stats.bestCombo,P.combo);if(t.onOk)t.onOk();S.stats['k_'+t.kind]=(S.stats['k_'+t.kind]||0)+1;if(t.kind==='num'&&/curvebox/.test(t.q))S.stats.curveNum=(S.stats.curveNum||0)+1;}
+  else{P.combo=0;S.curCombo=0;if(P.boss)P.hearts--;}
+  P.res.push(ok);if(gain)gainXP(gain);if(ok)coins(Math.max(1,Math.round(COIN.right*P.mult.m)));
+  const last=P.i===P.tasks.length-1||(P.boss&&P.hearts<=0);
+  $('#fb').innerHTML=(ok?`<div class="ok">✔ Richtig! +${gain} XP · +${Math.max(1,Math.round(COIN.right*P.mult.m))} 🪙${P.combo>=3?' · Combo ×'+P.combo:''}</div>`:`<div class="bad">✘ Leider falsch${P.boss?' · der Bär scheucht ein Pony weg!':''}</div>`)+
+    `<div class="sol">${!ok&&extra?extra+'<br>':''}${t.sol||''}</div><div class="row" style="margin-top:12px"><button class="btn ${ok?'green':'blue'}" id="next">${last?'Ergebnis ▶':'Weiter ▶'}</button></div>`;
+  const hb=$('#hintb');if(hb)hb.disabled=true;
+  save();checkAch();
+  const n=$('#next');n.onclick=()=>{if(last)finish();else{P.i++;renderTask();}};
+  setTimeout(()=>{n.scrollIntoView({behavior:'smooth',block:'center'});},60);
+  document.onkeydown=e=>{if(e.key==='Enter'&&document.activeElement.tagName!=='INPUT'&&$('#next')){e.preventDefault();$('#next').click();}};
+}
+function logRound(done,stars){if(!P||!P.res.length)return;H.logRound({app:APP,appName:'Hof-Museum',world:P.world,worldName:P.name,boss:P.boss,won:P.boss?P.hearts>0:null,
+  right:P.res.filter(Boolean).length,total:P.res.length,planned:P.tasks.length,stars:stars,secs:Math.round(P.secs),hints:P.hints,done:done});}
+function finish(){
+  document.onkeydown=null;const total=P.tasks.length,right=P.res.filter(Boolean).length;
+  touchStreak();
+  let h='';
+  if(P.boss){
+    const won=P.hearts>0;
+    logRound(true,null);
+    if(won){const first=!S.stats.bossWins;S.stats.bossWins++;if(P.hearts===3)S.stats.bossPerfect++;gainXP(Math.round(100*P.mult.m));coins(first?COIN.bossFirst:Math.round(COIN.boss*P.mult.m),first?'Höhlenbär zum ersten Mal schlafen gelegt!':'Bär schläft!');}
+    h=`<div class="panel result"><div class="boss-art">${bossSvg(won?0:3)}</div><h2>${won?'Der Höhlenbär schnarcht wieder in seiner Höhle!':'Der Bär hat alle Ponys verscheucht …'}</h2>
+     <p>${right} von ${P.res.length} richtig${won?' · <b style="color:var(--gold)">+100 XP</b>':''} · <b>🪙 ${P.coins||0} Coins</b> in dieser Runde</p>
+     <p class="muted">${won?'Super, deine Ponys sind in Sicherheit! Das war schon Klassenarbeits-Niveau.':'Übe noch einmal die Stationen, bei denen es gehakt hat, dann schickst du den Bären beim nächsten Mal schlafen!'}</p>
+     <div class="row" style="justify-content:center"><button class="btn green" id="again">Nochmal versuchen</button><button class="btn" id="tomap">Zur Karte</button></div></div>`;
+    if(won)confetti(90);
+  }else{
+    const st=right===total?3:right>=total-1?2:right>=Math.ceil(total*0.6)?1:0;
+    const prev=S.stars[P.world]||0;
+    S.stars[P.world]=Math.max(prev,st);S.plays[P.world]=(S.plays[P.world]||0)+1;
+    logRound(true,st);
+    if(st===3&&P.hints===0)S.stats.nohint++;
+    if(st)gainXP(Math.max(1,Math.round(st*10*P.mult.m)));if(st>prev)coins((st-prev)*COIN.star,(st-prev)===1?'Neuer Stern!':(st-prev)+' neue Sterne!');if(st)coins(Math.round(COIN.round*P.mult.m));
+    h=`<div class="panel result"><h2>${P.icon} ${P.name}: Runde beendet</h2><div class="bigstars">${[0,1,2].map(i=>i<st?'<span>★</span>':'<span class="off">★</span>').join('')}</div>
+     <p>${right} von ${total} richtig${st?` · <b style="color:var(--gold)">+${st*10} XP</b> Sternbonus`:''}${st>prev&&prev>0?' · neuer Rekord!':''} · <b>🪙 ${P.coins||0} Coins</b> verdient</p>
+     <p class="muted">${st===3?'Perfekt! Diese Station hast du im Griff.':st===2?'Fast perfekt. Noch eine Runde für den dritten Stern?':st===1?'Geschafft! Mit etwas Übung holst du mehr Sterne.':'Für einen Stern brauchst du '+Math.ceil(total*0.6)+' richtige. Versuch es gleich nochmal, die Aufgaben sind jedes Mal neu.'}</p>
+     <div class="row" style="justify-content:center"><button class="btn green" id="again">Neue Runde</button><button class="btn" id="tomap">Zur Karte</button></div></div>`;
+    if(st===3)confetti(70);
+  }
+  const wid=P.world;save();checkAch();view.innerHTML=h;window.scrollTo(0,0);
+  $('#again').onclick=()=>{wid==='boss'?startBoss():startWorld(wid);};$('#tomap').onclick=()=>{P=null;renderMap();};
+}
+
+/* ============ Erfolge ============ */
+function renderAch(){
+  const got=H.countApp(APP),G=H.get();
+  view.innerHTML=`<div class="panel"><h2>🏆 Erfolge: ${got} / ${ACH.length}</h2><p class="muted">Sterne gesamt: ${starsTotal()} / 27 · Beste Combo: ${S.stats.bestCombo} · Richtige Antworten: ${S.stats.correct}</p></div>
+  <div class="achs">${ACH.map(([id,ic,n,d])=>{const g=H.has(APP,id);return `<div class="ach ${g?'got':'locked'}"><div class="ai">${g?ic:'🔒'}</div><div><div class="an">${n}</div><div class="ad">${d}</div></div></div>`;}).join('')}</div>
+  <div class="panel" style="margin-top:22px"><h2>🌍 Meta-Erfolge (über alle Lern-Apps)</h2><p class="muted">Jede Lern-App hat ihren eigenen Rang und eigene Erfolge. Diese Meta-Erfolge sammelst du über alle Apps hinweg, im Lern-Hub steht deine ganze Trophäen-Vitrine.</p></div>
+  <div class="achs">${H.globalList().map(([id,ic,n,d,,hid])=>{const g=!!G.ach['hub:'+id];if(hid&&!g){ic='❓';n='???';d='Versteckter Erfolg. Wird später enthüllt …';}return `<div class="ach ${g?'got':'locked'}"><div class="ai">${g?ic:(hid?'❓':'🔒')}</div><div><div class="an">${n}</div><div class="ad">${d}</div></div></div>`;}).join('')}</div>`;
+}
+
+/* ============ Spickzettel ============ */
+function renderSheet(){
+  if(!S.stats.cheat){S.stats.cheat=1;save();}
+  view.innerHTML=`<div class="panel"><h2>📜 Lernzettel LÜP Geschichte</h2><p>Alles für die Lernüberprüfung auf einen Blick. Jahreszahlen sind ungefähre Werte, verschiedene Bücher nennen leicht andere Zahlen. Im Zweifel gilt dein Heft.</p></div>
+  <div class="sheet">
+   <div class="card"><h3>🚪 Was ist Geschichte?</h3><p>Geschichte erforscht die <b>Vergangenheit</b> der Menschen, damit wir die <b>Gegenwart</b> besser verstehen. <b>Historiker</b> werten Quellen aus, <b>Archäologen</b> graben Funde aus.</p></div>
+   <div class="card"><h3>📏 Zeitrechnung</h3><p>Beginn: <b>Christi Geburt</b>. Davor <b>v. Chr.</b> (rückwärts zählen: größere Zahl = älter), danach <b>n. Chr.</b> Es gibt <b>kein Jahr 0</b>. Jahrzehnt = 10, <b>Jahrhundert = 100</b>, Jahrtausend = 1000 Jahre. 1350 → 14. Jahrhundert (Hunderter + 1).</p></div>
+   <div class="card"><h3>🔍 Quellen und Darstellungen</h3><p><b>Quellen</b> stammen aus der Zeit selbst: <b>Sachquellen</b> (Faustkeil, Knochen), <b>Bildquellen</b> (Höhlenmalerei, Foto), <b>Schriftquellen</b> (Brief, Urkunde), <b>mündliche Quellen</b> (Zeitzeugen). <b>Darstellungen</b> entstehen später: Schulbuchtext, Rekonstruktionszeichnung, Film, Museumsnachbau.</p></div>
+   <div class="card"><h3>🖼️ Epochen</h3><p>Urgeschichte (Steinzeit, Metallzeit) → Antike → Mittelalter → Neuzeit → Zeitgeschichte. Grenze Urgeschichte/Antike: <b>Erfindung der Schrift</b> (um 3000 v. Chr.). Steinzeit: <b>Altsteinzeit</b> (längster Abschnitt, bis Ende der Eiszeit um 9500 v. Chr.) → <b>Mittelsteinzeit</b> → <b>Jungsteinzeit</b> (bei uns ab ca. 5500 v. Chr.).</p></div>
+   <div class="card"><h3>🦣 Altsteinzeit</h3><p><b>Jäger und Sammler</b>, <b>Nomaden</b>, Eiszeit. Wohnort: Höhleneingänge, Felsdächer, Zelte aus Fell. Tiere: Mammut, Wollnashorn, Rentier, Wildpferd, Höhlenbär. Waffen/Werkzeuge: Faustkeil, Speer, Speerschleuder, Harpune, Schaber, Knochennadel. Feuer!</p></div>
+   <div class="card"><h3>🏹 Mittelsteinzeit</h3><p>Nach der Eiszeit wärmer, Wälder. Jagd auf Rothirsch, Reh, Wildschwein, Fischfang. Neue Waffe: <b>Pfeil und Bogen</b> mit Mikrolithen. Einbaum. Weiter Jäger, Sammler und Fischer, Hund als Begleiter.</p></div>
+   <div class="card"><h3>⚖️ Vergleich</h3><p><b>Alt:</b> Höhle/Zelt · jagen und sammeln · Nomaden · wilde Tiere · Faustkeil, Speer · Fellkleidung<br><b>Jung:</b> Haus/Dorf · Ackerbau und Viehzucht · sesshaft · Haustiere · Steinbeil, Sichel, Tongefäß · gewebte Stoffe</p></div>
+  </div>`;
+}
+
+/* ============ Spielstand ============ */
+function renderSave(){
+  let code='';try{code=btoa(unescape(encodeURIComponent(JSON.stringify({v:2,app:APP,state:S,profil:H.exportData()}))));}catch(e){}
+  view.innerHTML=`<div class="panel"><h2>💾 Spielstand</h2>
+   <p>Name: <input class="in" id="nm2" maxlength="16" value="${(H.get().name||'').replace(/"/g,'&quot;')}" style="width:220px"> <button class="btn small green" id="nmsave">Speichern</button></p>
+   <p class="muted">Dein Fortschritt wird automatisch auf diesem Gerät gespeichert. Der Speichercode enthält diese App <b>und</b> deinen Hof (Name, Serie, Coins und Tiere). Für ein anderes Gerät oder zur Sicherheit kopierst du ihn und fügst ihn dort unter „Laden“ ein.</p>
+   <h3>Speichercode</h3><textarea class="code" id="code" readonly>${code}</textarea>
+   <div class="row" style="margin-top:8px"><button class="btn blue small" id="copy">📋 Kopieren</button><span id="copymsg" class="muted"></span></div>
+   <h3 style="margin-top:20px">Laden</h3><textarea class="code" id="imp" placeholder="Speichercode hier einfügen"></textarea>
+   <div class="row" style="margin-top:8px"><button class="btn green small" id="load">Laden</button><span id="loadmsg"></span></div>
+   <h3 style="margin-top:20px">Neu anfangen</h3><button class="btn red small" id="reset">Diese App zurücksetzen</button><div id="rsbox"></div></div>`;
+  $('#nmsave').onclick=()=>{H.setName($('#nm2').value.trim());updateHeader();};
+  $('#copy').onclick=()=>{const ta=$('#code');try{navigator.clipboard.writeText(ta.value).then(()=>$('#copymsg').textContent='Kopiert!',()=>{ta.select();$('#copymsg').textContent='Markiert, jetzt mit Strg+C kopieren.';});}catch(e){ta.select();$('#copymsg').textContent='Markiert, jetzt mit Strg+C kopieren.';}};
+  $('#load').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('#imp').value.trim()))));if(o.v===2){H.importData(o.profil);S=merge(defState(),o.state);lastRank=rankIdx(S.xp);}else if(typeof o.xp==='number'){S=merge(defState(),o);migrate(true);}else throw 0;save();updateHeader();$('#loadmsg').textContent=' ✔ Geladen!';}catch(e){$('#loadmsg').textContent=' ✘ Der Code ist ungültig.';}};
+  $('#reset').onclick=()=>{$('#rsbox').innerHTML=`<div class="inline-confirm">Rang und Sterne dieser App löschen? (Coins und Tiere auf dem Hof bleiben erhalten.) <button class="btn red small" id="rsyes">Ja, löschen</button> <button class="btn small" id="rsno">Abbrechen</button></div>`;
+    $('#rsyes').onclick=()=>{S=defState();const G=H.get();Object.keys(G.ach).forEach(k=>{if(k.indexOf(APP+':')===0)delete G.ach[k];});H.importData(G);lastRank=0;save();registerApp();updateHeader();renderMap();};$('#rsno').onclick=()=>{$('#rsbox').innerHTML='';};};
+}
+
+/* ============ Start ============ */
+/* Alten Spielstand (vor dem gemeinsamen Profil) einmalig übernehmen */
+function migrate(force){const G=H.get();if(!force&&(S.migrated||!(S.xp>0)))return;
+  if(force||!G.xpByApp[APP]){G.xp+=S.xp;G.xpByApp[APP]=(G.xpByApp[APP]||0)+S.xp;}
+  if(S.name&&!G.name)G.name=S.name;
+  if(S.streak&&S.streak.days>(G.streak.days||0))G.streak=S.streak;
+  if(S.ach)ACH.forEach(([id,ic,n,d])=>{if(S.ach[id]&&!G.ach[APP+':'+id])G.ach[APP+':'+id]={t:S.ach[id],app:APP,icon:ic,name:n,desc:d};});
+  H.importData(G);S.migrated=true;save();}
+oreStrip();updateHeader();renderMap();checkAch();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){window.addEventListener('load',()=>{navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{});});}
+</script>
+</body>
+</html>
