@@ -2,11 +2,11 @@
 // Jede Seite wird unter IHRER EIGENEN Adresse zwischengespeichert (kein Umleiten aller Seiten auf index.html),
 // damit sich die einzelnen Lern-Apps nicht gegenseitig überschreiben.
 // Strategie: erst Netz (aktuelle Version), bei fehlendem Netz der gespeicherte Stand.
-const CACHE = 'piahof-v7';
+const CACHE = 'piahof-v8';
 const FILES = [
   './', './index.html', './manifest.webmanifest',
   './icon-180.png', './icon-192.png', './icon-512.png', './shared/profil.js', './eltern.html',
-  './technik/', './technik/index.html', './religion/', './religion/index.html', './geschichte/', './geschichte/index.html', './museum/', './museum/index.html'
+  './technik/', './technik/index.html', './religion/', './religion/index.html', './geschichte/', './geschichte/index.html', './museum/', './museum/index.html', './bnt/', './bnt/index.html'
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
