@@ -88,9 +88,11 @@ a.app:hover{transform:translateY(-3px)}
     <p class="muted" style="font-size:14px;margin:10px 0 0">Jeder Dreh bringt ein Tier. Neue Tiere kommen öfter, doppelte geben Coins zurück. Spätestens nach 25 Drehs kommt ein episches oder legendäres Tier.</p>
   </div>
   <div class="panel"><h2 id="hoftitle">🏡 Mein Hof</h2><div id="legend" class="legend"></div><div class="farm" id="farm"></div></div>
+  <div class="panel" id="sync" style="display:none"></div>
   <p style="margin-top:24px"><a class="mini" href="eltern.html" style="text-decoration:none;display:inline-block">📊 Lernprotokoll</a></p>
   <p class="muted" style="font-size:15px;margin-top:24px">Tipp: Über „Teilen → Zum Home-Bildschirm“ (iPhone) oder „⋮ → App installieren“ (Android) wird dein Tierhof zur App mit eigenem Icon und funktioniert auch offline.</p>
 </div>
+<script src="shared/sync.js"></script>
 <script src="shared/profil.js"></script>
 <script>
 /* Neue Lern-Apps hier eintragen: Ordner, Name, Icon, Beschreibung, localStorage-Schlüssel der App (für die Sterne) */
@@ -146,5 +148,7 @@ document.getElementById('spin').onclick=()=>{
 renderProfile();renderApps();renderSlot();renderFarm();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
 </script>
+<script>window.SYNC_LABEL='Hof-Code';window.SYNC_EXAMPLE='PIA-FUCHS-123456';</script>
+<script src="shared/sync-ui.js"></script>
 </body>
 </html>
