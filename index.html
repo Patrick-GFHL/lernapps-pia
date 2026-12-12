@@ -66,6 +66,9 @@ a.app:hover{transform:translateY(-3px)}
 .wincard{margin:14px auto 0;max-width:420px;text-align:center;background:var(--panel2);border:3px solid var(--line);border-radius:16px;padding:12px}
 .wincard .big{font-size:64px;line-height:1.1}
 .rar{display:inline-block;color:#fff;border-radius:10px;padding:1px 10px;font-size:14px;font-weight:700}
+.panda .pbar{height:22px;border-radius:11px;background:rgba(0,0,0,.08);border:2px solid var(--line);overflow:hidden;margin:10px 0 6px}.panda .pbar>div{height:100%;background:linear-gradient(90deg,#3a3a3a,#7a7a7a);transition:width .6s}
+.panda .pe{font-size:56px;line-height:1;transition:filter .3s}.panda .prow2{display:flex;gap:14px;align-items:center}
+.tier.hp{border-width:4px;box-shadow:0 0 0 3px #f2c94c}.pandawin{text-align:center;padding:10px 0}.pandawin .pe{font-size:110px;animation:pop .8s ease-out}
 .farm{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
 .tier{text-align:center;background:var(--panel2);border:3px solid var(--line);border-radius:14px;padding:8px 4px}
 .tier .e{font-size:42px;line-height:1.15}.tier .n{font-size:14px;font-weight:700}.tier .c{font-size:12px;color:var(--muted)}
@@ -87,6 +90,7 @@ a.app:hover{transform:translateY(-3px)}
     <div id="win"></div>
     <p class="muted" style="font-size:14px;margin:10px 0 0">Jeder Dreh bringt ein Tier. Neue Tiere kommen öfter, doppelte geben Coins zurück. Spätestens nach 25 Drehs kommt ein episches oder legendäres Tier.</p>
   </div>
+  <div class="panel panda" id="panda"></div>
   <div class="panel"><h2 id="hoftitle">🏡 Mein Hof</h2><div id="legend" class="legend"></div><div class="farm" id="farm"></div></div>
   <div class="panel" id="sync" style="display:none"></div>
   <p style="margin-top:24px"><a class="mini" href="eltern.html" style="text-decoration:none;display:inline-block">📊 Lernprotokoll</a></p>
@@ -128,8 +132,18 @@ function renderFarm(){
   const T=H.TIERE,R=H.RAR,own=G.tiere||{};
   document.getElementById('hoftitle').textContent=`🏡 Mein Hof (${Object.keys(own).length} / ${T.length})`;
   document.getElementById('legend').innerHTML=Object.keys(R).map(k=>`<span class="rar" style="background:${R[k].col}">${R[k].n}</span>`).join('');
-  document.getElementById('farm').innerHTML=T.map(t=>{const n=own[t[0]]||0;return `<div class="tier ${n?'':'no'} ${t[0]==='goldpferd'&&n?'gold':''}" style="border-color:${n?R[t[3]].col:'var(--line)'}"><div class="e">${t[1]}</div><div class="n">${n?esc(t[2]):'???'}</div><div class="c">${n?(n>1?'×'+n+' · ':'')+R[t[3]].n:R[t[3]].n}</div></div>`;}).join('');
+  document.getElementById('farm').innerHTML=T.map(t=>{const n=own[t[0]]||0;return `<div class="tier ${n?'':'no'} ${t[0]==='goldpferd'&&n?'gold':''} ${t[3]==='p'?'hp':''}" style="border-color:${n?R[t[3]].col:'var(--line)'}"><div class="e">${t[1]}</div><div class="n">${n?esc(t[2]):'???'}</div><div class="c">${n?(n>1?'×'+n+' · ':'')+R[t[3]].n:R[t[3]].n}</div></div>`;}).join('');
 }
+function totalStars(){return APPS.reduce((sum,a)=>{const s=read(a.key);return sum+(s?Object.values(s.stars||{}).reduce((x,y)=>x+y,0):0);},0);}
+function renderPanda(justWon){
+  const goal=H.PANDA_GOAL,st=totalStars(),own=(G.tiere||{}).panda,box=document.getElementById('panda');
+  if(justWon){box.innerHTML=`<div class="pandawin"><div class="pe">🐼</div><h2 style="margin:8px 0">Der Panda zieht auf deinen Hof!</h2><p>Du hast <b>${st} Sterne</b> gesammelt und den <b>Hauptpreis</b> gewonnen. Den hast du dir mit Lernen verdient!</p></div>`;return;}
+  if(own){box.innerHTML=`<div class="prow2"><div class="pe">🐼</div><div><h2 style="margin:0">Hauptpreis gewonnen</h2><div class="muted">Der Panda lebt auf deinem Hof. Du hast ${st} Sterne.</div></div></div>`;return;}
+  const pct=Math.min(100,Math.round(st/goal*100));
+  box.innerHTML=`<div class="prow2"><div class="pe" style="filter:grayscale(1) brightness(.35)">🐼</div><div style="flex:1"><h2 style="margin:0">🏆 Hauptpreis: der Panda</h2><div class="muted">Dieses Tier gibt es nicht am Automaten. Es kommt, wenn du in allen Ställen zusammen <b>${goal} Sterne</b> gesammelt hast.</div></div></div>
+   <div class="pbar"><div style="width:${pct}%"></div></div><div><b>${st} / ${goal} ⭐</b>${st<goal?` · noch ${goal-st} Sterne`:''}</div>`;
+}
+function checkPanda(){if(!(G.tiere||{}).panda&&totalStars()>=H.PANDA_GOAL&&H.grantPanda()){renderPanda(true);renderFarm();renderProfile();setTimeout(()=>document.getElementById('panda').scrollIntoView({behavior:'smooth',block:'center'}),300);return true;}return false;}
 function renderSlot(){
   const c=H.coins(),b=document.getElementById('spin');
   b.textContent=`Drehen · ${H.SPIN_COST} 🪙`;b.disabled=busy||c<H.SPIN_COST;
@@ -138,14 +152,14 @@ function renderSlot(){
 let busy=false;
 document.getElementById('spin').onclick=()=>{
   if(busy)return;const res=H.spin();if(!res)return;busy=true;renderSlot();document.getElementById('win').innerHTML='';
-  const em=H.TIERE.map(t=>t[1]),reels=[0,1,2].map(i=>document.getElementById('r'+i));
+  const em=H.TIERE.filter(t=>t[3]!=='p').map(t=>t[1]),reels=[0,1,2].map(i=>document.getElementById('r'+i));
   const stops=[900,1400,1900],t0=Date.now();
   const iv=setInterval(()=>{const dt=Date.now()-t0;reels.forEach((r,i)=>{if(dt<stops[i])r.textContent=em[Math.floor(Math.random()*em.length)];else if(!r.dataset.done){r.dataset.done=1;r.textContent=res.icon;r.classList.add('stop');r.style.borderColor=res.col;}});
     if(dt>=stops[2]){clearInterval(iv);reels.forEach(r=>{delete r.dataset.done;setTimeout(()=>r.classList.remove('stop'),300);});
       document.getElementById('win').innerHTML=`<div class="wincard"><div class="big">${res.icon}</div><div style="font-size:20px;font-weight:700">${res.isNew?'Neu auf deinem Hof: ':'Schon wieder: '}${esc(res.name)}</div><span class="rar" style="background:${res.col}">${res.rarName}</span>${res.back?`<div class="muted" style="margin-top:6px">Doppelt, du bekommst ${res.back} 🪙 zurück.</div>`:''}</div>`;
       busy=false;renderProfile();renderSlot();renderFarm();}},80);
 };
-renderProfile();renderApps();renderSlot();renderFarm();
+renderProfile();renderApps();renderSlot();renderFarm();if(!checkPanda())renderPanda();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
 </script>
 <script>window.SYNC_LABEL='Hof-Code';window.SYNC_EXAMPLE='PIA-FUCHS-123456';</script>

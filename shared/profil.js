@@ -30,13 +30,16 @@
      Fair gebaut: jeder Dreh bringt ein Tier, neue Tiere werden bevorzugt, doppelte geben Coins zurück,
      spätestens nach 25 Drehs ohne Episch/Legendär kommt garantiert eins. Kein echtes Geld, keine Tricks. */
   var SPIN_COST = 50;
-  var RAR = { c:{n:'Häufig',p:60,col:'#8a7258',back:15}, r:{n:'Selten',p:28,col:'#3d8ccf',back:20}, e:{n:'Episch',p:10,col:'#9b4fcf',back:30}, l:{n:'Legendär',p:2,col:'#d4911c',back:50} };
+  var RAR = { c:{n:'Häufig',p:60,col:'#8a7258',back:15}, r:{n:'Selten',p:28,col:'#3d8ccf',back:20}, e:{n:'Episch',p:10,col:'#9b4fcf',back:30}, l:{n:'Legendär',p:2,col:'#d4911c',back:50}, p:{n:'Hauptpreis',p:0,col:'#222222',back:0} };
+  /* Der Panda ist Pias Lieblingstier und der Hauptpreis: Er kommt NICHT aus dem Automaten,
+     sondern wird freigeschaltet, wenn sie über alle Ställe zusammen PANDA_GOAL Sterne gesammelt hat. */
+  var PANDA_GOAL = 150;
   var TIERE = [
     ['huhn','🐔','Huhn','c'],['kueken','🐤','Küken','c'],['hase','🐇','Hase','c'],['hamster','🐹','Hamster','c'],['katze','🐈','Katze','c'],['hund','🐕','Hund','c'],
     ['ente','🦆','Ente','c'],['schaf','🐑','Schaf','c'],['ziege','🐐','Ziege','c'],['schwein','🐖','Schwein','c'],['maus','🐁','Maus','c'],['frosch','🐸','Frosch','c'],
     ['kuh','🐄','Kuh','r'],['pony','🐴','Pony','r'],['esel','🫏','Esel','r'],['lama','🦙','Lama','r'],['pfau','🦚','Pfau','r'],['igel','🦔','Igel','r'],['fuchs','🦊','Fuchs','r'],['eule','🦉','Eule','r'],['schildkroete','🐢','Schildkröte','r'],
     ['pferd','🐎','Pferd','e'],['hirsch','🦌','Hirsch','e'],['waschbaer','🦝','Waschbär','e'],['otter','🦦','Otter','e'],['flamingo','🦩','Flamingo','e'],['papagei','🦜','Papagei','e'],['schwan','🦢','Schwan','e'],
-    ['einhorn','🦄','Einhorn','l'],['goldpferd','🐎','Goldenes Pferd','l'],['panda','🐼','Panda','l']
+    ['einhorn','🦄','Einhorn','l'],['goldpferd','🐎','Goldenes Pferd','l'],['panda','🐼','Panda','p']
   ];
   function ensureFarm(){ if(typeof P.coins !== 'number') P.coins = 0; if(!P.tiere) P.tiere = {}; if(typeof P.pity !== 'number') P.pity = 0; if(!P.spins) P.spins = 0; }
   ensureFarm();
@@ -124,7 +127,8 @@
     /* Coins: Apps rufen addCoins(app, n, grund) auf, z. B. pro richtiger Antwort, pro Stern, für App-Ziele */
     addCoins: function(app, n, why){ ensureFarm(); P.coins += n; P.coinsByApp = P.coinsByApp || {}; P.coinsByApp[app] = (P.coinsByApp[app]||0) + n; save(); emit({type:'coins', n:n, why:why||''}); },
     coins: function(){ ensureFarm(); return P.coins; },
-    spin: spin, SPIN_COST: SPIN_COST, TIERE: TIERE, RAR: RAR,
+    spin: spin, SPIN_COST: SPIN_COST, TIERE: TIERE, RAR: RAR, PANDA_GOAL: PANDA_GOAL,
+    grantPanda: function(){ ensureFarm(); if(P.tiere.panda) return false; P.tiere.panda = 1; P.pandaAt = Date.now(); save(); return true; },
     countApp: achOf,
     checkGlobal: checkGlobal,
     exportData: function(){ return JSON.parse(JSON.stringify(P)); },
