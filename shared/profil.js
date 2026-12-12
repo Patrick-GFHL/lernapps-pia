@@ -34,6 +34,8 @@
   /* Der Panda ist Pias Lieblingstier und der Hauptpreis: Er kommt NICHT aus dem Automaten,
      sondern wird freigeschaltet, wenn sie über alle Ställe zusammen PANDA_GOAL Sterne gesammelt hat. */
   var PANDA_GOAL = 150;
+  /* ...und frühestens am letzten Schultag vor den Sommerferien (BW 2027: Ferien ab 29.07.) */
+  var PANDA_DATE = '2027-07-28';
   var TIERE = [
     ['huhn','🐔','Huhn','c'],['kueken','🐤','Küken','c'],['hase','🐇','Hase','c'],['hamster','🐹','Hamster','c'],['katze','🐈','Katze','c'],['hund','🐕','Hund','c'],
     ['ente','🦆','Ente','c'],['schaf','🐑','Schaf','c'],['ziege','🐐','Ziege','c'],['schwein','🐖','Schwein','c'],['maus','🐁','Maus','c'],['frosch','🐸','Frosch','c'],
@@ -127,7 +129,7 @@
     /* Coins: Apps rufen addCoins(app, n, grund) auf, z. B. pro richtiger Antwort, pro Stern, für App-Ziele */
     addCoins: function(app, n, why){ ensureFarm(); P.coins += n; P.coinsByApp = P.coinsByApp || {}; P.coinsByApp[app] = (P.coinsByApp[app]||0) + n; save(); emit({type:'coins', n:n, why:why||''}); },
     coins: function(){ ensureFarm(); return P.coins; },
-    spin: spin, SPIN_COST: SPIN_COST, TIERE: TIERE, RAR: RAR, PANDA_GOAL: PANDA_GOAL,
+    spin: spin, SPIN_COST: SPIN_COST, TIERE: TIERE, RAR: RAR, PANDA_GOAL: PANDA_GOAL, PANDA_DATE: PANDA_DATE, today: day,
     grantPanda: function(){ ensureFarm(); if(P.tiere.panda) return false; P.tiere.panda = 1; P.pandaAt = Date.now(); save(); return true; },
     countApp: achOf,
     checkGlobal: checkGlobal,
