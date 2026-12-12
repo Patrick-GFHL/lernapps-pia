@@ -5,7 +5,7 @@
    Offline läuft alles normal weiter, abgeglichen wird beim nächsten Start mit Netz. */
 (function(){
   'use strict';
-  var PROJECT = '__PROJECT__';          // Firebase-Projekt-ID
+  var PROJECT = 'lernapps-bihler';          // Firebase-Projekt-ID
   var HUB = 'pia', PREFIX = 'PIA';
   function tracked(k){ return k === 'piahof_profil_v1' || /^pia[A-Z]/.test(k); }
   var PROFILE_KEYS = ['piahof_profil_v1'];
