@@ -132,7 +132,7 @@ function renderFarm(){
   const T=H.TIERE,R=H.RAR,own=G.tiere||{};
   document.getElementById('hoftitle').textContent=`🏡 Mein Hof (${Object.keys(own).length} / ${T.length})`;
   document.getElementById('legend').innerHTML=Object.keys(R).map(k=>`<span class="rar" style="background:${R[k].col}">${R[k].n}</span>`).join('');
-  document.getElementById('farm').innerHTML=T.map(t=>{const n=own[t[0]]||0;return `<div class="tier ${n?'':'no'} ${t[0]==='goldpferd'&&n?'gold':''} ${t[3]==='p'?'hp':''}" style="border-color:${n?R[t[3]].col:'var(--line)'}"><div class="e">${t[1]}</div><div class="n">${n?esc(t[2]):'???'}</div><div class="c">${n?(n>1?'×'+n+' · ':'')+R[t[3]].n:R[t[3]].n}</div></div>`;}).join('');
+  document.getElementById('farm').innerHTML=T.map(t=>{const n=own[t[0]]||0;return `<div class="tier ${n?'':'no'} ${t[0]==='goldpferd'&&n?'gold':''} ${t[3]==='p'?'hp':''}" style="border-color:${n?R[t[3]].col:'var(--line)'}"><div class="e">${t[3]==='p'&&!n?'❓':t[1]}</div><div class="n">${n?esc(t[2]):'???'}</div><div class="c">${n?(n>1?'×'+n+' · ':'')+R[t[3]].n:R[t[3]].n}</div></div>`;}).join('');
 }
 function totalStars(){return APPS.reduce((sum,a)=>{const s=read(a.key);return sum+(s?Object.values(s.stars||{}).reduce((x,y)=>x+y,0):0);},0);}
 function renderPanda(justWon){
@@ -140,7 +140,7 @@ function renderPanda(justWon){
   if(justWon){box.innerHTML=`<div class="pandawin"><div class="pe">🐼</div><h2 style="margin:8px 0">Der Panda zieht auf deinen Hof!</h2><p>Du hast <b>${st} Sterne</b> gesammelt und den <b>Hauptpreis</b> gewonnen. Den hast du dir mit Lernen verdient!</p></div>`;return;}
   if(own){box.innerHTML=`<div class="prow2"><div class="pe">🐼</div><div><h2 style="margin:0">Hauptpreis gewonnen</h2><div class="muted">Der Panda lebt auf deinem Hof. Du hast ${st} Sterne.</div></div></div>`;return;}
   const pct=Math.min(100,Math.round(st/goal*100));
-  box.innerHTML=`<div class="prow2"><div class="pe" style="filter:grayscale(1) brightness(.35)">🐼</div><div style="flex:1"><h2 style="margin:0">🏆 Hauptpreis: der Panda</h2><div class="muted">Dieses Tier gibt es nicht am Automaten. Es kommt, wenn du in allen Ställen zusammen <b>${goal} Sterne</b> gesammelt hast.</div></div></div>
+  box.innerHTML=`<div class="prow2"><div class="pe">❓</div><div style="flex:1"><h2 style="margin:0">🏆 Hauptpreis: ???</h2><div class="muted">Ein geheimes Tier, das es nicht am Automaten gibt. Es kommt, wenn du in allen Ställen zusammen <b>${goal} Sterne</b> gesammelt hast.</div></div></div>
    <div class="pbar"><div style="width:${pct}%"></div></div><div><b>${st} / ${goal} ⭐</b>${st<goal?` · noch ${goal-st} Sterne`:''}</div>`;
 }
 function checkPanda(){if(!(G.tiere||{}).panda&&totalStars()>=H.PANDA_GOAL&&H.grantPanda()){renderPanda(true);renderFarm();renderProfile();setTimeout(()=>document.getElementById('panda').scrollIntoView({behavior:'smooth',block:'center'}),300);return true;}return false;}
