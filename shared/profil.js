@@ -41,7 +41,7 @@
     ['ente','🦆','Ente','c'],['schaf','🐑','Schaf','c'],['ziege','🐐','Ziege','c'],['schwein','🐖','Schwein','c'],['maus','🐁','Maus','c'],['frosch','🐸','Frosch','c'],
     ['kuh','🐄','Kuh','r'],['pony','🐴','Pony','r'],['esel','🫏','Esel','r'],['lama','🦙','Lama','r'],['pfau','🦚','Pfau','r'],['igel','🦔','Igel','r'],['fuchs','🦊','Fuchs','r'],['eule','🦉','Eule','r'],['schildkroete','🐢','Schildkröte','r'],
     ['pferd','🐎','Pferd','e'],['hirsch','🦌','Hirsch','e'],['waschbaer','🦝','Waschbär','e'],['otter','🦦','Otter','e'],['flamingo','🦩','Flamingo','e'],['papagei','🦜','Papagei','e'],['schwan','🦢','Schwan','e'],
-    ['einhorn','🦄','Einhorn','l'],['goldpferd','🐎','Goldenes Pferd','l'],['panda','🐼','Panda','p']
+    ['einhorn','🦄','Einhorn','l'],['goldpferd','🐎','Goldenes Pferd','l'],['panda','🐼','Pandi','p']
   ];
   function ensureFarm(){ if(typeof P.coins !== 'number') P.coins = 0; if(!P.tiere) P.tiere = {}; if(typeof P.pity !== 'number') P.pity = 0; if(!P.spins) P.spins = 0; }
   ensureFarm();
