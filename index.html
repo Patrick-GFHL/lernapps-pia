@@ -141,10 +141,16 @@ function renderPanda(justWon){
   if(own){box.innerHTML=`<div class="prow2"><div class="pe">🐼</div><div><h2 style="margin:0">Hauptpreis gewonnen</h2><div class="muted">Der Panda lebt auf deinem Hof. Du hast ${st} Sterne.</div></div></div>`;return;}
   const pct=Math.min(100,Math.round(st/goal*100)),dd=H.PANDA_DATE.split('-'),dstr=+dd[2]+'.'+(+dd[1])+'.'+dd[0];
   if(st>=goal){box.innerHTML=`<div class="prow2"><div class="pe" style="filter:brightness(0) opacity(.35)">🐼</div><div style="flex:1"><h2 style="margin:0">🏆 Hauptpreis: Ziel geschafft!</h2><div class="muted">Du hast <b>${st} Sterne</b>. Das geheime Tier zieht am <b>letzten Schultag (${dstr})</b> auf deinen Hof. Bis dahin: weiter so!</div></div></div><div class="pbar"><div style="width:100%"></div></div>`;return;}
-  box.innerHTML=`<div class="prow2"><div class="pe" style="filter:brightness(0) opacity(.35)">🐼</div><div style="flex:1"><h2 style="margin:0">🏆 Hauptpreis: ???</h2><div class="muted">Ein geheimes Tier, das es nicht am Automaten gibt. ${H.today()<H.PANDA_DATE?`Es kommt zum Schuljahresende am <b>${dstr}</b>, wenn du bis dahin in allen Ställen zusammen <b>${goal} Sterne</b> gesammelt hast.`:`Es kommt, sobald du in allen Ställen zusammen <b>${goal} Sterne</b> gesammelt hast.`}</div></div></div>
+  box.innerHTML=`<div class="prow2"><div class="pe" style="filter:brightness(0) opacity(.35)">🐼</div><div style="flex:1"><h2 style="margin:0">🏆 Hauptpreis: ???</h2><div class="muted">Ein geheimes Tier, das es nicht am Automaten gibt. ${new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Berlin'})<H.PANDA_DATE?`Es kommt zum Schuljahresende am <b>${dstr}</b>, wenn du bis dahin in allen Ställen zusammen <b>${goal} Sterne</b> gesammelt hast.`:`Es kommt, sobald du in allen Ställen zusammen <b>${goal} Sterne</b> gesammelt hast.`}</div></div></div>
    <div class="pbar"><div style="width:${pct}%"></div></div><div><b>${st} / ${goal} ⭐</b>${st<goal?` · noch ${goal-st} Sterne`:''}</div>`;
 }
-function checkPanda(){if(!(G.tiere||{}).panda&&totalStars()>=H.PANDA_GOAL&&H.today()>=H.PANDA_DATE&&H.grantPanda()){renderPanda(true);renderFarm();renderProfile();setTimeout(()=>document.getElementById('panda').scrollIntoView({behavior:'smooth',block:'center'}),300);return true;}return false;}
+/* Das Datum für den Hauptpreis kommt NICHT von der Geräte-Uhr (die man verstellen kann), sondern aus der
+   Antwort des Webservers (HTTP-Kopfzeile „Date“). Ohne Internet wird der Hauptpreis nicht vergeben. */
+function serverToday(){return fetch('manifest.webmanifest?t='+Date.now(),{method:'HEAD',cache:'no-store'}).then(r=>{const d=r.headers.get('Date');if(!d)throw 0;const t=new Date(d);if(isNaN(t))throw 0;return t.toLocaleDateString('sv-SE',{timeZone:'Europe/Berlin'});});}
+function checkPanda(){
+  if((G.tiere||{}).panda||totalStars()<H.PANDA_GOAL)return false;
+  serverToday().then(t=>{if(t>=H.PANDA_DATE&&H.grantPanda()){renderPanda(true);renderFarm();renderProfile();setTimeout(()=>document.getElementById('panda').scrollIntoView({behavior:'smooth',block:'center'}),300);}}).catch(()=>{});
+  return false;}
 function renderSlot(){
   const c=H.coins(),b=document.getElementById('spin');
   b.textContent=`Drehen · ${H.SPIN_COST} 🪙`;b.disabled=busy||c<H.SPIN_COST;
