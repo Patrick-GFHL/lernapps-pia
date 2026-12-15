@@ -8,6 +8,15 @@
   /* Letzter Schultag je Klassenstufe (Baden-Württemberg). Ab diesem Tag kann der versteckte Erfolg
      „Klasse X abgeschlossen“ freigeschaltet werden. Für ein neues Schuljahr einfach eine Zeile ergänzen. */
   var SCHULJAHRESENDE = { 6: '2027-07-28' };
+
+  /* ---------- Erledigte Arbeiten: Übungsmodus ohne Belohnung (Schalter im Eltern-Bereich, mit Eltern-PIN) ---------- */
+  var SPERR_START = ['technik', 'religion', 'geschichte', 'museum'];
+  function sperrInit(){ if(!P.gesperrt) P.gesperrt = {}; if(!P.sperrInit){ SPERR_START.forEach(function(a){ P.gesperrt[a] = 1; }); P.sperrInit = 1; save(); } }
+  function isLocked(app){ sperrInit(); return !!P.gesperrt[app]; }
+  function hashPin(pin){ return crypto.subtle.digest('SHA-256', new TextEncoder().encode('lernhub-eltern:' + pin)).then(function(b){ return Array.from(new Uint8Array(b)).map(function(x){ return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
+  function lockBanner(app){ if(!isLocked(app) || document.getElementById('lockban')) return;
+    var f = function(){ if(document.getElementById('lockban')) return; document.body.insertAdjacentHTML('afterbegin', '<div id="lockban" style="position:sticky;top:0;z-index:60;background:#2b6cb0;color:#fff;padding:8px 12px;font:600 15px system-ui,sans-serif;text-align:center;border-bottom:3px solid #163d66">📘 Übungsmodus: Diese Arbeit ist schon geschrieben. Üben geht weiter, aber hier gibt es keine Coins mehr.</div>'); };
+    if(document.body) f(); else document.addEventListener('DOMContentLoaded', f); }
   function def(){ return {name:'', xp:0, xpByApp:{}, streak:{last:'',days:0}, ach:{}, apps:{}, log:[]}; }
   function load(){
     try{ var r = localStorage.getItem(KEY); if(r){ var o = JSON.parse(r); var d = def(); for(var k in o) d[k] = o[k]; if(!d.apps) d.apps = {}; if(!d.log) d.log = []; return d; } }catch(e){}
@@ -109,7 +118,7 @@
     globalList: globalList,
     setName: function(n){ P.name = n; save(); },
     /* Jede App meldet sich an: {id, name, icon, fach, klasse, achTotal, maxStars, stars} */
-    registerApp: function(info){ var a = P.apps[info.id] || {}; for(var k in info) a[k] = info[k]; P.apps[info.id] = a; save(); checkGlobal(); },
+    registerApp: function(info){ try{ lockBanner(info.id); }catch(e){}  var a = P.apps[info.id] || {}; for(var k in info) a[k] = info[k]; P.apps[info.id] = a; save(); checkGlobal(); },
     addXP: function(app, n){ P.xp += n; P.xpByApp[app] = (P.xpByApp[app]||0) + n; save(); checkGlobal(); },
     touchStreak: function(){
       var t = day(); if(P.streak.last === t) return;
@@ -127,10 +136,16 @@
     getLog: function(){ return P.log.slice(); },
     peekMult: peekMult, roundMult: roundMult,
     /* Coins: Apps rufen addCoins(app, n, grund) auf, z. B. pro richtiger Antwort, pro Stern, für App-Ziele */
-    addCoins: function(app, n, why){ ensureFarm(); P.coins += n; P.coinsByApp = P.coinsByApp || {}; P.coinsByApp[app] = (P.coinsByApp[app]||0) + n; save(); emit({type:'coins', n:n, why:why||''}); },
+    addCoins: function(app, n, why){ if(isLocked(app)) return; ensureFarm(); P.coins += n; P.coinsByApp = P.coinsByApp || {}; P.coinsByApp[app] = (P.coinsByApp[app]||0) + n; save(); emit({type:'coins', n:n, why:why||''}); },
     coins: function(){ ensureFarm(); return P.coins; },
     spin: spin, SPIN_COST: SPIN_COST, TIERE: TIERE, RAR: RAR, PANDA_GOAL: PANDA_GOAL, PANDA_DATE: PANDA_DATE, today: day,
     grantPanda: function(){ ensureFarm(); if(P.tiere.panda) return false; P.tiere.panda = 1; P.pandaAt = Date.now(); save(); return true; },
+    isLocked: isLocked,
+    gesperrt: function(){ sperrInit(); return Object.assign({}, P.gesperrt); },
+    setLocked: function(app, on){ sperrInit(); if(on) P.gesperrt[app] = 1; else delete P.gesperrt[app]; save(); },
+    hasPin: function(){ return !!P.elternPin; },
+    setPin: function(pin){ return hashPin(pin).then(function(h){ P.elternPin = h; save(); }); },
+    checkPin: function(pin){ return hashPin(pin).then(function(h){ return h === P.elternPin; }); },
     countApp: achOf,
     checkGlobal: checkGlobal,
     exportData: function(){ return JSON.parse(JSON.stringify(P)); },

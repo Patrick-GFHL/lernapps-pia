@@ -545,7 +545,7 @@ function confetti(n){const cols=['#5fbf3a','#f2c94c','#4ee6e0','#e0473a','#3f7be
     c.style.animationDuration=(1.6+Math.random()*1.6)+'s';c.style.animationDelay=(Math.random()*.4)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3800);}}
 function checkAch(){registerApp();updateHeader();}
 H.on(ev=>{if(ev.type==='coins'&&ev.why){toast('🪙','+'+ev.n+' Coins',ev.why);}updateHeader();});
-function coins(n,why){if(!n)return;H.addCoins(APP,n,why||'');if(P)P.coins=(P.coins||0)+n;}
+function coins(n,why){if(!n||(H.isLocked&&H.isLocked(APP)))return;H.addCoins(APP,n,why||'');if(P)P.coins=(P.coins||0)+n;}
 let lastRank=rankIdx(S.xp);
 function gainXP(n){S.xp+=n;const r=rankIdx(S.xp);if(r>lastRank){lastRank=r;toast('⬆️','Neuer Rang!',RANKS[r][0]);confetti(60);}H.addXP(APP,n);}
 function registerApp(){H.registerApp({id:APP,name:'Krabbel-Garten',icon:'🐞',fach:'BNT',klasse:6,achTotal:0,maxStars:W.length*3,stars:starsTotal()});}
