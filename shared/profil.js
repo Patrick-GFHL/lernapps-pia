@@ -49,7 +49,15 @@
     ['ente','🦆','Ente','c'],['schaf','🐑','Schaf','c'],['ziege','🐐','Ziege','c'],['schwein','🐖','Schwein','c'],['maus','🐁','Maus','c'],['frosch','🐸','Frosch','c'],
     ['kuh','🐄','Kuh','r'],['pony','🐴','Pony','r'],['esel','🫏','Esel','r'],['lama','🦙','Lama','r'],['pfau','🦚','Pfau','r'],['igel','🦔','Igel','r'],['fuchs','🦊','Fuchs','r'],['eule','🦉','Eule','r'],['schildkroete','🐢','Schildkröte','r'],
     ['pferd','🐎','Pferd','e'],['hirsch','🦌','Hirsch','e'],['waschbaer','🦝','Waschbär','e'],['otter','🦦','Otter','e'],['flamingo','🦩','Flamingo','e'],['papagei','🦜','Papagei','e'],['schwan','🦢','Schwan','e'],
-    ['einhorn','🦄','Einhorn','l'],['goldpferd','🐎','Goldenes Pferd','l'],['panda','🐼','Pandi','p']
+    ['einhorn','🦄','Einhorn','l'],['goldpferd','🐎','Goldenes Pferd','l'],['panda','🐼','Pandi','p'],
+    /* Erweiterung Dezember 2026 */
+    ['hahn','🐓','Hahn','c'],['truthahn','🦃','Truthahn','c'],['taube','🕊️','Taube','c'],['eichhoernchen','🐿️','Eichhörnchen','c'],['marienkaefer','🐞','Marienkäfer','c'],['biene','🐝','Biene','c'],
+    ['schmetterling','🦋','Schmetterling','c'],['schnecke','🐌','Schnecke','c'],['raupe','🐛','Raupe','c'],['fisch','🐟','Fisch','c'],['pudel','🐩','Pudel','c'],['eidechse','🦎','Eidechse','c'],
+    ['dachs','🦡','Dachs','r'],['biber','🦫','Biber','r'],['adler','🦅','Adler','r'],['wolf','🐺','Wolf','r'],['robbe','🦭','Robbe','r'],['pinguin','🐧','Pinguin','r'],
+    ['delfin','🐬','Delfin','r'],['krake','🐙','Krake','r'],['kamel','🐪','Kamel','r'],['bison','🦬','Bison','r'],['bueffel','🐃','Wasserbüffel','r'],
+    ['elefant','🐘','Elefant','e'],['giraffe','🦒','Giraffe','e'],['zebra','🦓','Zebra','e'],['loewe','🦁','Löwe','e'],['tiger','🐯','Tiger','e'],['koala','🐨','Koala','e'],
+    ['faultier','🦥','Faultier','e'],['kaenguru','🦘','Känguru','e'],['eisbaer','🐻‍❄️','Eisbär','e'],
+    ['drache','🐉','Drache','l'],['dino','🦖','T-Rex','l'],['wal','🐳','Blauwal','l']
   ];
   function ensureFarm(){ if(typeof P.coins !== 'number') P.coins = 0; if(!P.tiere) P.tiere = {}; if(typeof P.pity !== 'number') P.pity = 0; if(!P.spins) P.spins = 0; }
   ensureFarm();
@@ -67,7 +75,7 @@
     P.pity = (r === 'e' || r === 'l') ? 0 : P.pity + 1;
     var pool = TIERE.filter(function(t){ return t[3] === r; });
     var fresh = pool.filter(function(t){ return !P.tiere[t[0]]; });
-    var src = (fresh.length && Math.random() < 0.75) ? fresh : pool;
+    var src = (fresh.length && (r === 'e' || r === 'l' || Math.random() < 0.75)) ? fresh : pool;  /* epische und legendäre: zuerst fehlende */
     var t = src[Math.floor(Math.random()*src.length)];
     var isNew = !P.tiere[t[0]];
     P.tiere[t[0]] = (P.tiere[t[0]]||0) + 1;
