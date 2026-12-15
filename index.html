@@ -131,7 +131,7 @@ function renderApps(){
   }).join('')+SOON.map(a=>`<div class="app soon"><div class="ic">${a.icon}</div><div><div class="nm">${a.name}</div><div class="sub">${a.sub}</div><div class="prog">🚧 Stall wird gerade gebaut</div></div></div>`).join('');
 }
 function renderFarm(){
-  const T=H.TIERE,R=H.RAR,own=G.tiere||{};
+  const T=H.TIERE.filter(t=>t[3]!=="p").concat(H.TIERE.filter(t=>t[3]==="p")),R=H.RAR,own=G.tiere||{};  /* Hauptpreis immer ans Ende */
   document.getElementById('hoftitle').textContent=`🏡 Mein Hof (${Object.keys(own).length} / ${T.length})`;
   document.getElementById('legend').innerHTML=Object.keys(R).map(k=>`<span class="rar" style="background:${R[k].col}">${R[k].n}</span>`).join('');
   document.getElementById('farm').innerHTML=T.map(t=>{const n=own[t[0]]||0;return `<div class="tier ${n?'':'no'} ${t[0]==='goldpferd'&&n?'gold':''} ${t[3]==='p'?'hp':''}" style="border-color:${n?R[t[3]].col:'var(--line)'}"><div class="e">${t[3]==='p'&&n?'<img src="shared/hauptpreis.webp" alt="" style="width:64px;height:64px;border-radius:10px;object-fit:cover">':t[1]}</div><div class="n">${n?esc(t[2]):'???'}</div><div class="c">${n?(n>1?'×'+n+' · ':'')+R[t[3]].n:R[t[3]].n}</div></div>`;}).join('');
