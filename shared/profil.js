@@ -11,7 +11,7 @@
 
   /* ---------- Erledigte Arbeiten: Übungsmodus ohne Belohnung ----------
      Wird nur hier im Code gepflegt (Patrick sagt im Chat Bescheid, welche Arbeit geschrieben ist). */
-  var GESPERRT = ['technik', 'religion', 'geschichte', 'museum'];
+  var GESPERRT = ['technik', 'religion', 'geschichte', 'museum', 'bnt'];
   function isLocked(app){ return GESPERRT.indexOf(app) >= 0; }
   function lockBanner(app){ if(!isLocked(app) || document.getElementById('lockban')) return;
     var f = function(){ if(document.getElementById('lockban')) return; document.body.insertAdjacentHTML('afterbegin', '<div id="lockban" style="position:sticky;top:0;z-index:60;background:#2b6cb0;color:#fff;padding:8px 12px;font:600 15px system-ui,sans-serif;text-align:center;border-bottom:3px solid #163d66">📘 Übungsmodus: Diese Arbeit ist schon geschrieben. Üben geht weiter, aber hier gibt es keine Coins mehr.</div>'); };
