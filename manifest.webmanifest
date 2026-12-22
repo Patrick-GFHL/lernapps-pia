@@ -1,7 +1,7 @@
 {
   "name": "Pias Tierhof",
   "short_name": "Pias Tierhof",
-  "description": "Pias Lern-Apps mit Tieren, Sternen und Erfolgen",
+  "description": "Pias Lern-Apps mit Tieren, Sternen und Coins",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

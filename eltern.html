@@ -51,6 +51,7 @@ th{color:var(--muted);font-weight:700}
   <p class="muted" style="font-size:15px">Zeigt, wann und wie gelernt wurde. Gespeichert wird auf diesem Gerät und, wenn der Abgleich eingerichtet ist, unter eurem Hof-Code.</p>
   <div class="panel"><div class="seg" id="range"></div><div class="kpis" id="kpis"></div></div>
   <div class="panel"><h2>Lernzeit pro Tag (Minuten)</h2><div class="chart" id="chart"></div></div>
+  <div class="panel" id="vok" style="display:none"></div>
   <div class="panel"><h2>Themen</h2><div class="tblwrap" id="topics"></div></div>
   <div class="panel" id="fehlerp" style="display:none"><h2>Typische Fehler</h2><div id="fehler"></div></div>
   <div class="panel"><h2>Letzte Runden</h2><div class="tblwrap" id="rounds"></div></div>
@@ -62,6 +63,7 @@ th{color:var(--muted);font-weight:700}
 </div>
 <script src="shared/sync.js"></script>
 <script src="shared/profil.js"></script>
+<script src="vokabeln/woerter.js"></script>
 <script>
 const H=window.LernHub,G=H.get(),LOG=H.getLog();
 let RANGE=7;
@@ -95,7 +97,7 @@ function render(){
   const keys=Object.keys(by).sort((a,b)=>pct(stats(by[a]).right,stats(by[a]).tasks)-pct(stats(by[b]).right,stats(by[b]).tasks));
   document.getElementById('topics').innerHTML=keys.length?`<table><tr><th>Thema</th><th>Runden</th><th>Richtig</th><th>Zeit</th><th>Zuletzt</th></tr>${keys.map(k=>{const t=stats(by[k]);const l=new Date(Math.max(...by[k].map(e=>e.t)));const p=pct(t.right,t.tasks);
     return `<tr><td>${esc(k)}</td><td>${t.rounds}</td><td class="${cls(p)}">${p} % <span class="muted">(${t.right}/${t.tasks})</span></td><td>${fmtMin(t.secs)}</td><td>${pad(l.getDate())}.${pad(l.getMonth()+1)}.</td></tr>`;}).join('')}</table><p class="muted" style="font-size:14px">Sortiert nach Trefferquote: die schwächsten Themen stehen oben.</p>`:'<p class="muted">In diesem Zeitraum wurde noch nichts gelernt.</p>';
-  // Typische Fehler (melden bisher nur die Mathe-Apps)
+  // Typische Fehler (melden Mathe und Englisch)
   const F=fehlerZahl(L),fk=Object.keys(F).sort((a,b)=>F[b].n-F[a].n).slice(0,8);
   document.getElementById('fehlerp').style.display=fk.length?'':'none';
   document.getElementById('fehler').innerHTML=fk.map(k=>`<div style="padding:4px 0"><b>${F[k].n}×</b> ${esc(k)} <span class="muted">(${esc(F[k].app)})</span></div>`).join('');
@@ -104,17 +106,31 @@ function render(){
   document.getElementById('rounds').innerHTML=R.length?`<table><tr><th>Wann</th><th>Thema</th><th>Ergebnis</th><th>Dauer</th></tr>${R.map(e=>{const d=new Date(e.t);const p=pct(e.right,e.total);const spt=e.total?(e.secs||0)/e.total:0;
     const res=e.boss?(e.done?(e.won?'👑 Boss besiegt':'💀 Boss verloren'):''):(e.stars!=null?'★'.repeat(e.stars)+'☆'.repeat(3-e.stars):'');
     return `<tr><td>${WD[d.getDay()]} ${pad(d.getDate())}.${pad(d.getMonth()+1)}.<br><span class="muted">${pad(d.getHours())}:${pad(d.getMinutes())}</span></td><td>${esc(e.worldName)}<br><span class="muted" style="font-size:13px">${esc(e.appName)}</span></td>
-      <td><span class="${cls(p)}">${e.right}/${e.total}</span> ${res} ${e.done?'':'<span class="flag">abgebrochen</span>'} ${e.hints?`<span class="muted">💡${e.hints}</span>`:''} ${e.total>=3&&spt<6?'<span class="flag">sehr schnell</span>':''}${e.info?`<br><span class="muted">${esc(e.info)}</span>`:''}</td><td>${fmtMin(e.secs||0)}</td></tr>`;}).join('')}</table>
-    <p class="muted" style="font-size:14px">„sehr schnell“ = weniger als 6 Sekunden pro Aufgabe. Das kann ein Hinweis auf Raten sein.</p>`:'<p class="muted">Noch keine Runden.</p>';
+      <td><span class="${cls(p)}">${e.right}/${e.total}</span> ${res} ${e.done?'':'<span class="flag">abgebrochen</span>'} ${e.hints?`<span class="muted">💡${e.hints}</span>`:''} ${e.total>=3&&spt<(e.app==='vokabeln'?2:6)?'<span class="flag">sehr schnell</span>':''}${e.info?`<br><span class="muted">${esc(e.info)}</span>`:''}</td><td>${fmtMin(e.secs||0)}</td></tr>`;}).join('')}</table>
+    <p class="muted" style="font-size:14px">„sehr schnell“ = weniger als 6 Sekunden pro Aufgabe (bei Vokabeln weniger als 2). Das kann ein Hinweis auf Raten sein.</p>`:'<p class="muted">Noch keine Runden.</p>';
 }
 function fehlerZahl(list){const f={};list.forEach(e=>{for(const k in e.fehler||{}){f[k]=f[k]||{n:0,app:e.appName};f[k].n+=e.fehler[k];}});return f;}
+/* Papageienhaus: Stand der Vokabeln, direkt aus dem Spielstand dieses Geräts (mit Hof-Code also auch von den anderen Geräten) */
+function vokabeln(){
+  let s=null;try{s=JSON.parse(localStorage.getItem('piaVokabeln_v1')||'null');}catch(e){}
+  const el=document.getElementById('vok');if(!s||!s.w||!Object.keys(s.w).length||!window.VOKABELN)return null;
+  const n=new Date(),d=Math.round(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5),W=[],slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  VOKABELN.packs.forEach(p=>p.w.forEach(e=>{const o=e[4]||{},v=e[2]==='u',st=s.w['en:'+(v?'irr-':'')+(o.id||slug(e[0]))]||[0,0,0,0];W.push({t:v?`${e[0]} – ${o.p}`:e[0],de:e[1],v,neu:p.neu,l:st[0],f:st[3]});}));
+  const T=VOKABELN.texte,k=[['Wörter von '+T.aktuell,W.filter(w=>w.neu&&!w.v)],['Irregular verbs',W.filter(w=>w.v)],['Wörter von den älteren Seiten',W.filter(w=>!w.neu&&!w.v)]].map(([name,l])=>({name,n:l.length,ok:l.filter(w=>w.l>=3).length,an:l.filter(w=>w.l>0).length}));
+  const reihe=s.ziel&&s.ziel.last>=d-1?s.ziel.reihe:0,schwer=W.filter(w=>w.f>=2&&w.l<3).sort((a,b)=>b.f-a.f).slice(0,8),t=(s.tests||[]).slice(-1)[0],zk=x=>String(Math.round(x*10)/10).replace('.',',');
+  el.style.display='';el.innerHTML=`<h2>🦜 Englisch-Vokabeln</h2><div class="kpis">${k.map(x=>`<div class="kpi"><div class="v">${x.ok} <span class="muted" style="font-size:16px">von ${x.n}</span></div><div class="l">${esc(x.name)} sitzen, ${x.an} angefangen</div></div>`).join('')}
+    <div class="kpi"><div class="v">${reihe}</div><div class="l">Tagesziele in Folge${s.ziel&&s.ziel.last===d?' (heute geschafft)':' (heute noch offen)'}</div></div>
+    ${t?`<div class="kpi"><div class="v">${zk(t.r)} <span class="muted" style="font-size:16px">von ${t.n}</span></div><div class="l">Punkte im letzten Test in der App (${new Date(t.t).getDate()}.${new Date(t.t).getMonth()+1}.)</div></div>`:''}
+    ${s.stats&&s.stats.doch?`<div class="kpi"><div class="v">${s.stats.doch}</div><div class="l">mal selbst als richtig gewertet („stimmt auch“)</div></div>`:''}</div>
+    ${schwer.length?`<p style="margin:12px 0 0"><b>Schwierige Wörter:</b> ${schwer.map(w=>`${esc(w.t)} <span class="muted">(${esc(w.de)})</span>`).join(', ')}</p>`:''}`;
+  return `Englisch, so viel sitzt:\n${k.map(x=>`• ${x.name}: ${x.ok} von ${x.n}`).join('\n')}\nTagesziel: ${reihe} ${reihe===1?'Tag':'Tage'} in Folge`;}
 function report(){
   const L7=LOG.filter(e=>e.t>=Date.now()-7*864e5),s=stats(L7);
   const by={};L7.forEach(e=>{(by[e.worldName]=by[e.worldName]||[]).push(e);});
   const top=Object.keys(by).map(k=>{const t=stats(by[k]);return `• ${k}: ${t.rounds} Runde(n), ${pct(t.right,t.tasks)} % richtig`;}).join('\n');
   const F=fehlerZahl(L7),fk=Object.keys(F).sort((a,b)=>F[b].n-F[a].n).slice(0,3),proben=L7.filter(e=>e.info).map(e=>`• ${e.worldName}: ${e.info}`).join('\n');
   return `📊 Lernbericht ${G.name||''} – letzte 7 Tage\n`+
-    `Tage gelernt: ${s.days.size} · Lernzeit: ${fmtMin(s.secs)}\nRunden: ${s.rounds} · Aufgaben: ${s.tasks} · richtig: ${pct(s.right,s.tasks)} %\nSerie: ${G.streak.days||0} Tage\n`+(top?'\nThemen:\n'+top:'\nIn den letzten 7 Tagen wurde nichts gelernt.')+(proben?'\n\nProbearbeiten:\n'+proben:'')+(fk.length?'\n\nHäufigste Fehler:\n'+fk.map(k=>`• ${k} (${F[k].n}×)`).join('\n'):'');
+    `Tage gelernt: ${s.days.size} · Lernzeit: ${fmtMin(s.secs)}\nRunden: ${s.rounds} · Aufgaben: ${s.tasks} · richtig: ${pct(s.right,s.tasks)} %\nSerie: ${G.streak.days||0} Tage\n`+(vokabeln()?'\n'+vokabeln()+'\n':'')+(top?'\nThemen:\n'+top:'\nIn den letzten 7 Tagen wurde nichts gelernt.')+(proben?'\n\nTests und Probearbeiten:\n'+proben:'')+(fk.length?'\n\nHäufigste Fehler:\n'+fk.map(k=>`• ${k} (${F[k].n}×)`).join('\n'):'');
 }
 document.getElementById('share').onclick=async()=>{
   const text=report();const ta=document.getElementById('rep');
@@ -122,7 +138,7 @@ document.getElementById('share').onclick=async()=>{
   ta.style.display='block';ta.value=text;
   try{await navigator.clipboard.writeText(text);document.getElementById('msg').textContent='In die Zwischenablage kopiert ✔';}catch(e){ta.select();document.getElementById('msg').textContent='Text markiert, bitte kopieren.';}
 };
-render();
+render();vokabeln();
 </script>
 </body>
 </html>

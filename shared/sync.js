@@ -60,6 +60,45 @@
     Object.keys(meta).forEach(function(k){ if(tracked(k) && !(k in keys)){ keys[k] = null; m[k] = meta[k]; } });
     return {v:1, keys:keys, meta:m, t:Date.now()};
   }
+  /* ---------- Spielstände, die Eintrag für Eintrag zusammengeführt werden ----------
+     Papageienhaus: pro Wort gewinnt die neuere Wiederholung.
+     So geht nichts verloren, wenn am selben Tag auf zwei Geräten gelernt wird.
+     Das Ergebnis ist auf beiden Geräten Zeichen für Zeichen gleich (feste Reihenfolge), sonst gäbe es endlose Abgleiche. */
+  function stabil(x){ if(Array.isArray(x)) return x.map(stabil); if(!isObj(x)) return x; var o = {}; Object.keys(x).sort().forEach(function(k){ o[k] = stabil(x[k]); }); return o; }
+  function vereinigt(a, b){ var o = (a||[]).slice(); (b||[]).forEach(function(v){ if(o.indexOf(v) < 0) o.push(v); }); return o; }
+  function mergeEintraege(ls, rs){
+    var L = P(ls), R = P(rs); if(!isObj(L) || !isObj(R)) return null;
+    var A = ls < rs ? L : R, B = ls < rs ? R : L, na = A.neuAb||0, nb = B.neuAb||0;
+    if(na !== nb){ // auf einem Gerät wurde zurückgesetzt: ältere Einträge des anderen zählen nicht mehr
+      var ab = Math.max(na, nb), alt = na < nb ? A : B, rein = {neuAb:ab, w:{}, texte:{}};
+      Object.keys(alt.w||{}).forEach(function(k){ if((alt.w[k][5]||0)*1000 >= ab) rein.w[k] = alt.w[k]; });
+      Object.keys(alt.texte||{}).forEach(function(k){ if((alt.texte[k].t||0) >= ab) rein.texte[k] = alt.texte[k]; });
+      if(na < nb) A = rein; else B = rein;
+    }
+    var o = {}, k; for(k in A) o[k] = A[k]; for(k in B) if(!(k in o)) o[k] = B[k];
+    ['xp','combo','curCombo','neuAb'].forEach(function(f){ if(A[f] !== undefined || B[f] !== undefined) o[f] = Math.max(A[f]||0, B[f]||0); });
+    ['stars','plays'].forEach(function(f){ if(A[f] || B[f]) o[f] = maxMap(A[f], B[f]); });
+    if(A.stats || B.stats){ o.stats = maxMap(A.stats, B.stats); if(o.stats.byWorld) o.stats.byWorld = maxMap((A.stats||{}).byWorld, (B.stats||{}).byWorld); }
+    if(A.w || B.w){ o.w = {}; var aw = A.w||{}, bw = B.w||{};
+      Object.keys(aw).concat(Object.keys(bw)).forEach(function(id){ var a = aw[id], b = bw[id]; o.w[id] = !a ? b : !b ? a : (a[5]||0) !== (b[5]||0) ? ((a[5]||0) > (b[5]||0) ? a : b) : a[0] >= b[0] ? a : b; }); }
+    if(A.texte || B.texte){ o.texte = {}; var at = A.texte||{}, bt = B.texte||{};
+      Object.keys(at).concat(Object.keys(bt)).forEach(function(id){ var a = at[id], b = bt[id]; o.texte[id] = !a ? b : !b ? a : (b.t||0) > (a.t||0) ? b : a; }); }
+    if(A.ziel || B.ziel){ var az = A.ziel||{last:0,reihe:0}, bz = B.ziel||{last:0,reihe:0}; o.ziel = az.last > bz.last ? az : bz.last > az.last ? bz : {last:az.last, reihe:Math.max(az.reihe, bz.reihe)}; }
+    if(A.plan || B.plan){ o.plan = {}; var ap = A.plan||{}, bp = B.plan||{};
+      Object.keys(ap).concat(Object.keys(bp)).forEach(function(c){ var a = ap[c], b = bp[c]; o.plan[c] = !a ? b : !b ? a : a.d > b.d ? a : b.d > a.d ? b : {d:a.d, ids:vereinigt(a.ids, b.ids), f:vereinigt(a.f, b.f), x:Math.max(a.x||0, b.x||0), z:Math.max(a.z||0, b.z||0)}; }); }
+    if(A.tests || B.tests){ var seen = {}; o.tests = (A.tests||[]).concat(B.tests||[]).filter(function(t){ if(seen[t.t]) return false; seen[t.t] = 1; return true; }).sort(function(x, y){ return x.t - y.t; }).slice(-30); }
+    if(A.heute && B.heute) o.heute = A.heute.d > B.heute.d ? A.heute : B.heute.d > A.heute.d ? B.heute : heuteMix(A.heute, B.heute);
+    return JSON.stringify(stabil(o));
+  }
+  /* Tagesstand des Papageienhauses für den Hof: das Gerät, das weiter ist, zählt */
+  function heuteMix(a, b){
+    var k = {}, ak = a.k||{}, bk = b.k||{}, l = Object.keys(ak).concat(Object.keys(bk));
+    if(!l.length) return {d:a.d, offen:Math.min(a.offen, b.offen), z:Math.max(a.z||0, b.z||0)};
+    l.forEach(function(c){ var x = ak[c], y = bk[c]; k[c] = !x ? y : !y ? x : {o:Math.min(x.o, y.o), z:Math.max(x.z||0, y.z||0)}; });
+    var offen = 0, z = 1; for(var c in k){ offen += k[c].o; if(!k[c].z) z = 0; }
+    return {d:a.d, offen:offen, z:z, k:k};
+  }
+  var EINZELN = {piaVokabeln_v1:1};
   /* Remote in lokal einmischen. preferRemote: beim Beitreten gewinnt der Cloud-Stand immer. */
   function merge(remote, preferRemote){
     var changed = false, needPush = false;
@@ -68,6 +107,11 @@
     var all = {}; Object.keys(rk).concat(Object.keys(meta), localKeys()).forEach(function(k){ if(tracked(k)) all[k] = 1; });
     Object.keys(all).forEach(function(k){
       var rt = rm[k] || 0, lt = meta[k] || 0, hasR = k in rk, rv = rk[k], lv = rget(k);
+      if(EINZELN[k] && hasR && rv !== null && lv !== null){
+        if(lv === rv){ meta[k] = Math.max(rt, lt); return; }
+        var m = mergeEintraege(lv, rv);
+        if(m !== null){ if(m !== lv){ rset(k, m); changed = true; } if(m !== rv) needPush = true; meta[k] = Math.max(rt, lt) + (m !== rv ? 1 : 0); return; }
+      }
       if(hasR && (preferRemote || rt > lt)){
         if(rv === null){ if(lv !== null){ origRemove.call(LS, k); changed = true; } }
         else if(lv !== rv){ rset(k, rv); changed = true; }
@@ -123,6 +167,7 @@
         var L = P(lv), R = P(rv);
         if(isObj(L) && isObj(R)){
           if(PROFILE_KEYS.indexOf(k) >= 0) out = JSON.stringify(mergeProfile(L, R));
+          else if(EINZELN[k]) out = mergeEintraege(lv, rv);
           else out = ((L.xp||0) > (R.xp||0)) ? lv : rv;
         } else out = rv;
       }
@@ -132,11 +177,14 @@
     });
     saveMeta();
   }
-  function schedulePush(){ if(!active()) return; clearTimeout(pushTimer); pushTimer = setTimeout(push, 4000); }
+  /* Nach der letzten Änderung kurz warten, dann hochladen. Apps mit vielen kleinen Speichervorgängen
+     (Papageienhaus) setzen LERNSYNC_DELAY höher, spätestens nach einer Minute wird aber hochgeladen. */
+  var seit = 0;
+  function schedulePush(){ if(!active()) return; clearTimeout(pushTimer); if(!seit) seit = Date.now(); pushTimer = setTimeout(push, Date.now() - seit > 60000 ? 300 : (window.LERNSYNC_DELAY || 4000)); }
   function push(keepalive){
     if(!active()) return Promise.resolve();
     if(busy){ again = true; return Promise.resolve(); }
-    busy = true; clearTimeout(pushTimer);
+    busy = true; seit = 0; clearTimeout(pushTimer);
     return fetchRemote().then(function(remote){
       merge(remote, false);
       return putRemote(snapshot(), keepalive);
