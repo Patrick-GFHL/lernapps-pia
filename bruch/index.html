@@ -251,7 +251,7 @@ const PKEY='probe_bruch_v1';
 const ARBEIT='2027-01-22';               // Tag der Klassenarbeit
 /* wo die Aufgabenart auf der Buchseite „Rückspiegel“ vorkommt */
 const BUCH={kuerz:'brauchst du bei fast jeder Aufgabe',add:'Nr. 1',mal:'Nr. 2 und 4',div:'Nr. 2 und 4',reihe:'Nr. 3',luecke:'Nr. 5',wort:'Nr. 6, links auch Nr. 7',sach:'links Nr. 8, rechts Nr. 7'};
-const SP={L:'Grundlagen',R:'Profi'};
+const SP={L:'Grundlagen',R:'Profi',M:'ganze Seite'};
 const COIN={right:6,round:10,star:20,boss:50,bossFirst:100,tag:20,probe:30};
 const RANKS=[['Stallhilfe',0,'#c9a27a'],['Futtermeisterin',200,'#e2a83a'],['Tierpflegerin',500,'#8fcf6a'],['Reitschülerin',900,'#3d8ccf'],['Hofmanagerin',1500,'#9b4fcf'],['Hofchefin',2300,'#c8463d'],['Hof-Legende',3300,'#d4911c']];
 
@@ -305,31 +305,35 @@ function gainXP(n){n=Math.max(1,Math.round(n));S.xp+=n;const r=rankIdx(S.xp);if(
 function registerApp(){H.registerApp({id:APP,name:APPNAME,icon:'🥕',fach:'Mathe',klasse:6,achTotal:0,maxStars:B.STATION.length*3,stars:starsTotal()});}
 
 /* ============ Tagesgericht: was heute dran ist ============ */
-/* Erst jede Station einmal, dann die wackligen, danach Wiederholung im Abstand und Profi.
-   In der letzten Woche alle drei Tage eine Probearbeit, am Tag vorher nur noch etwas Leichtes. */
-const offen=()=>B.STATION.filter(w=>!S.stars[w.id]);
+/* In der Arbeit gelten beide Spalten der Buchseite. Darum: erst jede Station in den Grundlagen, dann jede bei Profi,
+   dazwischen die wackligen noch einmal. Wird die Zeit knapp, geht Profi vor. In der letzten Woche alle drei Tage
+   eine Probearbeit über die ganze Seite, am Tag vorher nur noch etwas Leichtes. */
+const offen=()=>B.STATION.filter(w=>!S.stars[w.id]),offenR=()=>B.STATION.filter(w=>!S.profi[w.id]);
 function naechstes(){
   const t=heute(),l=B.STATION.map(s=>s.id),st=id=>S.stars[id]||0,pr=id=>S.profi[id]||0,alt=id=>S.letzte[id]?tageZw(S.letzte[id],t):99,q=id=>S.quote[id]===undefined?.5:S.quote[id];
   const nicht0=a=>a.find(id=>alt(id)>0)||a[0],schwach=(a,b)=>q(a)-q(b)||alt(b)-alt(a);
   const rest=tageZw(t,ARBEIT),lp=S.proben.length?S.proben[S.proben.length-1].d:'';
-  if(rest>=2&&rest<=8&&fertig()>=5&&(!lp||tageZw(lp,t)>=3))return {id:'probe',sp:l.filter(pr).length>=5?'R':'L'};
+  if(rest>=2&&rest<=8&&fertig()>=5&&(!lp||tageZw(lp,t)>=3))return {id:'probe',sp:'M'};
   if(offen().length)return {id:offen()[0].id,sp:'L'};
-  if(rest===1)return {id:nicht0(l.slice().sort(schwach)),sp:'L'};
-  const wack=l.filter(id=>st(id)<2).sort(schwach);if(wack.length)return {id:nicht0(wack),sp:'L'};
-  const lange=l.filter(id=>alt(id)>=8).sort((a,b)=>alt(b)-alt(a)||q(a)-q(b));if(lange.length)return {id:lange[0],sp:st(lange[0])===3||pr(lange[0])?'R':'L'};
-  const prof=l.filter(id=>pr(id)<2).sort((a,b)=>pr(a)-pr(b)||q(b)-q(a));if(prof.length)return {id:nicht0(prof),sp:'R'};
+  if(rest===1||rest===0)return {id:nicht0(l.slice().sort(schwach)),sp:'L'};
+  const wack=l.filter(id=>st(id)<2).sort(schwach),neuR=l.filter(id=>!pr(id)),eng=rest>0&&neuR.length>=rest-4;
+  if(neuR.length&&(eng||!wack.length||!(S.tag&&S.tag.sp==='R')))return {id:nicht0(neuR),sp:'R'};
+  if(wack.length)return {id:nicht0(wack),sp:'L'};
+  const lange=l.filter(id=>alt(id)>=8).sort((a,b)=>alt(b)-alt(a)||q(a)-q(b));if(lange.length)return {id:lange[0],sp:'R'};
+  const prof=l.filter(id=>pr(id)<2).sort((a,b)=>pr(a)-pr(b)||q(a)-q(b));if(prof.length)return {id:nicht0(prof),sp:'R'};
   return {id:nicht0(l.slice().sort(schwach)),sp:'R'};}
 const gericht=()=>S.tag&&S.tag.d===heute()&&S.tag.fertig?S.tag:naechstes();
 const speise=g=>g.id==='probe'?{name:'Probearbeit',icon:'📝'}:ST(g.id);
 function tafel(){
   if(H.isLocked(APP))return `<section class="tafel"><h2>Rechnen mit Brüchen</h2><p>Die Arbeit ist geschrieben. Üben kannst du hier trotzdem immer.</p></section>`;
-  const r=tageZw(heute(),ARBEIT),g=gericht(),da=!!g.fertig,n=da?naechstes():g,s=speise(n),o=offen().length,soll=r>0&&o?Math.ceil(o/Math.max(1,r-2)):1;
+  const r=tageZw(heute(),ARBEIT),g=gericht(),da=!!g.fertig,n=da?naechstes():g,s=speise(n),o=offen().length,oR=offenR().length,N=B.STATION.length;
+  /* wie viele Runden heute sinnvoll sind, damit bis zur Arbeit alles einmal dran war */
+  const heuteR=H.getLog().filter(e=>e.app===APP&&e.done&&!e.boss&&e.world!=='probe'&&heute(new Date(e.t))===heute()).length,frei=Math.max(1,r-1-Math.min(3,Math.floor(r/3))),soll=r>1&&o+oR?Math.min(3,Math.ceil((o+oR+heuteR)/frei)):1,noch=r>1?Math.max(0,soll-heuteR-(da&&g.id==='probe'?1:0)):0,ruhe=da&&r===1;
   const wt=new Date(ARBEIT+'T12:00').toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
   const kopf=r>1?`Noch ${r} Tage bis zur Mathearbeit`:r===1?'Morgen ist die Mathearbeit':r===0?'Heute ist die Mathearbeit. Viel Erfolg!':'Rechnen mit Brüchen';
-  const fehlt=o===1?'Eine Station fehlt dir noch':`${o} Stationen fehlen dir noch`;
-  const text=r===0?'Zum Warmwerden reicht eine Runde.':r===1?'Nur noch locker wiederholen, dann ausruhen.':soll>1?`${fehlt}. Mach heute am besten ${soll} Runden.`:da?'Alles Weitere ist Zugabe.':'Eine Runde reicht für heute.';
-  return `<section class="tafel"><h2>${kopf}</h2><p class="leise">${r>=1?wt+'. ':''}${B.STATION.length-o} von ${B.STATION.length} Stationen haben schon Sterne.${S.proben.length?` Beste Probearbeit: ${besteProbe()} %.`:''}</p>
-   <div class="gericht"><div class="gi" aria-hidden="true">${da?'✅':s.icon}</div><div class="gt"><span class="leise">${da?'Tagesgericht geschafft! Noch Hunger?':'Tagesgericht heute'}</span><b>${s.name}, ${SP[n.sp]}</b><span class="leise small">${text}${da?'':` Dafür gibt es ${COIN.tag} Coins extra.`}</span></div><button class="btn ${da?'':'gold'}" id="tagb">${da?'Noch eine Runde':'Los geht\'s'}</button></div></section>`;}
+  const text=r===0?'Zum Warmwerden reicht eine Runde.':ruhe?'Mehr muss heute nicht sein. Ruh dich aus.':r===1?'Nur noch locker wiederholen, dann ausruhen.':da?(noch?`Heute am besten noch ${noch===1?'eine Runde':noch+' Runden'}, dann schaffst du alles.`:'Alles Weitere ist Zugabe.'):g.id==='probe'?'Leg dir Papier bereit und nimm dir Zeit.':soll>1?`Mach heute am besten ${soll} Runden, dann schaffst du alles.`:'Eine Runde reicht für heute.';
+  return `<section class="tafel"><h2>${kopf}</h2><p class="leise">${r>=1?wt+'. ':''}Geschafft: Grundlagen ${N-o} von ${N}, Profi ${N-oR} von ${N}.${S.proben.length?` Beste Probearbeit: ${besteProbe()} %.`:''}</p>
+   <div class="gericht"><div class="gi" aria-hidden="true">${da?'✅':s.icon}</div><div class="gt"><span class="leise">${ruhe?'Tagesgericht geschafft!':da?'Tagesgericht geschafft! Noch Hunger?':'Tagesgericht heute'}</span><b>${ruhe?'Bereit für morgen':`${s.name}, ${SP[n.sp]}`}</b><span class="leise small">${text}${da?'':` Dafür gibt es ${COIN.tag} Coins extra.`}</span></div>${ruhe?'':`<button class="btn ${da?'':'gold'}" id="tagb">${da?'Noch eine Runde':'Los geht\'s'}</button>`}</div></section>`;}
 const besteProbe=()=>Math.max(...S.proben.map(p=>Math.round(p.p/p.max*100)));
 
 /* ============ Karte ============ */
@@ -339,7 +343,7 @@ function renderMap(){
   const auf=fertig()>=4;let h='';
   if(!H.get().name)h+=`<div class="panel"><h2>Willkommen in der Futterküche!</h2><p>Wie heißt du?</p><div class="row"><input class="in" id="nm" maxlength="16" placeholder="Name"><button class="btn green" id="nmok">Los geht's</button></div></div>`;
   h+=tafel();
-  if(!S.stats.correct)h+=`<div class="panel"><p style="margin-top:0">Im Futterbuch stehen lauter Brüche, und die Tiere haben Hunger. Jede Station gibt es zweimal: <b>Grundlagen</b> für Sterne und <b>Profi</b> für Kochmützen.</p><p style="margin-bottom:0">Falsch ist nicht schlimm. Zu jedem Fehler kommt am Ende ein <b>Nachschlag</b>, eine neue Aufgabe der gleichen Art. Schaffst du ihn, kann es einen Stern mehr geben.</p></div>`;
+  if(!S.stats.correct)h+=`<div class="panel"><p style="margin-top:0">Im Futterbuch stehen lauter Brüche, und die Tiere haben Hunger. Jede Station gibt es zweimal: <b>Grundlagen</b> für Sterne und <b>Profi</b> für Kochmützen. Für die Arbeit brauchst du beides.</p><p style="margin-bottom:0">Falsch ist nicht schlimm. Zu jedem Fehler kommt am Ende ein <b>Nachschlag</b>, eine neue Aufgabe der gleichen Art. Schaffst du ihn, kann es einen Stern mehr geben.</p></div>`;
   h+=`<div class="worlds">`+B.STATION.map(w=>`<button class="world" data-w="${w.id}"><div class="ic" aria-hidden="true">${w.icon}</div><div><div class="nm">${w.name}</div><div class="tp">${w.topic}</div><div class="stand"><span>Grundlagen</span><span class="stars">${sterne(S.stars[w.id]||0)}</span><span>Profi</span><span>${muetzen(S.profi[w.id]||0)}</span></div></div></button>`).join('')+
    `<button class="world voll probe" id="probeb"><div class="ic" aria-hidden="true">📝</div><div><div class="nm">Probearbeit</div><div class="tp">So aufgebaut wie die Rückspiegel-Seite im Buch, mit anderen Zahlen. Ohne Tipps, das Ergebnis kommt erst nach dem Abgeben.</div>${probeLaden()?'<div class="multb">✏️ Du hast eine angefangen. Weitermachen?</div>':S.proben.length?`<div class="stand"><span>Beste</span><span><b>${besteProbe()} %</b></span></div>`:''}</div></button>
     <button class="world voll boss ${auf?'':'zu'}" id="bossb"><div class="ic" aria-hidden="true">🦝</div><div><div class="nm">Der Futterdieb</div><div class="tp">${auf?'Ein Waschbär plündert nachts die Küche. 10 gemischte Aufgaben, und jede falsche Antwort kostet einen Apfel. Rette mindestens einen!':`🔒 Dafür brauchst du in ${4-fertig()} weiteren Station${4-fertig()===1?'':'en'} mindestens einen Stern.`}</div>${S.stats.bossWins||S.stats.bossWinsP?`<div class="stand"><span>Vertrieben</span><span>👑 ${S.stats.bossWins}× Grundlagen, ${S.stats.bossWinsP}× Profi</span></div>`:''}</div></button></div>`;
@@ -349,7 +353,7 @@ function renderMap(){
   const tb=$('#tagb');if(tb)tb.onclick=()=>{const g=naechstes();g.id==='probe'?renderProbeStart():renderStation(g.id,g.sp);};
   const nk=$('#nmok');if(nk){const f=()=>{const v=$('#nm').value.trim();if(v){H.setName(v);renderMap();}};nk.onclick=f;$('#nm').onkeydown=e=>{if(e.key==='Enter')f();};}
 }
-function stufen(z){return `<div class="stufen">${['L','R'].map(sp=>`<button class="stufe" data-sp="${sp}"><b>${SP[sp]}</b><span class="muted small">${z[sp][0]}</span><div style="margin-top:4px">${z[sp][1]}</div></button>`).join('')}</div>`;}
+function stufen(z){return `<div class="stufen">${['M','L','R'].filter(sp=>z[sp]).map(sp=>`<button class="stufe" data-sp="${sp}"><b>${sp==='M'?'Ganze Seite':SP[sp]}</b><span class="muted small">${z[sp][0]}</span><div style="margin-top:4px">${z[sp][1]}</div></button>`).join('')}</div>`;}
 function renderStation(id,vor){
   spielt(false);window.scrollTo(0,0);const w=ST(id),R=B.REGEL[id];
   view.innerHTML=`<div class="playtop"><button class="btn klein" id="zur">◀ Karte</button></div><div class="panel"><h2>${w.icon} ${w.name}</h2><p class="muted" style="margin-top:0">${w.topic}. Im Buch: ${BUCH[id]}.</p>
@@ -504,7 +508,7 @@ function werte(t,e){
   document.onkeydown=x=>{if(x.key==='Enter'&&$('#next')){x.preventDefault();n.click();}};
   setTimeout(()=>{const f=$('#fb');if(f&&f.getBoundingClientRect().bottom>innerHeight)f.scrollIntoView({behavior:'smooth',block:ok?'end':'start'});},60);
 }
-function protokoll(done,stars){if(!P||!P.res.length)return;H.logRound({app:APP,appName:APPNAME,world:P.world+(P.sp==='R'?'-p':''),worldName:`${P.name} (${SP[P.sp]})`,boss:P.art==='boss',won:P.art==='boss'?P.hearts>0:null,right:P.res.filter(Boolean).length,total:P.res.length,planned:P.tasks.length,stars,secs:Math.round(P.secs),hints:P.hints,done,info:P.info||'',fehler:Object.keys(P.fehler).reduce((o,c)=>{o[B.FEHL[c]||c]=P.fehler[c];return o;},{})});}
+function protokoll(done,stars){if(!P||!P.res.length)return;H.logRound({app:APP,appName:APPNAME,world:P.world+(P.sp==='R'?'-p':''),worldName:`${P.name} (${P.sp==='M'?'ganze Seite':SP[P.sp]})`,boss:P.art==='boss',won:P.art==='boss'?P.hearts>0:null,right:P.res.filter(Boolean).length,total:P.res.length,planned:P.tasks.length,stars,secs:Math.round(P.secs),hints:P.hints,done,info:P.info||'',fehler:Object.keys(P.fehler).reduce((o,c)=>{o[B.FEHL[c]||c]=P.fehler[c];return o;},{})});}
 function fehlerListe(){const l=Object.keys(P.fehler).sort((a,b)=>P.fehler[b]-P.fehler[a]).slice(0,3).filter(c=>B.FEHL[c]);return l.length?`<div class="diag links" style="margin:14px auto 0;max-width:560px"><b>Das ist in dieser Runde passiert:</b><br>${l.map(c=>'• '+B.FEHL[c]).join('<br>')}</div>`:'';}
 function tagGeschafft(id,sp){S.tag={d:heute(),id,sp,fertig:1};coins(COIN.tag,'Tagesgericht geschafft!');}
 function ende(){
@@ -536,9 +540,9 @@ function probeSichern(){try{localStorage.setItem(PKEY,JSON.stringify(PR));}catch
 function probeWeg(){try{localStorage.removeItem(PKEY);}catch(e){}PR=null;}
 function renderProbeStart(){
   spielt(false);window.scrollTo(0,0);const alt=probeLaden();
-  view.innerHTML=`<div class="playtop"><button class="btn klein" id="zur">◀ Karte</button></div><div class="panel"><h2>📝 Probearbeit</h2><p>Ungefähr so viel wie die Rückspiegel-Seite im Buch, aber mit neuen Zahlen. Leg dir ein Blatt Papier hin und rechne dort, hier trägst du nur die Ergebnisse ein.</p><p>Es gibt keine Tipps, und du erfährst erst nach dem Abgeben, was richtig war. Du kannst zwischendurch aufhören und später weitermachen.</p>
+  view.innerHTML=`<div class="playtop"><button class="btn klein" id="zur">◀ Karte</button></div><div class="panel"><h2>📝 Probearbeit</h2><p>Die gleichen Aufgabenarten wie auf der Rückspiegel-Seite im Buch, mit neuen Zahlen und etwas kürzer. Leg dir ein Blatt Papier hin und rechne dort, hier trägst du nur die Ergebnisse ein.</p><p>Es gibt keine Tipps, und du erfährst erst nach dem Abgeben, was richtig war. Du kannst zwischendurch aufhören und später weitermachen.</p>
    ${alt?`<div class="diag"><b>Angefangen: ${SP[alt.sp]}</b>, ${alt.ant.filter((a,i)=>da(alt.A[i],a)).length} von ${alt.A.length} Aufgaben ausgefüllt.<div class="row" style="margin-top:8px"><button class="btn green" id="weiter">Weitermachen</button><button class="btn klein" id="verwerf">Verwerfen</button></div></div>`:''}
-   ${stufen({L:['wie links im Buch',mult('probe',3)],R:['schwieriger, wie rechts im Buch',mult('probe-p',3)]})}
+   ${stufen({M:['beide Spalten gemischt, die beste Übung kurz vor der Arbeit',mult('probe-m',3)],L:['nur die linke Spalte',mult('probe',3)],R:['nur die rechte Spalte, schwieriger',mult('probe-p',3)]})}
    ${S.proben.length?`<h3 style="margin-top:20px">Deine bisherigen Proben</h3>${S.proben.slice(-6).reverse().map(p=>`<p style="margin:4px 0">${p.d.split('-').reverse().slice(0,2).map(Number).join('.')}. ${SP[p.sp]}: <b>${Math.round(p.p/p.max*100)} %</b> <span class="muted">(${de(p.p)} von ${p.max} Punkten, ${Math.max(1,Math.round(p.secs/60))} min)</span></p>`).join('')}`:''}</div>`;
   $('#zur').onclick=renderMap;
   if(alt){$('#weiter').onclick=()=>{PR=alt;spielt(true);probeSeite();};$('#verwerf').onclick=()=>{probeWeg();renderProbeStart();};}
@@ -569,7 +573,7 @@ function probeSeite(){
 function probeEnde(){
   const pr=PR,e=pr.A.map((t,i)=>B.bewerte(t,pr.ant[i])),pk=pr.A.map((t,i)=>B.punkte(t)*e[i].teil),max=pr.A.reduce((s,t)=>s+B.punkte(t),0),sum=pk.reduce((a,b)=>a+b,0),pz=Math.round(sum/max*100),voll=e.filter(x=>x.st==='ok').length;
   spielt(false);H.touchStreak();const g=gericht();
-  P={art:'probe',mult:H.roundMult(APP,pr.sp==='R'?'probe-p':'probe',3),world:'probe',sp:pr.sp,name:'Probearbeit',icon:'📝',tasks:pr.A,res:e.map(x=>x.st==='ok'),fehler:{},hints:0,secs:pr.secs,coins:0};
+  P={art:'probe',mult:H.roundMult(APP,{L:'probe',R:'probe-p',M:'probe-m'}[pr.sp],3),world:'probe',sp:pr.sp,name:'Probearbeit',icon:'📝',tasks:pr.A,res:e.map(x=>x.st==='ok'),fehler:{},hints:0,secs:pr.secs,coins:0};
   const schwach={};
   pr.A.forEach((t,i)=>{if(e[i].st==='ok'){S.stats.correct++;verblasse(t.st);}else if(da(t,pr.ant[i]))merkeFehler(e[i].code,t.st);const q=S.quote[t.st];S.quote[t.st]=Math.round(((q===undefined?.5:q)*.8+.2*e[i].teil)*1000)/1000;if(e[i].st!=='ok')schwach[t.st]=(schwach[t.st]||0)+B.punkte(t)-pk[i];});
   S.proben.push({d:heute(),sp:pr.sp,p:Math.round(sum*10)/10,max,secs:Math.round(pr.secs)});S.proben=S.proben.slice(-12);
@@ -588,7 +592,7 @@ function probeEnde(){
     ${ueb.length?`<h3>Das lohnt sich am meisten zu üben</h3><div class="row">${ueb.map(id=>`<button class="btn" data-u="${id}">${ST(id).icon} ${ST(id).name}</button>`).join('')}</div>`:''}</div>
    <div class="panel"><h3>Alle Aufgaben</h3>${pr.A.map(zeile).join('')}<div class="row" style="margin-top:14px"><button class="btn green" id="tomap">Zur Karte</button></div></div>`;
   P=null;probeWeg();save();registerApp();updateHeader();window.scrollTo(0,0);
-  view.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>renderStation(b.dataset.u,pr.sp));$('#tomap').onclick=renderMap;
+  view.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>renderStation(b.dataset.u,pr.sp==='M'?'':pr.sp));$('#tomap').onclick=renderMap;
 }
 
 /* ============ Regeln ============ */

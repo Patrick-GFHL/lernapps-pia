@@ -292,8 +292,19 @@ const STATION=[
  {id:'sach',name:'Futterplan',icon:'🐴',topic:'Sachaufgaben: Rezepte umrechnen, Anteile und Reste',L:[()=>gRezept('L'),gVon,()=>gRezept('L'),()=>gPasst('L'),gPlusMinus,gVerteilen],R:[gAnteile,()=>gRezept('R'),()=>gPasst('R'),gAnteile,()=>gRezept('R'),gVon]}];
 function runde(id,sp){const s=STATION.find(x=>x.id===id),da=new Set();return s[sp].map(g=>neu(g,da));}
 function boss(sp){const da=new Set(),g=STATION.map(s=>neu(pick(s[sp].slice(1)),da));['add','div'].forEach(id=>g.push(neu(pick(STATION.find(x=>x.id===id)[sp]),da)));return shuffle(g);}
-/* Probearbeit: aufgebaut wie die Seite im Buch */
+/* Probearbeit: aufgebaut wie die Seite im Buch. L = linke Spalte, R = rechte Spalte, M = ganze Seite (beide Spalten) */
 function probe(sp){const da=new Set(),A=[],n=(nr,titel,l)=>l.forEach((g,i)=>{const t=neu(g,da);delete t.g;t.nr=nr+(l.length>1?' '+'abcdef'[i]+')':'');t.gr=nr;t.titel=titel;A.push(t);}),L=sp==='L';
+  if(sp==='M'){
+    n(1,'Addieren und subtrahieren',[()=>gAddViel(),()=>gAddFremd('+'),()=>gAddGem('-')]);
+    n(2,'Multiplizieren und dividieren',[()=>gMal(true),gDiv,gDiv]);
+    n(3,'Reihenfolge',[()=>gReihe('L',pick([0,1,2])),()=>gReihe('R',pick([0,2,4]))]);
+    n(4,'Berechnen und kürzen',[()=>gMalGanz('L'),()=>gDivGanz('teils'),gMalKreuz,gDivMix,()=>gAddGross()]);
+    n(5,'Lücken ergänzen',[pick([gLueckeErw,gLueckeMal,gLueckeGeteilt]),()=>gLueckeBruch(pick('*:'),true),()=>gLueckeBruch(pick('+-'))]);
+    n(6,'Rechenausdruck aufschreiben',[()=>gWort('L'),()=>gWort('R')]);
+    n(7,'Größtes Ergebnis',[()=>gGroesste('L')]);
+    n(8,'Rezept umrechnen',[()=>gRezept('L')]);
+    n(9,'Anteile und Rest',[gAnteile]);
+    return A;}
   n(1,'Addieren und subtrahieren',L?[()=>gAddGleich('+'),()=>gAddViel('-'),()=>gAddFremd('+'),()=>gAddGem('-')]:[()=>gAddViel(),()=>gAddFremd(),()=>gAddGem()]);
   n(2,'Multiplizieren und dividieren',L?[()=>gMal(false),()=>gMal(true),gDiv,gDiv]:[()=>gMal(true),gDiv,gDiv]);
   n(3,'Reihenfolge',L?[()=>gReihe('L',0),()=>gReihe('L',pick([1,2]))]:[()=>gReihe('L',1),()=>gReihe('R',0)]);
