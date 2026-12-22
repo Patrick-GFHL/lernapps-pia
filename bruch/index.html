@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Futterküche – Rechnen mit Brüchen</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pias Tierhof">
+<meta name="theme-color" content="#f6efd9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6efd9;--panel:#fffaf0;--panel2:#fff3dc;--line:#7a5230;--text:#3b2a1a;--muted:#76604a;--green:#4c9336;--gold:#c98412;--red:#c8463d;--blue:#2f7cc0;--tafel:#2f4a3c;--kreide:#f7f1df}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text)}
+body{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:19px;line-height:1.45;min-height:100vh;-webkit-text-size-adjust:100%}
+h1,h2,h3,.fred{font-family:'Fredoka',system-ui,sans-serif;font-weight:500;line-height:1.25}
+h1{font-size:24px;margin:0}h2{font-size:23px;margin:0 0 10px}h3{font-size:19px;margin:0 0 8px}
+p{margin:8px 0}
+button{font-family:inherit;font-size:18px;color:var(--text);cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px 60px}
+.muted{color:var(--muted)}.small{font-size:.84em}
+
+/* Kopf */
+.ores{display:flex;overflow:hidden;height:46px;border-bottom:3px solid var(--line);background:linear-gradient(#ffe9bd,#f3cf8c);font-size:24px;align-items:flex-end;gap:14px;padding:0 10px;white-space:nowrap}
+header.top{background:#fff3dc;border-bottom:4px solid var(--line)}
+.hrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 14px;max-width:980px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:36px;height:36px;background:#e98a2b;border:3px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px}
+.player{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;flex:1;min-width:260px}
+.rank{display:flex;align-items:center;gap:8px;font-weight:700}
+.rankblock{width:20px;height:20px;border:3px solid var(--line);border-radius:6px}
+.xpbar{flex:1 1 200px;min-width:0;height:20px;background:#fffdf6;border:3px solid var(--line);border-radius:10px;overflow:hidden;position:relative}
+.xpbar>div:first-child{height:100%;background:linear-gradient(#9bdc6f,#5da544);transition:width .5s}
+.xptxt{white-space:nowrap;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.streak,.coinbar{font-weight:700;white-space:nowrap}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 12px;max-width:980px;margin:0 auto}
+@media (max-width:899px){.player{flex-basis:100%}}
+body.spielt header.top,body.spielt .ores{display:none}
+
+/* Knöpfe und Flächen */
+.btn{background:#d6ac7c;border:3px solid var(--line);border-radius:10px;padding:9px 16px;box-shadow:0 3px 0 rgba(122,82,48,.35);text-decoration:none;color:var(--text);display:inline-block}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(122,82,48,.35)}
+.btn:disabled{filter:grayscale(.7) opacity(.6);cursor:default}
+.btn.green{background:var(--green);color:#fff}.btn.blue{background:var(--blue);color:#fff}.btn.red{background:var(--red);color:#fff}.btn.gold{background:#f0bd4f}
+.btn.klein{font-size:16px;padding:6px 12px}
+.btn.gross{font-size:20px;padding:12px 22px}
+.panel{background:var(--panel);border:3px solid var(--line);border-radius:16px;box-shadow:0 4px 0 rgba(122,82,48,.22);padding:18px;margin:16px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input.in{font-family:inherit;font-size:20px;padding:8px 10px;background:#fffdf6;color:var(--text);border:3px solid var(--line);border-radius:10px;width:220px;max-width:100%}
+
+/* Schiefertafel mit dem Tagesgericht */
+.tafel{background:var(--tafel);color:var(--kreide);border:9px solid #a8743f;border-radius:14px;box-shadow:0 4px 0 rgba(122,82,48,.4),inset 0 0 50px rgba(0,0,0,.28);padding:18px 20px;margin:16px 0}
+.tafel h2{color:var(--kreide);font-size:25px;margin-bottom:4px}
+.tafel p{margin:4px 0}
+.tafel .leise{color:#cfd9c8}
+.gericht{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-top:2px dashed rgba(247,241,223,.4);margin-top:12px;padding-top:12px}
+.gericht .gi{font-size:42px;line-height:1}
+.gericht .gt{flex:1;min-width:190px}
+.gericht .gt b{font-family:'Fredoka',system-ui,sans-serif;font-weight:500;font-size:22px;display:block;line-height:1.25}
+
+/* Stationen */
+.worlds{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.world{background:var(--panel2);border:3px solid var(--line);border-radius:16px;padding:14px;text-align:left;display:flex;gap:12px;align-items:flex-start;box-shadow:0 4px 0 rgba(122,82,48,.22)}
+.world:hover{background:#ffeccb}
+.world .ic{font-size:32px;line-height:1;width:54px;height:54px;display:flex;align-items:center;justify-content:center;background:#f3e3c3;border:3px solid var(--line);border-radius:12px;flex:0 0 54px}
+.world>div:last-child{min-width:0;flex:1}
+.world .nm{font-family:'Fredoka',system-ui,sans-serif;font-weight:500;font-size:20px;line-height:1.25}
+.world .tp{font-size:16px;color:var(--muted);line-height:1.3;overflow-wrap:anywhere}
+.world.voll{grid-column:1/-1}
+.world.boss{background:#fde3d6}.world.probe{background:#e2edf7}
+.world.zu{filter:grayscale(.8);opacity:.8}
+.stand{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;margin-top:8px;font-size:15px}
+.stars{color:var(--gold);font-size:20px;letter-spacing:2px;line-height:1.1}
+.stars .off{color:#dccbad}
+.mz{width:23px;height:23px;vertical-align:-4px;margin-right:2px}
+.mz.aus{opacity:.32}
+.multb{display:inline-block;font-size:14px;font-weight:700;padding:2px 8px;border-radius:8px;background:rgba(242,201,76,.25);border:1px solid rgba(201,132,18,.6);line-height:1.3;max-width:100%;margin-top:6px}
+.multb.low{background:rgba(150,150,150,.15);border-color:rgba(150,150,150,.5)}
+
+/* Stufenwahl */
+.stufen{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:14px}
+.stufe{background:var(--panel2);border:3px solid var(--line);border-radius:14px;padding:14px 16px;text-align:left;box-shadow:0 4px 0 rgba(122,82,48,.22)}
+.stufe:hover{background:#ffeccb}
+.stufe b{font-family:'Fredoka',system-ui,sans-serif;font-weight:500;font-size:21px;display:block}
+.regel{background:#fbf3df;border:2px solid #d9c39b;border-radius:14px;padding:14px 16px}
+.regel p{margin:8px 0}.regel ol{margin:6px 0;padding-left:26px}
+.bsp{font-size:1.18em}
+
+/* Brüche: Rechnungen in Fredoka, weil die Null dort keinen Strich hat */
+.fr,.gem,.rz,.bsp,.rechnung,.kart,.slot{font-family:'Fredoka',system-ui,sans-serif;font-weight:400}
+.rz b,.fr b{font-weight:600}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.12;margin:0 .1em;font-variant-numeric:tabular-nums}
+.fr>span{padding:0 .18em;white-space:nowrap}
+.fr>span:first-child{border-bottom:.085em solid currentColor;padding-bottom:.05em}
+.fr>span:last-child{padding-top:.06em}
+.gem{white-space:nowrap}
+.leer{display:inline-block;width:1.15em;height:1.15em;line-height:1;vertical-align:-.2em;border:2px dashed currentColor;border-radius:.25em;color:var(--blue);font-size:.95em;text-indent:-99em;overflow:hidden}
+.kl i,.kla{font-style:normal;font-size:1.75em;line-height:1;vertical-align:middle;font-weight:400;position:relative;top:-.04em}
+.rz{display:block;margin:5px 0 3px;font-size:1.14em}
+.weg{margin:0;padding-left:26px}.weg li{margin:7px 0}
+ul.weg{padding-left:0;list-style:none}
+.bild{display:block;width:100%;height:auto;margin:6px 0}
+.bilder{display:grid;justify-items:start;gap:3px;margin-top:10px}
+.bilder .bild{margin:0}
+table.fach{border-collapse:collapse;width:100%}table.fach td{border-bottom:2px solid #e2cfa9;padding:4px 8px 4px 0}
+
+/* Spiel */
+.playtop{display:flex;align-items:center;gap:8px 12px;margin-top:12px;flex-wrap:wrap}
+.playtop .nm{font-family:'Fredoka',system-ui,sans-serif;font-weight:500;font-size:18px;flex:1;min-width:120px}
+.prog{display:flex;gap:4px;flex:1 1 100%}
+.prog span{flex:1;height:26px;background:#fffaf0;border:3px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1}
+.prog span.cur{background:#f0bd4f}.prog span.nach{border-style:dashed}
+.herzen{font-size:22px;letter-spacing:2px}
+.combo{font-weight:700;color:var(--gold);font-size:16px}
+.spiel{margin-top:10px;padding:14px 16px 16px}
+.kopf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.kopf .nr{flex:1;min-width:110px;color:var(--muted);font-weight:700;font-size:16px}
+.q{font-size:20px;margin:4px 0 10px}
+.zitat{background:#fbf3df;border-left:5px solid #e2a83a;border-radius:0 10px 10px 0;padding:8px 12px;margin-top:8px}
+.arb{display:grid;gap:12px}
+@media (min-width:720px){.arb.zwei{grid-template-columns:minmax(0,1fr) 310px;align-items:start;gap:24px}}
+.rechnung{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:31px;line-height:1.35;margin:6px 0}
+.rechnung .vorw{font-size:20px}
+.bi{display:inline-flex;align-items:center;gap:8px}
+.bb{display:inline-flex;flex-direction:column;align-items:stretch}
+.bb i{height:3px;background:var(--text);border-radius:2px;margin:4px 0}
+.bf{min-width:76px;height:46px;padding:0 8px;background:#fffdf6;border:3px solid #b99a74;border-radius:10px;font-family:'Fredoka',system-ui,sans-serif;font-weight:500;font-size:27px;line-height:1;display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.bf .ph{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-weight:400;font-size:14px;color:#8a7258}
+.bf.frei{border-style:dashed}
+.bf.akt{border-color:var(--blue);border-style:solid;box-shadow:0 0 0 3px rgba(47,124,192,.25)}
+.bf.akt::after{content:'';width:2px;height:24px;background:var(--blue);margin-left:2px;animation:blink 1s steps(1) infinite}
+.bf.right{background:#d8efc9;border-color:var(--green)}.bf.wrong{background:#f7d2cc;border-color:var(--red)}
+.fr .bf{min-width:56px;height:42px;margin:3px 0}
+.einh{font-size:22px}
+@keyframes blink{50%{opacity:0}}
+.zahlen{display:grid;gap:8px;margin:6px 0}
+.zahlen label{display:flex;align-items:center;gap:12px;font-size:19px}
+.zahlen label span{min-width:96px}
+.rezept{background:#fffdf6;border:2px solid #d9c39b;border-radius:12px;padding:10px 14px;margin-bottom:10px;line-height:1.75;width:fit-content;min-width:min(290px,100%)}
+.tast{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:420px}
+.tk{height:52px;border:3px solid var(--line);border-radius:12px;background:#fffdf6;box-shadow:0 3px 0 rgba(122,82,48,.35);font-family:'Fredoka',system-ui,sans-serif;font-weight:500;font-size:25px;line-height:1.05;padding:0 2px;-webkit-user-select:none;user-select:none}
+.tk:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(122,82,48,.35)}
+.tk.f{background:#f3dfb8;font-size:16px}.tk.del{font-size:22px}
+.tk.ok{background:var(--green);color:#fff;font-size:20px;height:auto;min-height:52px}
+.meld{background:#fff1c4;border:2px solid #dcb14a;border-radius:12px;padding:9px 12px;font-size:18px;margin:8px 0}
+.tipps .hintbox{background:#fff1c4;border:2px solid #dcb14a;border-radius:12px;padding:9px 12px;font-size:18px;margin-top:8px}
+.choices{display:grid;gap:10px;margin-top:6px}
+.choices .btn{text-align:left;padding:10px 14px;background:#f7e8c9;font-size:19px}
+.choices .btn.sel{background:#cfe3f6;border-color:var(--blue)}
+.choices .btn.right,.choices .btn.wrong{filter:none;color:var(--text)}
+.choices .btn.right{background:#cdeab8;border-color:var(--green)}.choices .btn.wrong{background:#f7d2cc;border-color:var(--red)}
+.mrows{display:grid;gap:8px;margin:6px 0 12px}
+.mrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:#fbf3df;border:2px solid #d9c39b;border-radius:12px;padding:8px 12px}
+.mrow b{flex:1;min-width:120px;font-weight:700}
+.mrow.right{border-color:var(--green);background:#e6f4da}.mrow.wrong{border-color:var(--red);background:#fbe3df}
+.mo{width:52px;height:46px;border:3px solid var(--line);border-radius:10px;background:#fffdf6;font-size:26px;line-height:1;font-weight:700}
+.mo.sel{background:var(--blue);color:#fff}.mo.corr{outline:4px solid var(--green);outline-offset:1px}
+.slot{min-width:62px;min-height:62px;border:3px dashed #b99a74;border-radius:12px;background:#fffdf6;font-size:26px;vertical-align:middle;padding:2px 8px}
+.slot.voll{border-style:solid;border-color:var(--blue);background:#cfe3f6}
+.slot.right{border-color:var(--green);background:#d8efc9}.slot.wrong{border-color:var(--red);background:#f7d2cc}
+.kart{min-width:66px;border:3px solid var(--line);border-radius:12px;background:#f0bd4f;box-shadow:0 3px 0 rgba(122,82,48,.35);font-size:26px;padding:6px 14px}
+.kart:disabled{opacity:.3;box-shadow:none}
+.fb{margin-top:14px}
+.fb .ok,.fb .bad{font-family:'Fredoka',system-ui,sans-serif;font-weight:500;font-size:19px;padding:10px 14px;border:3px solid var(--line);border-radius:14px;margin-bottom:10px}
+.fb .ok{background:#d8efc9}.fb .bad{background:#f7d2cc}
+.diag{background:#fff1c4;border:2px solid #dcb14a;border-radius:12px;padding:10px 14px;margin-bottom:10px}
+.sol{background:#fbf3df;border:2px solid #d9c39b;border-radius:14px;padding:12px 16px}
+.sol .loes{font-size:1.18em;margin:0 0 6px}
+summary{cursor:pointer;padding:4px 0;color:var(--blue);font-weight:700}
+
+/* Schmierblatt: Karopapier zum Mitrechnen */
+.blatt{margin-top:14px}
+.blatt .bk{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.blatt .bk span{flex:1;font-weight:700;color:var(--muted);font-size:16px;white-space:nowrap}
+.blatt canvas{display:block;width:100%;height:400px;border:3px solid var(--line);border-radius:14px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair;background-color:#fffefa;background-image:linear-gradient(#cfdcea 1px,transparent 1px),linear-gradient(90deg,#cfdcea 1px,transparent 1px);background-size:22px 22px}
+@media (max-width:719px){.blatt canvas{height:300px}}
+
+/* Ergebnis */
+.result{text-align:center}
+.bigstars{font-size:56px;color:var(--gold);letter-spacing:6px;margin:6px 0;line-height:1.2}
+.bigstars .off{color:#dccbad}.bigstars .mz{width:62px;height:62px;margin:0 5px}
+.bigstars>*{animation:pop .45s both}.bigstars>*:nth-child(2){animation-delay:.2s}.bigstars>*:nth-child(3){animation-delay:.4s}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.result .bigstars>*{display:inline-block}
+.links{text-align:left}
+
+/* Probearbeit */
+.nrs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.nrs button{min-width:46px;height:40px;border:2px solid #b99a74;border-radius:9px;background:#fffdf6;font-size:16px;padding:0 6px}
+.nrs button.da{background:#cfe3f6;border-color:var(--blue)}.nrs button.cur{outline:3px solid var(--gold);outline-offset:1px;font-weight:700}
+.erg{border-top:2px solid #e2cfa9;padding:10px 0}
+.erg .ez{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.erg .ez .en{font-weight:700;min-width:92px}
+.erg .ez .ep{margin-left:auto;font-weight:700;white-space:nowrap}
+.balk{height:22px;background:#fffdf6;border:3px solid var(--line);border-radius:12px;overflow:hidden;margin:10px 0}.balk>div{height:100%;background:linear-gradient(#9bdc6f,#5da544)}
+
+/* Regeln */
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:#fbf3df;border:3px solid var(--line);border-radius:16px;box-shadow:0 4px 0 rgba(122,82,48,.22);padding:14px 16px}
+.wann{width:100%;border-collapse:collapse}.wann td{border-top:2px solid #e2cfa9;padding:8px 6px;vertical-align:top}.wann td:first-child{font-size:25px;font-weight:700;white-space:nowrap;width:1%;padding-right:16px;line-height:1.2}
+
+/* Meldungen, Konfetti */
+#toasts{position:fixed;top:12px;right:12px;display:flex;flex-direction:column;gap:10px;z-index:50;pointer-events:none}
+.toast{background:#fffaf0;border:3px solid var(--line);border-radius:16px;box-shadow:0 4px 0 rgba(122,82,48,.3);padding:10px 14px;display:flex;gap:12px;align-items:center;min-width:230px;max-width:330px;animation:tin .35s both}
+.toast .ti{font-size:28px}.toast .tt{font-family:'Fredoka',system-ui,sans-serif;font-size:14px;color:var(--gold)}.toast .tn{font-weight:700}
+.toast.out{animation:tout .35s both}
+@keyframes tin{from{transform:translateX(120%)}to{transform:none}}@keyframes tout{to{transform:translateX(130%)}}
+.confetti{position:fixed;top:-20px;width:12px;height:12px;z-index:40;pointer-events:none;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+textarea.code{width:100%;min-height:80px;font-family:ui-monospace,monospace;font-size:13px;background:#fffdf6;color:var(--text);border:3px solid var(--line);border-radius:10px;padding:8px}
+.inline-confirm{margin-top:10px;background:#f7d2cc;border:3px solid var(--line);border-radius:14px;padding:10px}
+@media (max-width:560px){body{font-size:18px}h1{font-size:21px}h2{font-size:21px}.q{font-size:19px}.rechnung{font-size:28px;gap:6px 9px}.panel{padding:14px}.spiel{padding:12px 12px 14px}.bf{min-width:70px}.tafel{padding:14px 14px;border-width:7px}.sol{padding:10px 12px}.wrap{padding:0 12px 60px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ores" id="ores" aria-hidden="true"></div>
+<header class="top">
+  <div class="hrow">
+    <div class="brand"><a href="../" class="btn klein" id="hublink">◀ Hof</a><div class="logo" aria-hidden="true">🥕</div><h1>Futterküche</h1></div>
+    <div class="player">
+      <div class="rank" id="rank"></div>
+      <div class="xpbar"><div id="xpfill" style="width:0"></div><div class="xptxt" id="xptxt"></div></div>
+      <div class="streak" id="streak"></div><div class="coinbar" id="coinbar"></div>
+    </div>
+  </div>
+  <nav class="tabs">
+    <button class="btn klein" data-nav="map">🗺 Karte</button>
+    <a class="btn klein" href="../#automat">🎰 Tier-Automat</a>
+    <button class="btn klein" data-nav="sheet">📜 Regeln</button>
+    <button class="btn klein" data-nav="save">💾 Spielstand</button>
+  </nav>
+</header>
+<main class="wrap" id="view"></main>
+<div id="toasts"></div>
+
+<script src="../shared/sync.js"></script>
+<script src="../shared/profil.js"></script>
+<script src="aufgaben.js"></script>
+<script>
+"use strict";
+const B=window.BRUCH,H=window.LernHub,APP='bruch',APPNAME='Futterküche',KEY='piaBruch_v1';
+/* Probearbeit in Arbeit: eigener Schlüssel ohne Geräte-Abgleich (viel Text, nur vorübergehend) */
+const PKEY='probe_bruch_v1';
+const ARBEIT='2027-01-22';               // Tag der Klassenarbeit
+/* wo die Aufgabenart auf der Buchseite „Rückspiegel“ vorkommt */
+const BUCH={kuerz:'brauchst du bei fast jeder Aufgabe',add:'Nr. 1',mal:'Nr. 2 und 4',div:'Nr. 2 und 4',reihe:'Nr. 3',luecke:'Nr. 5',wort:'Nr. 6, links auch Nr. 7',sach:'links Nr. 8, rechts Nr. 7'};
+const SP={L:'Grundlagen',R:'Profi'};
+const COIN={right:6,round:10,star:20,boss:50,bossFirst:100,tag:20,probe:30};
+const RANKS=[['Stallhilfe',0,'#c9a27a'],['Futtermeisterin',200,'#e2a83a'],['Tierpflegerin',500,'#8fcf6a'],['Reitschülerin',900,'#3d8ccf'],['Hofmanagerin',1500,'#9b4fcf'],['Hofchefin',2300,'#c8463d'],['Hof-Legende',3300,'#d4911c']];
+
+/* ============ Helfer ============ */
+const $=s=>document.querySelector(s),view=$('#view');
+const pick=B.pick;
+const heute=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const tageZw=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
+const de=(x,d)=>(Math.round(x*10)/10).toLocaleString('de-DE');
+const ST=id=>B.STATION.find(s=>s.id===id);
+const klam=s=>s.replace(/[()]/g,c=>`<i class="kla">${c}</i>`);
+const mutz=an=>`<svg class="mz ${an?'':'aus'}" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14.4C3.3 13.9 2 12 2 10.1 2 7.8 3.8 6 6.1 6c.4 0 .9.1 1.3.2C8.2 4.3 9.9 3 12 3s3.8 1.3 4.6 3.2c.4-.1.9-.2 1.3-.2C20.2 6 22 7.8 22 10.1c0 1.9-1.3 3.8-4 4.3V20.5H6z" fill="#fffdf6" stroke="#7a5230" stroke-width="1.7" stroke-linejoin="round"/><path d="M6 17.2h12" stroke="#c98412" stroke-width="2"/></svg>`;
+const sterne=n=>[0,1,2].map(i=>i<n?'★':'<span class="off">★</span>').join('');
+const muetzen=n=>[0,1,2].map(i=>mutz(i<n)).join('');
+
+/* ============ Spielstand ============ */
+function defState(){return {xp:0,stars:{},profi:{},plays:{},letzte:{},quote:{},fehler:{},tag:{},proben:[],curCombo:0,stats:{correct:0,byWorld:{},bestCombo:0,bossWins:0,bossWinsP:0}};}
+function merge(d,o){for(const k in o){if(o[k]&&typeof o[k]==='object'&&!Array.isArray(o[k])&&d[k]&&typeof d[k]==='object')merge(d[k],o[k]);else d[k]=o[k];}return d;}
+function load(){try{const r=localStorage.getItem(KEY);if(r)return merge(defState(),JSON.parse(r));}catch(e){}return defState();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+let S=load();
+const starsTotal=()=>B.STATION.reduce((s,w)=>s+(S.stars[w.id]||0),0);
+const fertig=()=>B.STATION.filter(w=>(S.stars[w.id]||0)>0).length;
+const rankIdx=xp=>{let r=0;RANKS.forEach((k,i)=>{if(xp>=k[1])r=i;});return r;};
+/* typische Fehler merken; bei richtigen Antworten in derselben Station verblassen sie wieder */
+function merkeFehler(code,st){if(!code)return;const f=S.fehler[code]||{n:0,st};f.n=Math.min(9,f.n+1);f.st=st;S.fehler[code]=f;if(P&&P.fehler)P.fehler[code]=(P.fehler[code]||0)+1;}
+function verblasse(st){Object.keys(S.fehler).forEach(c=>{const f=S.fehler[c];if(f.st===st){f.n*=.72;if(f.n<.5)delete S.fehler[c];}});}
+
+/* ============ Grundgerüst ============ */
+$('#ores').innerHTML=(a=>a.concat(a))(['🥕','🌾','🍎','🐴','🥬','🥣','🐇','🫛','🍐','🐑','🌽','🥛','🐔','🍓','🧺','🐐','🥦','🌻','🐁','🍏']).map(x=>`<span>${x}</span>`).join('');
+function updateHeader(){
+  const G=H.get(),r=rankIdx(S.xp),cur=RANKS[r],nxt=RANKS[r+1];
+  $('#rank').innerHTML=`<span class="rankblock" style="background:${cur[2]}"></span><span>${G.name?esc(G.name)+' · ':''}${cur[0]}</span>`;
+  $('#xpfill').style.width=(nxt?Math.min(100,(S.xp-cur[1])/(nxt[1]-cur[1])*100):100)+'%';
+  $('#xptxt').textContent=nxt?`${S.xp} / ${nxt[1]} XP → ${nxt[0]}`:`${S.xp} XP · Höchster Rang!`;
+  $('#streak').textContent=`🔥 ${G.streak.days||0} ${G.streak.days===1?'Tag':'Tage'}`;
+  $('#coinbar').textContent=`🪙 ${H.coins()}`;}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{P=null;({map:renderMap,sheet:renderSheet,save:renderSave})[b.dataset.nav]();}));
+const spielt=an=>{document.body.classList.toggle('spielt',an);document.onkeydown=null;if(an)tq.length=0;};
+const tq=[];let tBusy=0;
+function toast(icon,title,name){tq.push([icon,title,name]);if(!tBusy)nextToast();}
+function nextToast(){const t=tq.shift();if(!t){tBusy=0;return;}tBusy=1;const el=document.createElement('div');el.className='toast';
+  el.innerHTML=`<div class="ti">${t[0]}</div><div><div class="tt">${t[1]}</div><div class="tn">${t[2]}</div></div>`;$('#toasts').appendChild(el);
+  setTimeout(()=>{el.classList.add('out');setTimeout(()=>{el.remove();nextToast();},350);},2400);}
+function confetti(n){const cols=['#5da544','#f2c94c','#3d8ccf','#e98a2b','#c8463d','#9b4fcf'];for(let i=0;i<n;i++){const c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=pick(cols);c.style.animationDuration=(1.6+Math.random()*1.6)+'s';c.style.animationDelay=(Math.random()*.4)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3800);}}
+H.on(ev=>{if(ev.type==='coins'&&ev.why)toast('🪙','+'+ev.n+' Coins',ev.why);updateHeader();});
+function coins(n,why){if(!n||H.isLocked(APP))return;H.addCoins(APP,n,why||'');if(P)P.coins=(P.coins||0)+n;}
+let lastRank=rankIdx(S.xp);
+function gainXP(n){n=Math.max(1,Math.round(n));S.xp+=n;const r=rankIdx(S.xp);if(r>lastRank){lastRank=r;toast('⬆️','Neuer Rang!',RANKS[r][0]);confetti(60);}H.addXP(APP,n);}
+function registerApp(){H.registerApp({id:APP,name:APPNAME,icon:'🥕',fach:'Mathe',klasse:6,achTotal:0,maxStars:B.STATION.length*3,stars:starsTotal()});}
+
+/* ============ Tagesgericht: was heute dran ist ============ */
+/* Erst jede Station einmal, dann die wackligen, danach Wiederholung im Abstand und Profi.
+   In der letzten Woche alle drei Tage eine Probearbeit, am Tag vorher nur noch etwas Leichtes. */
+const offen=()=>B.STATION.filter(w=>!S.stars[w.id]);
+function naechstes(){
+  const t=heute(),l=B.STATION.map(s=>s.id),st=id=>S.stars[id]||0,pr=id=>S.profi[id]||0,alt=id=>S.letzte[id]?tageZw(S.letzte[id],t):99,q=id=>S.quote[id]===undefined?.5:S.quote[id];
+  const nicht0=a=>a.find(id=>alt(id)>0)||a[0],schwach=(a,b)=>q(a)-q(b)||alt(b)-alt(a);
+  const rest=tageZw(t,ARBEIT),lp=S.proben.length?S.proben[S.proben.length-1].d:'';
+  if(rest>=2&&rest<=8&&fertig()>=5&&(!lp||tageZw(lp,t)>=3))return {id:'probe',sp:l.filter(pr).length>=5?'R':'L'};
+  if(offen().length)return {id:offen()[0].id,sp:'L'};
+  if(rest===1)return {id:nicht0(l.slice().sort(schwach)),sp:'L'};
+  const wack=l.filter(id=>st(id)<2).sort(schwach);if(wack.length)return {id:nicht0(wack),sp:'L'};
+  const lange=l.filter(id=>alt(id)>=8).sort((a,b)=>alt(b)-alt(a)||q(a)-q(b));if(lange.length)return {id:lange[0],sp:st(lange[0])===3||pr(lange[0])?'R':'L'};
+  const prof=l.filter(id=>pr(id)<2).sort((a,b)=>pr(a)-pr(b)||q(b)-q(a));if(prof.length)return {id:nicht0(prof),sp:'R'};
+  return {id:nicht0(l.slice().sort(schwach)),sp:'R'};}
+const gericht=()=>S.tag&&S.tag.d===heute()&&S.tag.fertig?S.tag:naechstes();
+const speise=g=>g.id==='probe'?{name:'Probearbeit',icon:'📝'}:ST(g.id);
+function tafel(){
+  if(H.isLocked(APP))return `<section class="tafel"><h2>Rechnen mit Brüchen</h2><p>Die Arbeit ist geschrieben. Üben kannst du hier trotzdem immer.</p></section>`;
+  const r=tageZw(heute(),ARBEIT),g=gericht(),da=!!g.fertig,n=da?naechstes():g,s=speise(n),o=offen().length,soll=r>0&&o?Math.ceil(o/Math.max(1,r-2)):1;
+  const wt=new Date(ARBEIT+'T12:00').toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
+  const kopf=r>1?`Noch ${r} Tage bis zur Mathearbeit`:r===1?'Morgen ist die Mathearbeit':r===0?'Heute ist die Mathearbeit. Viel Erfolg!':'Rechnen mit Brüchen';
+  const fehlt=o===1?'Eine Station fehlt dir noch':`${o} Stationen fehlen dir noch`;
+  const text=r===0?'Zum Warmwerden reicht eine Runde.':r===1?'Nur noch locker wiederholen, dann ausruhen.':soll>1?`${fehlt}. Mach heute am besten ${soll} Runden.`:da?'Alles Weitere ist Zugabe.':'Eine Runde reicht für heute.';
+  return `<section class="tafel"><h2>${kopf}</h2><p class="leise">${r>=1?wt+'. ':''}${B.STATION.length-o} von ${B.STATION.length} Stationen haben schon Sterne.${S.proben.length?` Beste Probearbeit: ${besteProbe()} %.`:''}</p>
+   <div class="gericht"><div class="gi" aria-hidden="true">${da?'✅':s.icon}</div><div class="gt"><span class="leise">${da?'Tagesgericht geschafft! Noch Hunger?':'Tagesgericht heute'}</span><b>${s.name}, ${SP[n.sp]}</b><span class="leise small">${text}${da?'':` Dafür gibt es ${COIN.tag} Coins extra.`}</span></div><button class="btn ${da?'':'gold'}" id="tagb">${da?'Noch eine Runde':'Los geht\'s'}</button></div></section>`;}
+const besteProbe=()=>Math.max(...S.proben.map(p=>Math.round(p.p/p.max*100)));
+
+/* ============ Karte ============ */
+function mult(key,n){const m=H.peekMult(APP,key,n);return m.label&&!H.isLocked(APP)?`<div class="multb ${m.m<1?'low':''}">${/-p$/.test(key)?m.label.replace('Sterne fehlen','Mützen fehlen'):m.label}</div>`:'';}
+function renderMap(){
+  spielt(false);window.scrollTo(0,0);updateHeader();
+  const auf=fertig()>=4;let h='';
+  if(!H.get().name)h+=`<div class="panel"><h2>Willkommen in der Futterküche!</h2><p>Wie heißt du?</p><div class="row"><input class="in" id="nm" maxlength="16" placeholder="Name"><button class="btn green" id="nmok">Los geht's</button></div></div>`;
+  h+=tafel();
+  if(!S.stats.correct)h+=`<div class="panel"><p style="margin-top:0">Im Futterbuch stehen lauter Brüche, und die Tiere haben Hunger. Jede Station gibt es zweimal: <b>Grundlagen</b> für Sterne und <b>Profi</b> für Kochmützen.</p><p style="margin-bottom:0">Falsch ist nicht schlimm. Zu jedem Fehler kommt am Ende ein <b>Nachschlag</b>, eine neue Aufgabe der gleichen Art. Schaffst du ihn, kann es einen Stern mehr geben.</p></div>`;
+  h+=`<div class="worlds">`+B.STATION.map(w=>`<button class="world" data-w="${w.id}"><div class="ic" aria-hidden="true">${w.icon}</div><div><div class="nm">${w.name}</div><div class="tp">${w.topic}</div><div class="stand"><span>Grundlagen</span><span class="stars">${sterne(S.stars[w.id]||0)}</span><span>Profi</span><span>${muetzen(S.profi[w.id]||0)}</span></div></div></button>`).join('')+
+   `<button class="world voll probe" id="probeb"><div class="ic" aria-hidden="true">📝</div><div><div class="nm">Probearbeit</div><div class="tp">So aufgebaut wie die Rückspiegel-Seite im Buch, mit anderen Zahlen. Ohne Tipps, das Ergebnis kommt erst nach dem Abgeben.</div>${probeLaden()?'<div class="multb">✏️ Du hast eine angefangen. Weitermachen?</div>':S.proben.length?`<div class="stand"><span>Beste</span><span><b>${besteProbe()} %</b></span></div>`:''}</div></button>
+    <button class="world voll boss ${auf?'':'zu'}" id="bossb"><div class="ic" aria-hidden="true">🦝</div><div><div class="nm">Der Futterdieb</div><div class="tp">${auf?'Ein Waschbär plündert nachts die Küche. 10 gemischte Aufgaben, und jede falsche Antwort kostet einen Apfel. Rette mindestens einen!':`🔒 Dafür brauchst du in ${4-fertig()} weiteren Station${4-fertig()===1?'':'en'} mindestens einen Stern.`}</div>${S.stats.bossWins||S.stats.bossWinsP?`<div class="stand"><span>Vertrieben</span><span>👑 ${S.stats.bossWins}× Grundlagen, ${S.stats.bossWinsP}× Profi</span></div>`:''}</div></button></div>`;
+  view.innerHTML=h;
+  view.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>renderStation(b.dataset.w));
+  $('#probeb').onclick=renderProbeStart;$('#bossb').onclick=()=>{if(auf)renderBossStart();};
+  const tb=$('#tagb');if(tb)tb.onclick=()=>{const g=naechstes();g.id==='probe'?renderProbeStart():renderStation(g.id,g.sp);};
+  const nk=$('#nmok');if(nk){const f=()=>{const v=$('#nm').value.trim();if(v){H.setName(v);renderMap();}};nk.onclick=f;$('#nm').onkeydown=e=>{if(e.key==='Enter')f();};}
+}
+function stufen(z){return `<div class="stufen">${['L','R'].map(sp=>`<button class="stufe" data-sp="${sp}"><b>${SP[sp]}</b><span class="muted small">${z[sp][0]}</span><div style="margin-top:4px">${z[sp][1]}</div></button>`).join('')}</div>`;}
+function renderStation(id,vor){
+  spielt(false);window.scrollTo(0,0);const w=ST(id),R=B.REGEL[id];
+  view.innerHTML=`<div class="playtop"><button class="btn klein" id="zur">◀ Karte</button></div><div class="panel"><h2>${w.icon} ${w.name}</h2><p class="muted" style="margin-top:0">${w.topic}. Im Buch: ${BUCH[id]}.</p>
+   ${stufen({L:['wie links im Buch',`<span class="stars">${sterne(S.stars[id]||0)}</span>${mult(id,S.stars[id]||0)}`],R:['schwieriger, wie rechts im Buch',`${muetzen(S.profi[id]||0)}${mult(id+'-p',S.profi[id]||0)}`]})}
+   <h3 style="margin-top:20px">So geht's</h3><div class="regel">${R[1]}</div></div>`;
+  $('#zur').onclick=renderMap;
+  view.querySelectorAll('[data-sp]').forEach(b=>{b.onclick=()=>startRunde(id,b.dataset.sp);if(b.dataset.sp===vor)b.style.boxShadow='0 0 0 4px #f0bd4f';});
+}
+function renderBossStart(){
+  spielt(false);window.scrollTo(0,0);
+  view.innerHTML=`<div class="playtop"><button class="btn klein" id="zur">◀ Karte</button></div><div class="panel"><h2>🦝 Der Futterdieb</h2><p>Du hast drei Äpfel 🍎🍎🍎. Bei jeder falschen Antwort schnappt sich der Waschbär einen. Ist nach 10 Aufgaben noch einer da, hast du ihn vertrieben.</p>
+   ${stufen({L:['aus allen acht Stationen',mult('boss',3)],R:['die schwierigen Aufgaben',mult('boss-p',3)]})}</div>`;
+  $('#zur').onclick=renderMap;view.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>startBoss(b.dataset.sp));
+}
+
+/* ============ Eingaben ============
+   Jede Eingabe schreibt die Antwort als einfache Daten in „ant“.
+   opt.ok() = Prüfen gedrückt, opt.neu() = Antwort geändert, opt.okText = Beschriftung, opt.sofort = Auswahl zählt gleich */
+const ziffer=/^[0-9]$/;
+function tastatur(ort,felder,start,ant,opt){
+  let akt=start;const bruch=felder.includes('n'),NM={w:'Ganze',z:'Zähler',n:'Nenner'};
+  const k=[['7'],['8'],['9'],['del','⌫','del'],['4'],['5'],['6']],ok=['ok',opt.okText||'Prüfen','ok'];
+  if(felder.length===1)k.push([...ok,'grid-row:span 3'],['1'],['2'],['3'],['0','0','','grid-column:span 3']);
+  else if(!bruch||!felder.includes('w'))k.push(['nx','','f'],['1'],['2'],['3'],[...ok,'grid-row:span 2'],['0','0','','grid-column:span 3']);
+  else k.push(['nx','','f'],['1'],['2'],['3'],['w','Ganze','f'],['0','0','','grid-column:span 2'],[...ok,'grid-column:span 2']);
+  ort.innerHTML=`<div class="tast">${k.map(([id,l,c,s])=>`<button type="button" class="tk ${c||''}" data-k="${id}" ${s?`style="${s}"`:''} ${id==='del'?'aria-label="löschen"':''}>${l||id}</button>`).join('')}</div>`;
+  const feld=f=>document.querySelector(`.bf[data-f="${f}"]`);
+  const next=()=>bruch?(akt==='z'?'n':'z'):felder[(felder.indexOf(akt)+1)%felder.length];
+  function zeig(){felder.forEach(f=>{const e=feld(f);if(!e)return;e.innerHTML=ant[f]?esc(ant[f]):bruch?`<span class="ph">${NM[f]}</span>`:'';e.classList.toggle('akt',f===akt);});
+    const n=ort.querySelector('[data-k="nx"]');if(n)n.textContent=bruch?(akt==='z'?'↓ Nenner':akt==='n'?'↑ Zähler':'→ Zähler'):'↓ weiter';}
+  function druck(x){
+    if(ziffer.test(x)){const v=(ant[akt]||'')+x;if(v.length<=(bruch?3:4))ant[akt]=v.replace(/^0+(?=\d)/,'');}
+    else if(x==='del')ant[akt]=(ant[akt]||'').slice(0,-1);
+    else if(x==='nx')akt=next();else if(felder.includes(x))akt=x;
+    else if(x==='ok'){opt.ok();return;}
+    zeig();if(opt.neu)opt.neu();}
+  ort.querySelectorAll('.tk').forEach(b=>b.onclick=()=>druck(b.dataset.k));
+  felder.forEach(f=>{const e=feld(f);if(e)e.onclick=()=>{if(e.dataset.zu)return;akt=f;zeig();};});
+  document.onkeydown=e=>{const x=e.key;let t=null;if(e.metaKey||e.ctrlKey||e.altKey)return;
+    if(ziffer.test(x))t=x;else if(x==='Backspace')t='del';else if(x==='Enter')t='ok';
+    else if(bruch){if(x==='/'||x==='ArrowDown')t='n';else if(x==='ArrowUp')t='z';else if(x==='ArrowLeft'&&felder.includes('w'))t='w';else if((x===' '||x==='ArrowRight')&&akt==='w')t='z';}
+    else if(felder.length>1&&(x==='ArrowDown'||x==='Tab'))t='nx';
+    if(t){e.preventDefault();druck(t);}};
+  zeig();
+  return {leeren(f){felder.forEach(k=>ant[k]='');akt=f||start;zeig();}};
+}
+const EIN={
+  bru(t,z,r,ant,opt){
+    const box=`<span class="bi">${t.form==='unecht'?'':`<button type="button" class="bf ${t.form==='gem'?'':'frei'}" data-f="w" aria-label="Ganze"></button>`}<span class="bb"><button type="button" class="bf" data-f="z" aria-label="Zähler"></button><i></i><button type="button" class="bf" data-f="n" aria-label="Nenner"></button></span>${t.einheit?`<span class="einh">${t.einheit}</span>`:''}</span>`;
+    const gl='<span>=</span>';
+    z.innerHTML=/<svg/.test(t.term||'')?`${t.term}<div class="rechnung"><span class="vorw">Gefärbt:</span>${box}</div>`
+      :t.vor?`<div class="rechnung"><span>${t.term}</span></div><div class="rechnung">${t.vor}${gl}${box}</div>`
+      :t.term?`<div class="rechnung"><span>${t.term}</span>${gl}${box}</div>`
+      :`<div class="rechnung"><span class="vorw">${t.st==='wort'?'Ergebnis:':'Antwort:'}</span>${box}</div>`;
+    return tastatur(r,t.form==='unecht'?['z','n']:['w','z','n'],t.form==='gem'?'w':'z',ant,opt);},
+  zahl(t,z,r,ant,opt){z.innerHTML=`<div class="rechnung"><span>${t.term.replace('§','<button type="button" class="bf" data-f="x" aria-label="Lücke"></button>')}</span></div>`;return tastatur(r,['x'],'x',ant,opt);},
+  zahlen(t,z,r,ant,opt){z.innerHTML=`<div class="zahlen">${t.felder.map((f,i)=>`<label><span>${f}</span><button type="button" class="bf" data-f="x${i}" aria-label="${f}"></button></label>`).join('')}</div>`;return tastatur(r,t.felder.map((_,i)=>'x'+i),'x0',ant,opt);},
+  mc(t,z,r,ant,opt){
+    z.innerHTML=(t.term?`<div class="rechnung"><span>${t.term}</span></div>`:'')+`<div class="choices">${t.choices.map((c,i)=>`<button type="button" class="btn ${ant.i===i?'sel':''}" data-i="${i}">${c}</button>`).join('')}</div>`;
+    z.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{ant.i=+b.dataset.i;z.querySelectorAll('[data-i]').forEach(x=>x.classList.toggle('sel',x===b));if(opt.neu)opt.neu();if(opt.sofort)opt.ok();});
+    document.onkeydown=e=>{const i=+e.key-1;if(i>=0&&i<t.choices.length&&z.querySelector(`[data-i="${i}"]:not(:disabled)`)){e.preventDefault();z.querySelector(`[data-i="${i}"]`).click();}else if(e.key==='Enter'&&!opt.sofort){e.preventDefault();opt.ok();}};
+    if(!opt.sofort)knopf(r,opt);return {};},
+  match(t,z,r,ant,opt){
+    if(!ant.s)ant.s=t.rows.map(()=>null);
+    z.innerHTML=`<div class="mrows">${t.rows.map((x,i)=>`<div class="mrow" data-r="${i}"><b>${x.l}</b><span class="row" style="gap:7px">${t.opts.map((o,j)=>`<button type="button" class="mo ${ant.s[i]===j?'sel':''}" data-r="${i}" data-o="${j}" aria-label="${x.l} ${o}">${o}</button>`).join('')}</span></div>`).join('')}</div>`;
+    z.querySelectorAll('.mo').forEach(b=>b.onclick=()=>{ant.s[+b.dataset.r]=+b.dataset.o;z.querySelectorAll(`.mo[data-r="${b.dataset.r}"]`).forEach(x=>x.classList.toggle('sel',x===b));if(opt.neu)opt.neu();});
+    document.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();opt.ok();}};
+    knopf(r,opt);return {};},
+  karten(t,z,r,ant,opt){
+    if(!ant.s)ant.s=[null,null,null];
+    const mal=()=>{z.innerHTML=`<div class="rechnung"><span>${klam(t.vorl).replace(/\{(\d)\}/g,(_,i)=>`<button type="button" class="slot ${ant.s[i]!==null?'voll':''}" data-s="${i}" aria-label="Platz ${+i+1}">${ant.s[i]!==null?B.H(t.karten[ant.s[i]]):'&nbsp;'}</button>`)}</span></div><div class="row" style="margin:12px 0">${t.karten.map((k,i)=>`<button type="button" class="kart" data-c="${i}" ${ant.s.includes(i)?'disabled':''}>${B.H(k)}</button>`).join('')}</div>`;
+      z.querySelectorAll('.kart').forEach(b=>b.onclick=()=>{const p=ant.s.indexOf(null);if(p<0)return;ant.s[p]=+b.dataset.c;mal();if(opt.neu)opt.neu();});
+      z.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{ant.s[+b.dataset.s]=null;mal();if(opt.neu)opt.neu();});};
+    mal();document.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();opt.ok();}};
+    knopf(r,opt);return {};}
+};
+/* ---------- Schmierblatt ----------
+   Zum Mitrechnen mit Finger oder Stift. Auf dem Tablet offen, auf dem Handy zum Aufklappen.
+   Sobald einmal ein Stift benutzt wurde, zählen Finger und Handballen nicht mehr. */
+let stift=false,blattAuf=innerWidth>=720;
+function blatt(ort){
+  if(!blattAuf){ort.innerHTML='<div class="blatt"><button type="button" class="btn klein" id="bauf">✏️ Schmierblatt</button></div>';$('#bauf').onclick=()=>{blattAuf=true;blatt(ort);$('.blatt canvas')&&$('.blatt canvas').scrollIntoView({behavior:'smooth',block:'nearest'});};return;}
+  ort.innerHTML='<div class="blatt"><div class="bk"><span>✏️ Schmierblatt</span><button type="button" class="btn klein" id="bz" aria-label="letzten Strich zurücknehmen">↶</button><button type="button" class="btn klein" id="bw">Wegwischen</button><button type="button" class="btn klein" id="bzu" aria-label="Schmierblatt schließen">✕</button></div><canvas aria-label="Schmierblatt zum Mitrechnen"></canvas></div>';
+  const c=ort.querySelector('canvas'),x=c.getContext('2d'),dp=Math.min(3,window.devicePixelRatio||1);let L=[],akt=null;
+  function mass(){const r=c.getBoundingClientRect();c.width=Math.round(r.width*dp);c.height=Math.round(r.height*dp);x.setTransform(dp,0,0,dp,0,0);x.lineCap=x.lineJoin='round';x.strokeStyle=x.fillStyle='#27408b';alles();}
+  function linie(l){if(l.length<2){x.beginPath();x.arc(l[0][0],l[0][1],1.5,0,7);x.fill();return;}x.lineWidth=2.6;x.beginPath();x.moveTo(...l[0]);for(let i=1;i<l.length-1;i++)x.quadraticCurveTo(l[i][0],l[i][1],(l[i][0]+l[i+1][0])/2,(l[i][1]+l[i+1][1])/2);x.lineTo(...l[l.length-1]);x.stroke();}
+  function alles(){x.clearRect(0,0,c.width,c.height);L.forEach(linie);}
+  const ort2=e=>{const r=c.getBoundingClientRect();return [e.clientX-r.left-3,e.clientY-r.top-3];};
+  c.onpointerdown=e=>{if(e.pointerType==='pen')stift=true;if((stift&&e.pointerType==='touch')||akt)return;e.preventDefault();try{c.setPointerCapture(e.pointerId);}catch(q){}akt={id:e.pointerId,l:[ort2(e)]};L.push(akt.l);linie(akt.l);};
+  c.onpointermove=e=>{if(!akt||e.pointerId!==akt.id)return;const v=e.getCoalescedEvents?e.getCoalescedEvents():[];(v.length?v:[e]).forEach(q=>akt.l.push(ort2(q)));const l=akt.l,n=l.length;x.lineWidth=2.6;x.beginPath();x.moveTo(...l[Math.max(0,n-8)]);for(let i=Math.max(1,n-7);i<n;i++)x.lineTo(...l[i]);x.stroke();};
+  c.onpointerup=c.onpointercancel=e=>{if(akt&&e.pointerId===akt.id){akt=null;alles();}};
+  $('#bz').onclick=()=>{L.pop();alles();};$('#bw').onclick=()=>{L=[];alles();};$('#bzu').onclick=()=>{blattAuf=false;blatt(ort);};
+  mass();blatt.mass=()=>{if(document.body.contains(c))mass();};}
+addEventListener('resize',()=>{if(blatt.mass)blatt.mass();});
+function knopf(r,opt){r.innerHTML=`<button type="button" class="btn green gross" id="okb">${opt.okText||'Prüfen'}</button>`;$('#okb').onclick=()=>opt.ok();}
+const ZIF=k=>k==='bru'||k==='zahl'||k==='zahlen';
+/* Eingabe nach dem Prüfen einfärben und sperren */
+function faerbe(t,ant,ok){
+  document.querySelectorAll('.bf').forEach(b=>{b.classList.remove('akt');b.dataset.zu=1;const f=b.dataset.f,g=t.kind==='zahlen'?+ant[f]===t.a[+f[1]]:ok;if(ant[f]||t.kind!=='bru'||f!=='w')b.classList.add(g?'right':'wrong');});
+  if(t.kind==='bru'){if(!ant.w){const w=$('.bf[data-f="w"]');if(w)w.style.display='none';}const bb=$('.bb');if(!ant.n&&!ant.z)bb.style.display='none';else if(!ant.n){bb.querySelector('i').style.display='none';bb.querySelector('[data-f="n"]').style.display='none';}}
+  document.querySelectorAll('.choices [data-i]').forEach(b=>{b.disabled=true;b.classList.remove('sel');const i=+b.dataset.i;if(i===t.correct)b.classList.add('right');else if(i===ant.i)b.classList.add('wrong');});
+  document.querySelectorAll('.mrow').forEach(r=>{const i=+r.dataset.r;r.classList.add(ant.s[i]===t.rows[i].a?'right':'wrong');r.querySelectorAll('.mo').forEach(b=>{b.disabled=true;if(+b.dataset.o===t.rows[i].a)b.classList.add('corr');});});
+  document.querySelectorAll('.slot').forEach(b=>{b.disabled=true;b.classList.remove('voll');b.classList.add(ok?'right':'wrong');});document.querySelectorAll('.kart').forEach(b=>b.disabled=true);
+}
+const rechenweg=t=>(t.kind==='bru'||t.kind==='zahl'||t.kind==='zahlen'?`<ol class="weg">${t.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`:`<ul class="weg">${t.steps.map(s=>`<li>${s}</li>`).join('')}</ul>`)+(t.bild||'');
+
+/* ============ Runde ============ */
+let P=null;
+function startRunde(id,sp){
+  const w=ST(id),R=sp==='R',g=gericht();
+  P={art:'runde',mult:H.roundMult(APP,R?id+'-p':id,(R?S.profi:S.stars)[id]||0),world:id,sp,name:w.name,icon:w.icon,tasks:B.runde(id,sp),n:6,i:0,res:[],nach:0,fehler:{},hints:0,secs:0,coins:0,combo:S.curCombo||0,tag:!g.fertig&&g.id===id&&g.sp===sp};
+  spielt(true);aufgabe();}
+function startBoss(sp){P={art:'boss',mult:H.roundMult(APP,sp==='R'?'boss-p':'boss',3),world:'boss',sp,name:'Der Futterdieb',icon:'🦝',tasks:B.boss(sp),n:10,i:0,res:[],nach:9,fehler:{},hints:0,secs:0,coins:0,combo:S.curCombo||0,hearts:3};spielt(true);aufgabe();}
+function aufgabe(){
+  const t=P.tasks[P.i];P.ant={};P.answered=false;P.tipp=0;P.kurz=0;P.taskT=Date.now();
+  view.innerHTML=`<div class="playtop"><button class="btn klein" id="quit" aria-label="Runde beenden">✕</button><div class="nm">${P.icon} ${P.name}<span class="muted small">, ${SP[P.sp]}</span></div>${P.art==='boss'?`<div class="herzen" aria-label="${P.hearts} Äpfel übrig">${'🍎'.repeat(P.hearts)}${'🦴'.repeat(3-P.hearts)}</div>`:''}${P.combo>=3?`<div class="combo">${P.combo} richtig in Folge</div>`:''}
+    <div class="prog" id="prog" aria-hidden="true">${fortschritt()}</div></div>
+   <div class="panel spiel"><div class="kopf"><span class="nr">${t.nach?'Nachschlag':`Aufgabe ${P.i+1} von ${P.n}`}</span>${t.tips.length?'<button class="btn klein gold" id="tippb">💡 Tipp</button>':''}<button class="btn klein" id="regelb">📜 Regel</button></div>
+    <div class="arb ${ZIF(t.kind)?'zwei':''}"><div><div class="q">${t.q}</div><div id="zeile"></div><div id="meld" aria-live="polite"></div><div class="tipps" id="tipps"></div></div><div id="rechts"></div></div>
+    <div id="regel"></div><div class="fb" id="fb" aria-live="polite"></div></div><div id="blatt"></div>`;
+  window.scrollTo(0,0);
+  $('#quit').onclick=()=>{protokoll(false,null);P=null;renderMap();};
+  const tb=$('#tippb');if(tb)tb.onclick=()=>{if(P.answered||P.tipp>=t.tips.length)return;if(!P.tipp)P.hints++;$('#tipps').insertAdjacentHTML('beforeend',`<div class="hintbox">💡 ${t.tips[P.tipp++]}</div>`);tb.textContent=P.tipp<t.tips.length?'💡 Noch ein Tipp':'💡 Tipp';tb.disabled=P.tipp>=t.tips.length;};
+  $('#regelb').onclick=()=>{const r=$('#regel');r.innerHTML=r.innerHTML?'':`<div class="regel" style="margin-top:14px"><h3>${B.REGEL[t.st][0]}</h3>${B.REGEL[t.st][1]}</div>`;if(r.innerHTML)r.scrollIntoView({behavior:'smooth',block:'nearest'});};
+  P.ein=EIN[t.kind](t,$('#zeile'),$('#rechts'),P.ant,{ok:pruefe,sofort:true});
+  if(t.kind!=='match')blatt($('#blatt'));
+}
+const fortschritt=()=>P.tasks.map((x,k)=>`<span class="${x.nach?'nach ':''}${k===P.i?'cur':''}">${k<P.res.length?(P.res[k]?'🥕':'🍂'):x.nach?'🍲':'🌱'}</span>`).join('');
+function meld(h){$('#meld').innerHTML=h?`<div class="meld">${h}</div>`:'';}
+function pruefe(){
+  if(!P||P.answered)return;const t=P.tasks[P.i],e=B.bewerte(t,P.ant);
+  if(e.st==='leer'){meld(e.msg);return;}
+  if(e.st==='nochmal'){if(!P.kurz)merkeFehler(e.code,t.st);P.kurz++;meld(e.msg+(P.kurz>1&&e.mehr?' '+e.mehr:''));P.ein.leeren();return;}
+  werte(t,e);}
+function werte(t,e){
+  const ok=e.st==='ok';P.answered=true;meld('');P.secs+=Math.min(Date.now()-P.taskT,420000)/1000;
+  faerbe(t,P.ant,ok);$('#rechts').style.display='none';document.querySelector('.arb').classList.remove('zwei');$('#regel').innerHTML='';
+  const m=P.mult.m;let gain=0,extra='';
+  if(ok){P.combo++;S.stats.correct++;S.stats.byWorld[t.st]=(S.stats.byWorld[t.st]||0)+1;S.stats.bestCombo=Math.max(S.stats.bestCombo||0,P.combo);
+    gain=Math.max(1,Math.round((10+(P.tipp?0:5)+(P.combo%5===0?10:0))*m));gainXP(gain);coins(Math.max(1,Math.round(COIN.right*m)));if(!P.kurz)verblasse(t.st);}
+  else{P.combo=0;merkeFehler(e.code,t.st);if(P.art==='boss')P.hearts--;
+    if(P.art==='runde'&&!t.nach&&P.nach<3){const u=B.neu(t.g);u.nach=1;P.tasks.push(u);P.nach++;extra='<p class="muted">🍲 Am Ende der Runde bekommst du einen Nachschlag: eine neue Aufgabe dieser Art.</p>';}}
+  S.curCombo=P.combo;P.res.push(ok);
+  if(!t.nach){const q=S.quote[t.st];S.quote[t.st]=Math.round(((q===undefined?.5:q)*.75+(ok?.25:0))*1000)/1000;}
+  const letzte=P.i===P.tasks.length-1||(P.art==='boss'&&P.hearts<=0),geld=H.isLocked(APP)?'':` · +${Math.max(1,Math.round(COIN.right*m))} 🪙`;
+  $('#fb').innerHTML=(ok?`<div class="ok">✔ Richtig! +${gain} XP${geld}</div><details class="sol"><summary>Rechenweg ansehen</summary>${rechenweg(t)}</details>`
+    :`<div class="bad">✘ Noch nicht richtig${P.art==='boss'?', der Waschbär schnappt sich einen Apfel':''}</div>${e.msg?`<div class="diag">${/^Du hast/.test(e.msg)?'<b>Kann das sein?</b> ':''}${e.msg}</div>`:''}<div class="sol">${t.kind==='bru'||t.kind==='zahl'||t.kind==='zahlen'?`<p class="loes"><b>Richtig:</b> ${B.loesung(t)}</p>`:''}${rechenweg(t)}</div>${extra}`)+
+    `<div class="row" style="margin-top:12px"><button class="btn gross ${ok?'green':'blue'}" id="next">${letzte?'Zum Ergebnis':'Weiter'}</button></div>`;
+  ['#tippb','#regelb'].forEach(s=>{const b=$(s);if(b)b.style.display='none';});$('#prog').innerHTML=fortschritt();
+  save();registerApp();updateHeader();
+  const n=$('#next');n.onclick=()=>{if(letzte)ende();else{P.i++;aufgabe();}};
+  document.onkeydown=x=>{if(x.key==='Enter'&&$('#next')){x.preventDefault();n.click();}};
+  setTimeout(()=>{const f=$('#fb');if(f&&f.getBoundingClientRect().bottom>innerHeight)f.scrollIntoView({behavior:'smooth',block:ok?'end':'start'});},60);
+}
+function protokoll(done,stars){if(!P||!P.res.length)return;H.logRound({app:APP,appName:APPNAME,world:P.world+(P.sp==='R'?'-p':''),worldName:`${P.name} (${SP[P.sp]})`,boss:P.art==='boss',won:P.art==='boss'?P.hearts>0:null,right:P.res.filter(Boolean).length,total:P.res.length,planned:P.tasks.length,stars,secs:Math.round(P.secs),hints:P.hints,done,info:P.info||'',fehler:Object.keys(P.fehler).reduce((o,c)=>{o[B.FEHL[c]||c]=P.fehler[c];return o;},{})});}
+function fehlerListe(){const l=Object.keys(P.fehler).sort((a,b)=>P.fehler[b]-P.fehler[a]).slice(0,3).filter(c=>B.FEHL[c]);return l.length?`<div class="diag links" style="margin:14px auto 0;max-width:560px"><b>Das ist in dieser Runde passiert:</b><br>${l.map(c=>'• '+B.FEHL[c]).join('<br>')}</div>`:'';}
+function tagGeschafft(id,sp){S.tag={d:heute(),id,sp,fertig:1};coins(COIN.tag,'Tagesgericht geschafft!');}
+function ende(){
+  spielt(false);H.touchStreak();let h;
+  if(P.art==='boss'){const won=P.hearts>0,k=P.sp==='R'?'bossWinsP':'bossWins';protokoll(true,null);
+    if(won){const erst=!S.stats[k];S.stats[k]=(S.stats[k]||0)+1;gainXP(100*P.mult.m);coins(erst?COIN.bossFirst:Math.round(COIN.boss*P.mult.m),erst?'Futterdieb zum ersten Mal vertrieben!':'Futterdieb vertrieben!');confetti(90);}
+    h=`<div class="panel result"><div style="font-size:84px;line-height:1.1" aria-hidden="true">${won?'🍎'.repeat(P.hearts):'🦝'}</div><h2>${won?'Erwischt! Der Waschbär zieht ab.':'Der Waschbär ist mit vollem Bauch verschwunden.'}</h2><p>${P.res.filter(Boolean).length} von ${P.res.length} richtig, <b>🪙 ${P.coins} Coins</b> in dieser Runde.</p><p class="muted">${won?'Quer durch alle Stationen, und das ohne Vorwarnung. Genau so ist es in der Arbeit auch.':'Schau dir an, wo es gehakt hat, und übe diese Stationen noch einmal. Dann erwischst du ihn.'}</p>`;}
+  else{const n=P.n,R=P.sp==='R',r=P.res.slice(0,n).filter(Boolean).length,nt=P.tasks.length-n,nr=P.res.slice(n).filter(Boolean).length;
+    let st=r===n?3:r>=n-1?2:r>=Math.ceil(n*.6)?1:0,plus=false;if(nt&&nr===nt&&n-r===nt&&st<2){st++;plus=true;}
+    const aS=S.stars[P.world]||0,aP=S.profi[P.world]||0;S.stars[P.world]=Math.max(aS,st);if(R)S.profi[P.world]=Math.max(aP,st);
+    S.plays[P.world]=(S.plays[P.world]||0)+1;S.letzte[P.world]=heute();protokoll(true,st);
+    const dS=S.stars[P.world]-aS,dP=R?S.profi[P.world]-aP:0;
+    if(st)gainXP(st*10*P.mult.m);
+    if(dS)coins(dS*COIN.star,dS===1?'Neuer Stern!':dS+' neue Sterne!');if(dP)coins(dP*COIN.star,dP===1?'Neue Kochmütze!':dP+' neue Kochmützen!');
+    if(st)coins(Math.round(COIN.round*P.mult.m));if(P.tag&&st)tagGeschafft(P.world,P.sp);
+    h=`<div class="panel result"><h2>${P.icon} ${P.name}, ${SP[P.sp]}</h2><div class="bigstars">${R?muetzen(st):[0,1,2].map(i=>`<span class="${i<st?'':'off'}">★</span>`).join('')}</div><p>${r} von ${n} richtig${nt?`, Nachschlag ${nr} von ${nt}`:''}${plus?(R?'. Dafür gibt es eine Mütze extra':'. Dafür gibt es einen Stern extra'):''}. <b>🪙 ${P.coins} Coins</b> in dieser Runde.</p>
+     <p class="muted">${st===3?(R?'Perfekt gekocht! Das ist die schwierige Seite im Buch.':'Perfekt abgewogen! Diese Station hast du im Griff.'):st===2?'Fast perfekt. Noch eine Runde für den Rest?':st===1?'Geschafft! Mit etwas Übung holst du mehr.':'Noch knurren ein paar Mägen. Lies dir die Regel noch einmal durch und versuch es gleich wieder, die Zahlen sind jedes Mal neu.'}</p>`;
+    if(st===3)confetti(70);}
+  const wid=P.world,sp=P.sp,boss=P.art==='boss';
+  h+=fehlerListe()+`<div class="row" style="justify-content:center;margin-top:16px"><button class="btn green" id="again">Noch eine Runde</button>${boss?'':'<button class="btn" id="regel2">📜 Regel ansehen</button>'}<button class="btn" id="tomap">Zur Karte</button></div></div>`;
+  save();registerApp();updateHeader();view.innerHTML=h;window.scrollTo(0,0);
+  $('#again').onclick=()=>boss?startBoss(sp):startRunde(wid,sp);$('#tomap').onclick=()=>{P=null;renderMap();};const r2=$('#regel2');if(r2)r2.onclick=()=>{P=null;renderStation(wid,sp);};
+}
+
+/* ============ Probearbeit ============ */
+let PR=null;
+function probeLaden(){try{const p=JSON.parse(localStorage.getItem(PKEY)||'null');return p&&p.A&&p.A.length?p:null;}catch(e){return null;}}
+function probeSichern(){try{localStorage.setItem(PKEY,JSON.stringify(PR));}catch(e){}}
+function probeWeg(){try{localStorage.removeItem(PKEY);}catch(e){}PR=null;}
+function renderProbeStart(){
+  spielt(false);window.scrollTo(0,0);const alt=probeLaden();
+  view.innerHTML=`<div class="playtop"><button class="btn klein" id="zur">◀ Karte</button></div><div class="panel"><h2>📝 Probearbeit</h2><p>Ungefähr so viel wie die Rückspiegel-Seite im Buch, aber mit neuen Zahlen. Leg dir ein Blatt Papier hin und rechne dort, hier trägst du nur die Ergebnisse ein.</p><p>Es gibt keine Tipps, und du erfährst erst nach dem Abgeben, was richtig war. Du kannst zwischendurch aufhören und später weitermachen.</p>
+   ${alt?`<div class="diag"><b>Angefangen: ${SP[alt.sp]}</b>, ${alt.ant.filter((a,i)=>da(alt.A[i],a)).length} von ${alt.A.length} Aufgaben ausgefüllt.<div class="row" style="margin-top:8px"><button class="btn green" id="weiter">Weitermachen</button><button class="btn klein" id="verwerf">Verwerfen</button></div></div>`:''}
+   ${stufen({L:['wie links im Buch',mult('probe',3)],R:['schwieriger, wie rechts im Buch',mult('probe-p',3)]})}
+   ${S.proben.length?`<h3 style="margin-top:20px">Deine bisherigen Proben</h3>${S.proben.slice(-6).reverse().map(p=>`<p style="margin:4px 0">${p.d.split('-').reverse().slice(0,2).map(Number).join('.')}. ${SP[p.sp]}: <b>${Math.round(p.p/p.max*100)} %</b> <span class="muted">(${de(p.p)} von ${p.max} Punkten, ${Math.max(1,Math.round(p.secs/60))} min)</span></p>`).join('')}`:''}</div>`;
+  $('#zur').onclick=renderMap;
+  if(alt){$('#weiter').onclick=()=>{PR=alt;spielt(true);probeSeite();};$('#verwerf').onclick=()=>{probeWeg();renderProbeStart();};}
+  view.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{PR={sp:b.dataset.sp,A:B.probe(b.dataset.sp),i:0,secs:0};PR.ant=PR.A.map(()=>({}));probeSichern();spielt(true);probeSeite();});
+}
+const da=(t,a)=>t.kind==='mc'?a.i!=null:(t.kind==='karten'||t.kind==='match')?!!a.s&&!a.s.includes(null):t.kind==='zahlen'?!!(a.x0&&a.x1&&a.x2):t.kind==='zahl'?!!a.x:!!(a.n&&a.z||!a.n&&(a.z||a.w));
+let prT=0;
+function probeZeit(){if(PR&&prT){PR.secs+=Math.min(Date.now()-prT,420000)/1000;}prT=Date.now();}
+function probeSeite(){
+  const t=PR.A[PR.i],a=PR.ant[PR.i],n=PR.A.length,letzte=PR.i===n-1;prT=Date.now();
+  const chips=()=>PR.A.map((x,i)=>`<button type="button" class="${da(x,PR.ant[i])?'da':''} ${i===PR.i?'cur':''}" data-n="${i}" aria-label="Aufgabe ${x.nr}">${x.nr.replace(' ','').replace(')','')}</button>`).join('');
+  view.innerHTML=`<div class="playtop"><button class="btn klein" id="pause">⏸ Pause</button><div class="nm">📝 Probearbeit<span class="muted small">, ${SP[PR.sp]}</span></div></div><div class="nrs" id="nrs">${chips()}</div>
+   <div class="panel spiel"><div class="kopf"><span class="nr">Nr. ${t.nr} · ${t.titel}</span><span class="muted small">${B.punkte(t)} ${B.punkte(t)===1?'Punkt':'Punkte'}</span></div>
+    <div class="arb ${ZIF(t.kind)?'zwei':''}"><div><div class="q">${t.q}</div><div id="zeile"></div><div id="meld"></div></div><div id="rechts"></div></div></div>
+   <div class="row" style="justify-content:space-between"><button class="btn" id="vor" ${PR.i?'':'disabled'}>◀ Zurück</button><button class="btn blue" id="abg">Abgeben</button></div><div id="frage"></div><div id="blatt"></div>`;
+  window.scrollTo(0,0);
+  const geh=i=>{probeZeit();PR.i=Math.max(0,Math.min(n-1,i));probeSichern();probeSeite();};
+  const binde=()=>$('#nrs').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>geh(+b.dataset.n));binde();
+  EIN[t.kind](t,$('#zeile'),$('#rechts'),a,{okText:letzte?'Fertig':'Weiter',ok:()=>letzte?abgeben():geh(PR.i+1),neu:()=>{$('#nrs').innerHTML=chips();binde();probeSichern();}});
+  blatt($('#blatt'));
+  $('#pause').onclick=()=>{probeZeit();prT=0;probeSichern();PR=null;renderMap();};
+  $('#vor').onclick=()=>geh(PR.i-1);
+  function abgeben(){const leer=PR.A.filter((x,i)=>!da(x,PR.ant[i])).length;
+    $('#frage').innerHTML=`<div class="diag" style="margin-top:12px">${leer?`<b>${leer===1?'Eine Aufgabe ist':leer+' Aufgaben sind'} noch leer.</b> Trotzdem abgeben?`:'<b>Alles ausgefüllt.</b> Hast du überall gekürzt? Dann gib ab.'}<div class="row" style="margin-top:8px"><button class="btn green" id="ja">Ja, abgeben</button><button class="btn" id="nein">Noch nicht</button></div></div>`;
+    $('#frage').scrollIntoView({behavior:'smooth',block:'center'});$('#ja').onclick=()=>{probeZeit();probeEnde();};$('#nein').onclick=()=>{$('#frage').innerHTML='';};}
+  $('#abg').onclick=abgeben;
+}
+function probeEnde(){
+  const pr=PR,e=pr.A.map((t,i)=>B.bewerte(t,pr.ant[i])),pk=pr.A.map((t,i)=>B.punkte(t)*e[i].teil),max=pr.A.reduce((s,t)=>s+B.punkte(t),0),sum=pk.reduce((a,b)=>a+b,0),pz=Math.round(sum/max*100),voll=e.filter(x=>x.st==='ok').length;
+  spielt(false);H.touchStreak();const g=gericht();
+  P={art:'probe',mult:H.roundMult(APP,pr.sp==='R'?'probe-p':'probe',3),world:'probe',sp:pr.sp,name:'Probearbeit',icon:'📝',tasks:pr.A,res:e.map(x=>x.st==='ok'),fehler:{},hints:0,secs:pr.secs,coins:0};
+  const schwach={};
+  pr.A.forEach((t,i)=>{if(e[i].st==='ok'){S.stats.correct++;verblasse(t.st);}else if(da(t,pr.ant[i]))merkeFehler(e[i].code,t.st);const q=S.quote[t.st];S.quote[t.st]=Math.round(((q===undefined?.5:q)*.8+.2*e[i].teil)*1000)/1000;if(e[i].st!=='ok')schwach[t.st]=(schwach[t.st]||0)+B.punkte(t)-pk[i];});
+  S.proben.push({d:heute(),sp:pr.sp,p:Math.round(sum*10)/10,max,secs:Math.round(pr.secs)});S.proben=S.proben.slice(-12);
+  P.info=`${de(sum)} von ${max} Punkten (${pz} %)`;protokoll(true,null);
+  if(voll){gainXP(voll*10*P.mult.m);coins(Math.max(1,Math.round(voll*COIN.right*P.mult.m)));}
+  if(pz>=50){coins(Math.round(COIN.probe*P.mult.m),'Probearbeit abgegeben!');if(!g.fertig&&g.id==='probe')tagGeschafft('probe',pr.sp);}
+  if(pz>=85)confetti(90);
+  const zeile=(t,i)=>{const x=e[i],an=B.alsAntwort(t,pr.ant[i]),zei=x.st==='ok'?'✔':pk[i]>0?'½':'✘';
+    return `<div class="erg"><div class="ez"><span class="en">${zei} Nr. ${t.nr}</span>${t.term&&!/svg/.test(t.term)?`<span>${t.term.replace('§','<span class="leer">□</span>')}</span>`:''}<span class="ep">${de(pk[i])} / ${B.punkte(t)}</span></div>
+      ${x.st==='ok'?'':`<div>Deine Antwort: ${an||'<span class="muted">leer</span>'}. Richtig: <b>${B.loesung(t)}</b></div>${x.msg&&x.st!=='leer'?`<div class="muted">${x.st==='nochmal'&&x.code==='kuerz'?'Richtig gerechnet, aber nicht vollständig gekürzt. Hier gibt es dafür die halben Punkte.':x.msg}</div>`:''}`}
+      <details><summary>Rechenweg ansehen</summary>${t.term?'':`<div>${t.q}</div>`}${rechenweg(t)}</details></div>`;};
+  const ueb=Object.keys(schwach).sort((a,b)=>schwach[b]-schwach[a]).slice(0,3);
+  view.innerHTML=`<div class="panel"><h2>📝 Probearbeit, ${SP[pr.sp]}</h2><p style="font-size:1.25em;margin:4px 0"><b>${de(sum)} von ${max} Punkten</b> (${pz} %)</p><div class="balk"><div style="width:${pz}%"></div></div>
+    <p>${pz>=90?'Sehr stark. Damit kannst du ruhig in die Arbeit gehen.':pz>=75?'Gut! Das meiste sitzt. Schau dir die Fehler an, dann wird es noch runder.':pz>=50?(pz>50?'Mehr als die Hälfte':'Die Hälfte')+' sitzt schon. Übe zuerst die Stationen hier unten, dann holst du schnell Punkte dazu.':'Da ist noch Luft. Fang mit der ersten Station hier unten an und mach jeden Tag eine Runde.'}</p>
+    <p class="muted">Gebraucht hast du ${(m=>m<2?'eine Minute':m+' Minuten')(Math.round(pr.secs/60))}. Verdient: 🪙 ${P.coins} Coins.</p>
+    ${ueb.length?`<h3>Das lohnt sich am meisten zu üben</h3><div class="row">${ueb.map(id=>`<button class="btn" data-u="${id}">${ST(id).icon} ${ST(id).name}</button>`).join('')}</div>`:''}</div>
+   <div class="panel"><h3>Alle Aufgaben</h3>${pr.A.map(zeile).join('')}<div class="row" style="margin-top:14px"><button class="btn green" id="tomap">Zur Karte</button></div></div>`;
+  P=null;probeWeg();save();registerApp();updateHeader();window.scrollTo(0,0);
+  view.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>renderStation(b.dataset.u,pr.sp));$('#tomap').onclick=renderMap;
+}
+
+/* ============ Regeln ============ */
+function renderSheet(){
+  spielt(false);window.scrollTo(0,0);
+  const f=Object.keys(S.fehler).filter(c=>B.FEHL[c]).sort((a,b)=>S.fehler[b].n-S.fehler[a].n).slice(0,3);
+  view.innerHTML=`<div class="panel"><h2>📜 Welche Regel wann?</h2><table class="wann">
+    <tr><td>+ &nbsp;−</td><td>Erst gleiche Nenner machen, dann nur die Zähler rechnen.</td></tr>
+    <tr><td>·</td><td>Zähler mal Zähler, Nenner mal Nenner. Vorher über Kreuz kürzen spart Arbeit.</td></tr>
+    <tr><td>:</td><td>Den zweiten Bruch umdrehen, dann mal.</td></tr>
+    <tr><td>( )</td><td>Klammer zuerst, dann Punkt, dann Strich.</td></tr>
+    <tr><td>✓</td><td>Am Ende immer nachsehen: Kann ich noch kürzen?</td></tr></table></div>
+   ${f.length?`<div class="diag"><b>Das ist dir zuletzt öfter passiert:</b><br>${f.map(c=>`• ${B.FEHL[c]} (${ST(S.fehler[c].st)?ST(S.fehler[c].st).name:''})`).join('<br>')}</div>`:''}
+   <div class="sheet">${B.STATION.map(s=>`<div class="card"><h3>${s.icon} ${B.REGEL[s.id][0]}</h3>${B.REGEL[s.id][1]}</div>`).join('')}</div>`;
+}
+
+/* ============ Spielstand ============ */
+function renderSave(){
+  spielt(false);window.scrollTo(0,0);let code='';try{code=btoa(unescape(encodeURIComponent(JSON.stringify({v:2,app:APP,state:S,profil:H.exportData()}))));}catch(e){}
+  view.innerHTML=`<div class="panel"><h2>💾 Spielstand</h2>
+   <div class="row">Name: <input class="in" id="nm2" maxlength="16" value="${esc(H.get().name||'')}"> <button class="btn klein green" id="nmsave">Speichern</button></div>
+   <p class="muted">Dein Fortschritt wird automatisch gespeichert. Der Speichercode enthält diese App <b>und</b> deinen Hof (Name, Serie, Coins und Tiere). Für ein anderes Gerät oder zur Sicherheit kopierst du ihn und fügst ihn dort unter „Laden“ ein.</p>
+   <h3>Speichercode</h3><textarea class="code" id="code" readonly>${code}</textarea>
+   <div class="row" style="margin-top:8px"><button class="btn blue klein" id="copy">📋 Kopieren</button><span id="copymsg" class="muted"></span></div>
+   <h3 style="margin-top:20px">Laden</h3><textarea class="code" id="imp" placeholder="Speichercode hier einfügen"></textarea>
+   <div class="row" style="margin-top:8px"><button class="btn green klein" id="load">Laden</button><span id="loadmsg"></span></div>
+   <h3 style="margin-top:20px">Neu anfangen</h3><button class="btn red klein" id="reset">Diese App zurücksetzen</button><div id="rsbox"></div></div>`;
+  $('#nmsave').onclick=()=>{H.setName($('#nm2').value.trim());updateHeader();};
+  $('#copy').onclick=()=>{const ta=$('#code'),zu=()=>{ta.select();$('#copymsg').textContent='Markiert, jetzt kopieren.';};try{navigator.clipboard.writeText(ta.value).then(()=>$('#copymsg').textContent='Kopiert!',zu);}catch(e){zu();}};
+  $('#load').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('#imp').value.trim()))));if(o.v!==2||o.app!==APP)throw 0;H.importData(o.profil);S=merge(defState(),o.state);lastRank=rankIdx(S.xp);save();updateHeader();$('#loadmsg').textContent=' ✔ Geladen!';}catch(e){$('#loadmsg').textContent=' ✘ Der Code passt nicht zu dieser App.';}};
+  $('#reset').onclick=()=>{$('#rsbox').innerHTML=`<div class="inline-confirm">Rang und Sterne dieser App löschen? (Coins und Tiere auf dem Hof bleiben erhalten.) <button class="btn red klein" id="rsyes">Ja, löschen</button> <button class="btn klein" id="rsno">Abbrechen</button></div>`;
+    $('#rsyes').onclick=()=>{S=defState();lastRank=0;probeWeg();save();registerApp();renderMap();};$('#rsno').onclick=()=>{$('#rsbox').innerHTML='';};};
+}
+
+/* ============ Start ============ */
+renderMap();registerApp();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){window.addEventListener('load',()=>{navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{});});}
+</script>
+</body>
+</html>

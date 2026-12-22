@@ -48,10 +48,11 @@ th{color:var(--muted);font-weight:700}
 <body>
 <div class="wrap">
   <div class="top"><a class="btn" href="./">◀ Hub</a><h1>📊 Lernprotokoll</h1></div>
-  <p class="muted" style="font-size:15px">Zeigt, wann und wie gelernt wurde. Alles wird nur auf diesem Gerät gespeichert.</p>
+  <p class="muted" style="font-size:15px">Zeigt, wann und wie gelernt wurde. Gespeichert wird auf diesem Gerät und, wenn der Abgleich eingerichtet ist, unter eurem Hof-Code.</p>
   <div class="panel"><div class="seg" id="range"></div><div class="kpis" id="kpis"></div></div>
   <div class="panel"><h2>Lernzeit pro Tag (Minuten)</h2><div class="chart" id="chart"></div></div>
   <div class="panel"><h2>Themen</h2><div class="tblwrap" id="topics"></div></div>
+  <div class="panel" id="fehlerp" style="display:none"><h2>Typische Fehler</h2><div id="fehler"></div></div>
   <div class="panel"><h2>Letzte Runden</h2><div class="tblwrap" id="rounds"></div></div>
   <div class="panel"><h2>Bericht senden</h2>
     <p class="muted" style="margin-top:0">Erstellt eine kurze Zusammenfassung, die du per WhatsApp, Nachricht oder Mail verschicken kannst.</p>
@@ -94,20 +95,26 @@ function render(){
   const keys=Object.keys(by).sort((a,b)=>pct(stats(by[a]).right,stats(by[a]).tasks)-pct(stats(by[b]).right,stats(by[b]).tasks));
   document.getElementById('topics').innerHTML=keys.length?`<table><tr><th>Thema</th><th>Runden</th><th>Richtig</th><th>Zeit</th><th>Zuletzt</th></tr>${keys.map(k=>{const t=stats(by[k]);const l=new Date(Math.max(...by[k].map(e=>e.t)));const p=pct(t.right,t.tasks);
     return `<tr><td>${esc(k)}</td><td>${t.rounds}</td><td class="${cls(p)}">${p} % <span class="muted">(${t.right}/${t.tasks})</span></td><td>${fmtMin(t.secs)}</td><td>${pad(l.getDate())}.${pad(l.getMonth()+1)}.</td></tr>`;}).join('')}</table><p class="muted" style="font-size:14px">Sortiert nach Trefferquote: die schwächsten Themen stehen oben.</p>`:'<p class="muted">In diesem Zeitraum wurde noch nichts gelernt.</p>';
+  // Typische Fehler (melden bisher nur die Mathe-Apps)
+  const F=fehlerZahl(L),fk=Object.keys(F).sort((a,b)=>F[b].n-F[a].n).slice(0,8);
+  document.getElementById('fehlerp').style.display=fk.length?'':'none';
+  document.getElementById('fehler').innerHTML=fk.map(k=>`<div style="padding:4px 0"><b>${F[k].n}×</b> ${esc(k)} <span class="muted">(${esc(F[k].app)})</span></div>`).join('');
   // Runden
   const R=L.slice(-40).reverse();
   document.getElementById('rounds').innerHTML=R.length?`<table><tr><th>Wann</th><th>Thema</th><th>Ergebnis</th><th>Dauer</th></tr>${R.map(e=>{const d=new Date(e.t);const p=pct(e.right,e.total);const spt=e.total?(e.secs||0)/e.total:0;
     const res=e.boss?(e.done?(e.won?'👑 Boss besiegt':'💀 Boss verloren'):''):(e.stars!=null?'★'.repeat(e.stars)+'☆'.repeat(3-e.stars):'');
     return `<tr><td>${WD[d.getDay()]} ${pad(d.getDate())}.${pad(d.getMonth()+1)}.<br><span class="muted">${pad(d.getHours())}:${pad(d.getMinutes())}</span></td><td>${esc(e.worldName)}<br><span class="muted" style="font-size:13px">${esc(e.appName)}</span></td>
-      <td><span class="${cls(p)}">${e.right}/${e.total}</span> ${res} ${e.done?'':'<span class="flag">abgebrochen</span>'} ${e.hints?`<span class="muted">💡${e.hints}</span>`:''} ${e.total>=3&&spt<6?'<span class="flag">sehr schnell</span>':''}</td><td>${fmtMin(e.secs||0)}</td></tr>`;}).join('')}</table>
+      <td><span class="${cls(p)}">${e.right}/${e.total}</span> ${res} ${e.done?'':'<span class="flag">abgebrochen</span>'} ${e.hints?`<span class="muted">💡${e.hints}</span>`:''} ${e.total>=3&&spt<6?'<span class="flag">sehr schnell</span>':''}${e.info?`<br><span class="muted">${esc(e.info)}</span>`:''}</td><td>${fmtMin(e.secs||0)}</td></tr>`;}).join('')}</table>
     <p class="muted" style="font-size:14px">„sehr schnell“ = weniger als 6 Sekunden pro Aufgabe. Das kann ein Hinweis auf Raten sein.</p>`:'<p class="muted">Noch keine Runden.</p>';
 }
+function fehlerZahl(list){const f={};list.forEach(e=>{for(const k in e.fehler||{}){f[k]=f[k]||{n:0,app:e.appName};f[k].n+=e.fehler[k];}});return f;}
 function report(){
   const L7=LOG.filter(e=>e.t>=Date.now()-7*864e5),s=stats(L7);
   const by={};L7.forEach(e=>{(by[e.worldName]=by[e.worldName]||[]).push(e);});
   const top=Object.keys(by).map(k=>{const t=stats(by[k]);return `• ${k}: ${t.rounds} Runde(n), ${pct(t.right,t.tasks)} % richtig`;}).join('\n');
+  const F=fehlerZahl(L7),fk=Object.keys(F).sort((a,b)=>F[b].n-F[a].n).slice(0,3),proben=L7.filter(e=>e.info).map(e=>`• ${e.worldName}: ${e.info}`).join('\n');
   return `📊 Lernbericht ${G.name||''} – letzte 7 Tage\n`+
-    `Tage gelernt: ${s.days.size} · Lernzeit: ${fmtMin(s.secs)}\nRunden: ${s.rounds} · Aufgaben: ${s.tasks} · richtig: ${pct(s.right,s.tasks)} %\nSerie: ${G.streak.days||0} Tage\n`+(top?'\nThemen:\n'+top:'\nIn den letzten 7 Tagen wurde nichts gelernt.');
+    `Tage gelernt: ${s.days.size} · Lernzeit: ${fmtMin(s.secs)}\nRunden: ${s.rounds} · Aufgaben: ${s.tasks} · richtig: ${pct(s.right,s.tasks)} %\nSerie: ${G.streak.days||0} Tage\n`+(top?'\nThemen:\n'+top:'\nIn den letzten 7 Tagen wurde nichts gelernt.')+(proben?'\n\nProbearbeiten:\n'+proben:'')+(fk.length?'\n\nHäufigste Fehler:\n'+fk.map(k=>`• ${k} (${F[k].n}×)`).join('\n'):'');
 }
 document.getElementById('share').onclick=async()=>{
   const text=report();const ta=document.getElementById('rep');
